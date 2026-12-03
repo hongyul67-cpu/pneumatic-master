@@ -82,6 +82,7 @@
 <!-- 자료 : 틀(prac-data.js) → 공기압(prac-pn.js) → 유압(prac-hy.js, 상자 D 가 만들면 아래에 한 줄 더한다) -->
 <script src="prac-data.js"></script>
 <script src="prac-pn.js"></script>
+<script src="prac-hy.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
    공유압 마스터 — 실기 공개문제 화면 (형 고르기 → 📖 배우기 → 🎯 테스트 → 결과 제출)
@@ -139,6 +140,7 @@ function dispSVG(t, hi) {
 
 /* ══ 그림 2 : 공기압 회로(간이 배치도) — 실린더 · 밸브 · 감지기 위치 ════ */
 function layoutSVG(t, ch) {
+  if (t.kind === 'hy' && PRAC.hyLayout) return PRAC.hyLayout(t, ch);   /* 유압 배치도는 prac-hy.js 가 그린다(상자 D) */
   var cyls = t.cyl, bw = 210, W = 30 + bw * cyls.length, H = 236;
   var marks = {};                         /* 속도 · 압력 부품 표시: { 'C': {side:'head'|'rod', txt} } */
   if (ch && (ch.kind === 'speed' || ch.kind === 'pressure')) {
@@ -322,13 +324,16 @@ function render() {
     return k ? g[1] + ' ' + k + '형' : '';
   }).filter(Boolean).join(' · ');
   $('#hdSub').textContent = cnt + ' — 공유압기능사 실기 공개문제(2022 제1회부터)';
-  var E = PRAC.exam.pn;
+  ['pn', 'hy'].forEach(function (kk) {   /* 시험장 안내 — 공기압 · 유압(상자 D) 형이 있는 것만 */
+  var E = PRAC.exam[kk];
+  if (!E || !PRAC.types.some(function (t) { return t.kind === kk; })) return;
   v.appendChild(el('<div class="card"><details class="exam"><summary>🏭 시험장은 이렇게 생겼다 — ' + E.name + ' (' + E.time + ')</summary>' +
     '<h4>하는 일 순서</h4><ul class="tight">' + E.flow.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
     '<h4>꼭 지킬 것</h4><ul class="tight">' + E.rules.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
     '<h4>실험 세트에 있는 것</h4><ul class="tight">' + E.kit.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
     '<div class="muted">' + E.bring + '</div>' +
     '<div class="muted" style="margin-top:6px">출처: 큐넷 공개문제 「수험자 유의사항」 · 「지급재료 · 시험장 시설 목록」을 줄여 씀.</div></details></div>'));
+  });
   v.appendChild(el('<div class="card"><b>공부하는 순서</b> — 형을 하나 골라 <span class="kw">📖 배우기</span>로 정답 회로를 끝까지 본 다음 ' +
     '<span class="kw">🎯 테스트</span>. 스텝 회로가 처음이면 <a href="index.html">공유압 마스터 → 📖 배우기 12. 전기공압 회로</a>부터.' +
     '<div class="muted" style="margin-top:4px">문제지의 그림은 옮기지 않고 같은 내용을 새로 그렸다(시험문제는 공단 저작물). 시험 볼 때는 큐넷 원본 문제지로 확인할 것.</div></div>'));
@@ -357,8 +362,8 @@ function learnPages(t) {
   var L = PRAC.ladder(t), K = L.K, n = t.seq.length, pages = [];
   /* ① 무엇을 만드나 */
   pages.push({ t: '① 무엇을 만드나', h:
-    '<p>실린더 <b>' + t.cyl.map(function (c) { return c.n; }).join(' · ') + '</b> 를 변위단계선도 순서대로 움직이는 전기공압 회로를 짠다.</p>' +
-    fig(layoutSVG(t), '공기압 회로를 간단히 그린 배치도 — 밸브 왼쪽 코일이 전진, 오른쪽 코일(또는 스프링)이 후진.') +
+    '<p>실린더 <b>' + t.cyl.map(function (c) { return c.n; }).join(' · ') + '</b> 를 변위단계선도 순서대로 움직이는 전기' + (t.kind === 'hy' ? '유압' : '공압') + ' 회로를 짠다.</p>' +
+    fig(layoutSVG(t), (t.kind === 'hy' ? '유압' : '공기압') + ' 회로를 간단히 그린 배치도 — 밸브 왼쪽 코일이 전진, 오른쪽 코일(또는 스프링)이 후진.') +
     '<table class="cmp"><tr><th style="width:110px">기본동작</th><td><b>' + t.start.basic + '</b> 를 누르면 선도대로 <b>1사이클</b></td></tr>' +
     '<tr><th>연속동작</th><td><b>' + t.start.cont + '</b> 를 누르면 <b>' + t.start.cycles + '사이클</b> 돌고 멈춤 · 자동 리셋</td></tr>' +
     '<tr><th>시스템 유지보수</th><td>' + t.changes.map(function (c) { return c.k + ') ' + PRAC.changeInfo(t, c).title; }).join('<br>') + '</td></tr></table>' +
@@ -419,14 +424,14 @@ function learnPages(t) {
     if (info.elec) {
       var L2 = PRAC.ladder(t, ch);
       var changedOut = L2.out.some(function (r) { return hasChg(r); }), changedCtrl = L2.ctrl.some(function (r) { return hasChg(r); });
-      if (ch.kind === 'sol' || ch.kind === 'sensor') h += fig(layoutSVG(L2.t, ch), '초록색이 바뀐 곳.');
+      if (ch.kind === 'sol' || ch.kind === 'sensor' || info.lay) h += fig(layoutSVG(L2.t, ch), '초록색이 바뀐 곳.');
       if (changedCtrl) h += fig(ladderSVG(L2.ctrl), '바꾼 뒤 제어 회로 — 초록색이 바뀐 곳.');
       if (changedOut || ch.kind === 'sol') h += fig(ladderSVG(L2.out), '바꾼 뒤 출력 회로 — 초록색이 바뀐 곳.');
       if (ch.kind === 'sol' && ch.to === 1) h += '<div class="muted">후진 코일 ' + PRAC.cylOf(t, ch.cyl).y[1] + ' 줄이 없어졌다.</div>';
     } else {
       h += fig(layoutSVG(t, ch), ch.kind === 'supply' ? '초록 글자가 바꾸는 곳 — 부품은 그대로.' : '초록 상자가 새로 다는 부품 자리.');
       if (info.link) h += '<a class="linkcard" href="index.html"><b>직접 해 보기 →</b> 공유압 마스터 · 🔧 회로 실습 · 과제 ' + info.link +
-        ' <span class="muted">(' + (info.link === 4 ? '복귀를 빠르게 — 급속 배기 밸브' : '속도를 고르게 — 미터인 · 미터아웃') + ')</span></a>';
+        ' <span class="muted">(' + (info.linkTxt || (info.link === 4 ? '복귀를 빠르게 — 급속 배기 밸브' : '속도를 고르게 — 미터인 · 미터아웃')) + ')</span></a>';
     }
     pages.push({ t: '유지보수 ' + ch.k + ') ' + info.title, h: h });
   });
@@ -545,6 +550,11 @@ function buildQuestions(t) {
       Q.push({ sec: '시스템 유지보수', q: '실린더 ' + ch.cyl + ' ' + d + ' 속도 — <b>' + info.title.split(' — ')[1] + '</b> 는 어디에 다나?', ch: os.ch, a: os.a,
         fig: function () { return fig(layoutSVG(t)); }, ex: info.effect });
     }
+    (info.extra || []).forEach(function (x) {   /* 유압 부품 문제(상자 D, prac-hy.js) — 배치도는 바꾸기 전 그림이라 답이 안 보인다 */
+      var ox = opts(x.right, x.wrong);
+      Q.push({ sec: '시스템 유지보수', q: '유지보수 ' + ch.k + ') ' + x.q, ch: ox.ch, a: ox.a, ex: x.ex || info.effect,
+        fig: x.fig ? function () { return fig(layoutSVG(t)); } : null });
+    });
   });
   /* 사. 형별 문제 */
   (t.quiz || []).forEach(function (q) {
