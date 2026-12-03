@@ -43,6 +43,10 @@
      interlock{ ls:'LS7', h:'H1' }                          별도 리밋스위치가 ON 이면 램프 ON · PBS2 로 운전 안 됨
      speed    { cyl:'C', dir:'+'|'-', how:'meterOut'|'meterIn'|'quick' }   속도 조절 — 전기회로는 그대로
      pressure { cyl:'B', dir:'+', mpa:0.3 }                 감압밸브로 압력 낮추기 — 전기회로는 그대로
+     supply   { mpa:0.3 }                                   서비스 유닛 설정압력 바꾸기 — 전기회로 · 부품 그대로 (상자 C)
+     interlock 에 what:'유지형 스위치' 를 주면 리밋스위치 대신 유지형(푸시락) 스위치로 쓴다 (상자 C)
+     ※ 한 칸에 둘 이상이 함께 움직이면 seq 한 칸에 붙여 쓴다 : ['A+','B+C+','C-','B-','A-'] (상자 C)
+       → 다음 스텝 조건은 감지기 둘을 직렬로, 그 스텝 릴레이가 코일 둘을 함께 켠다. timer.after 는 한 칸짜리 동작('A+')
      text     { title:'…', effect:'…', elec:false,          위에 없는 것 — 글로만 설명(전기회로 그림은 안 바뀜)
                 q:{ right:'…', wrong:['…','…','…'] } }      q 를 주면 테스트에 「전기회로에서 할 일은?」 문제가 나온다
      ※ 종류마다 테스트 문제 보기(q)가 이 파일 changeInfo 안에 있다 — 오답은 같은 주제 안에서 만든다
@@ -107,16 +111,26 @@
 
   /* ── 작은 도우미 ─────────────────────────────────────── */
   var MOVE = { '+': '전진', '-': '후진' };
-  P.moveText = function (m) { return '실린더 ' + m[0] + ' ' + MOVE[m[1]] + ' (' + m + ')'; };
+  /* 한 칸에 둘 이상이 함께 움직이면 seq 한 칸에 붙여 쓴다 — 'B+C+' (상자 C : 8 · 11 · 12 · 18형) */
+  P.moves = function (m) { return String(m).match(/[A-Z][+-]/g) || []; };
+  P.moveText = function (m) {
+    var ms = P.moves(m);
+    if (ms.length > 1) return ms.map(function (x) { return '실린더 ' + x[0] + ' ' + MOVE[x[1]]; }).join(' · ') + ' (함께 · ' + ms.join(' ') + ')';
+    return '실린더 ' + m[0] + ' ' + MOVE[m[1]] + ' (' + m + ')';
+  };
   P.cylOf = function (t, name) { for (var i = 0; i < t.cyl.length; i++) if (t.cyl[i].n === name) return t.cyl[i]; return null; };
-  /* 그 동작이 끝났다고 알려 주는 감지기 — 전진 끝이면 ls[1], 후진 끝이면 ls[0] */
-  P.doneSensor = function (t, m) { var c = P.cylOf(t, m[0]); return c.ls[m[1] === '+' ? 1 : 0]; };
-  /* 그 동작을 일으키는 코일 — 편측 실린더의 후진은 코일이 없다(끊으면 스프링이 돌려보낸다) */
+  /* 그 동작이 끝났다고 알려 주는 감지기 — 전진 끝이면 ls[1], 후진 끝이면 ls[0]. 함께 움직이면 모두(직렬 = 다 끝나야) */
+  P.doneSensors = function (t, m) { return P.moves(m).map(function (x) { var c = P.cylOf(t, x[0]); return c.ls[x[1] === '+' ? 1 : 0]; }); };
+  P.doneSensor = function (t, m) { return P.doneSensors(t, m).join(' · '); };
+  /* 그 동작을 일으키는 코일 — 편측 실린더의 후진은 코일이 없다(끊으면 스프링이 돌려보낸다). 함께 움직이면 한 칸짜리 동작을 넘길 것 */
   P.coilFor = function (t, m) {
+    if (P.moves(m).length > 1) return P.moves(m).map(function (x) { return P.coilFor(t, x); }).filter(Boolean).join(' · ') || null;
     var c = P.cylOf(t, m[0]);
     if (m[1] === '+') return c.y[0];
     return c.sol === 2 ? c.y[1] : null;
   };
+  /* 동작 m(한 칸짜리)이 들어 있는 seq 칸 번호(0부터) */
+  P.stepOf = function (t, m) { for (var i = 0; i < t.seq.length; i++) if (P.moves(t.seq[i]).indexOf(m) >= 0) return i; return -1; };
 
   function el(t, n, o) { var e = { t: t, n: n }; if (o) for (var k in o) e[k] = o[k]; return e; }
   function copy(x) { return JSON.parse(JSON.stringify(x)); }
@@ -160,22 +174,24 @@
       why: st.cont + ' 를 누를 때 카운터를 0 으로 되돌린다(다시 연속운전을 시작할 수 있게).' });
     ctrl.push({ id: 'K1', par: [[el('no', KC)], [el('pb', st.basic)], [el('no', K[0])]], ser: [el('nc', KR)], load: el('K', K[0]),
       why: st.basic + '(기본) 또는 ' + KC + '(연속) 로 첫 스텝 ' + K[0] + ' 가 켜진다. 리셋 릴레이 ' + KR + ' 의 b접점이 열리면 떨어진다.' });
+    function both(ss) { return ss.length > 1 ? ss.join(' 와 ') + ' 가 <b>모두</b>' : ss[0] + ' 가'; }
     for (i = 2; i <= n; i++) {
-      var prevM = T.seq[i - 2], sn = P.doneSensor(T, prevM);
-      ctrl.push({ id: K[i - 1], par: [[sensorEl(sn)], [el('no', K[i - 1])]], ser: [el('no', K[i - 2])], load: el('K', K[i - 1]),
-        why: prevM + ' 가 끝나 ' + sn + ' 가 눌리면 ' + K[i - 1] + ' 가 켜진다. 앞 스텝 ' + K[i - 2] + ' 가 살아 있을 때만.' });
+      var prevM = T.seq[i - 2], sns = P.doneSensors(T, prevM);
+      ctrl.push({ id: K[i - 1], par: [sns.map(sensorEl), [el('no', K[i - 1])]], ser: [el('no', K[i - 2])], load: el('K', K[i - 1]),
+        why: P.moves(prevM).join(' ') + ' 가 끝나 ' + both(sns) + ' 눌리면 ' + K[i - 1] + ' 가 켜진다. 앞 스텝 ' + K[i - 2] + ' 가 살아 있을 때만.' +
+          (sns.length > 1 ? ' (함께 움직인 둘 다 끝나야 하므로 감지기를 <b>직렬</b>로.)' : '') });
     }
-    var lastM = T.seq[n - 1], lastS = P.doneSensor(T, lastM);
-    ctrl.push({ id: 'reset', par: null, ser: [sensorEl(lastS), el('no', K[n - 1])], load: el('K', KR),
-      why: '마지막 동작 ' + lastM + ' 가 끝나 ' + lastS + ' 가 눌리면 ' + KR + ' 가 켜져 ' + K[0] + ' 를 끊는다 → 모든 스텝이 차례로 떨어진다.' });
+    var lastM = T.seq[n - 1], lastS = P.doneSensors(T, lastM);
+    ctrl.push({ id: 'reset', par: null, ser: lastS.map(sensorEl).concat([el('no', K[n - 1])]), load: el('K', KR),
+      why: '마지막 동작 ' + P.moves(lastM).join(' ') + ' 가 끝나 ' + both(lastS) + ' 눌리면 ' + KR + ' 가 켜져 ' + K[0] + ' 를 끊는다 → 모든 스텝이 차례로 떨어진다.' });
 
-    /* 출력 */
+    /* 출력 — 한 칸에 둘이 함께 움직이면 같은 스텝 a접점으로 코일 둘을 따로 켠다 */
     var outs = [];
-    for (i = 1; i <= n; i++) {
-      var m = T.seq[i - 1], y = P.coilFor(T, m);
-      if (!y) continue;
+    for (i = 1; i <= n; i++) P.moves(T.seq[i - 1]).forEach(function (m) {
+      var y = P.coilFor(T, m);
+      if (!y) return;
       var off = null;
-      for (var j = i + 1; j <= n; j++) if (T.seq[j - 1][0] === m[0]) { off = j; break; }
+      for (var j = i + 1; j <= n; j++) if (P.moves(T.seq[j - 1]).some(function (x) { return x[0] === m[0]; })) { off = j; break; }
       var ser = [el('no', K[i - 1])];
       if (off) ser.push(el('nc', K[off - 1]));
       var cy = P.cylOf(T, m[0]);
@@ -183,8 +199,8 @@
       if (isNew) ser.forEach(function (e) { e.chg = true; });
       outs.push({ id: 'Y-' + y, ser: ser, par: null, load: el('Y', y, isNew ? { chg: true } : null), m: m, on: K[i - 1], off: off ? K[off - 1] : null,
         why: m + ' : ' + y + ' 를 ' + K[i - 1] + ' a접점으로 켜고' +
-          (off ? ', ' + T.seq[off - 1] + ' 스텝 ' + K[off - 1] + ' 의 b접점으로 끈다.' : ' 리셋 때까지 둔다.') });
-    }
+          (off ? ', ' + P.moves(T.seq[off - 1]).filter(function (x) { return x[0] === m[0]; })[0] + ' 스텝 ' + K[off - 1] + ' 의 b접점으로 끈다.' : ' 리셋 때까지 둔다.') });
+    });
     /* 편측으로 바꾸면 전진 코일이 후진 스텝까지 켜져 있어야 한다 → 끄는 접점이 바로 그 후진 스텝이므로 그대로 맞는다 */
     if (change && change.kind === 'sol' && change.to === 1) {
       outs.forEach(function (r) { if (r.m[0] === change.cyl) r.load.chg = true; });
@@ -196,13 +212,13 @@
 
     /* 바꾸기 — 래더가 달라지는 종류 */
     if (change && change.kind === 'timer') {
-      var at = T.seq.indexOf(change.after), tn = change.t || 'T1';
-      var nextK = K[at + 1], doneS = P.doneSensor(T, change.after);
+      var at = P.stepOf(T, change.after), tn = change.t || 'T1';
+      var nextK = K[at + 1], doneSs = P.doneSensors(T, T.seq[at]), doneS = doneSs.join(' · ');
       var r = ctrl.filter(function (x) { return x.id === nextK; })[0];
       r.par[0] = [el('tno', tn, { chg: true })];
       r.why = tn + ' 가 다 세면(' + change.sec + '초) ' + nextK + ' 가 켜진다. 앞 스텝 ' + K[at] + ' 가 살아 있을 때만.';
       var pos = ctrl.indexOf(r);
-      ctrl.splice(pos, 0, { id: 'tmr', par: null, ser: [el('ls', doneS, { chg: true }), el('no', K[at], { chg: true })], load: el('T', tn, { sec: change.sec, chg: true }),
+      ctrl.splice(pos, 0, { id: 'tmr', par: null, ser: doneSs.map(function (x) { return el('ls', x, { chg: true }); }).concat([el('no', K[at], { chg: true })]), load: el('T', tn, { sec: change.sec, chg: true }),
         why: change.after + ' 가 끝나 ' + doneS + ' 가 눌리면 타이머 ' + tn + ' 가 세기 시작한다(' + change.sec + '초).' });
     }
     if (change && change.kind === 'lamp') {
@@ -271,9 +287,10 @@
                        '램프를 카운터 a접점 하나로 켠다',
                        '램프를 첫 스텝 릴레이 K1 의 a접점 하나로 켠다'] } };
       case 'interlock':
-        return { title: '별도 리밋스위치 ' + (ch.ls || 'LS7') + ' 와 램프로 운전 막기', elec: true,
+        return { title: '별도 ' + (ch.what || '리밋스위치') + ' ' + (ch.ls || 'LS7') + ' · 램프로 운전 막기', elec: true,
           effect: (ch.ls || 'LS7') + ' 의 a접점으로 램프 ' + (ch.h || 'H1') + ' 를 켜고, b접점을 연속운전 릴레이 줄에 직렬로 넣는다 — ' +
-            'ON 이면 PBS2 를 눌러도 연속운전이 시작되지 않는다.',
+            'ON 이면 PBS2 를 눌러도 연속운전이 시작되지 않는다.' +
+            (ch.what === '유지형 스위치' ? ' 유지형(푸시락) 스위치는 한 번 누르면 눌린 채로 있고 다시 눌러야 풀린다 — 손을 떼도 ON 이 유지되니 자기유지 줄이 필요 없다.' : ''),
           q: { right: (ch.ls || 'LS7') + ' a접점으로 램프를 켜고, ' + (ch.ls || 'LS7') + ' b접점을 연속운전 릴레이 줄에 직렬로 넣는다',
                wrong: [(ch.ls || 'LS7') + ' a접점을 연속운전 릴레이 줄에 직렬로 넣는다',
                        (ch.ls || 'LS7') + ' b접점으로 램프를 켜고, a접점을 K1 줄에 넣는다',
@@ -295,6 +312,15 @@
           effect: '감압밸브를 실린더 ' + ch.cyl + ' 로 가는 공기 길에만 넣고(예: 그림처럼 ' + d + ' 쪽 관로) 압력계를 보며 ' + ch.mpa + ' ± 0.05 MPa 로 맞춘다. ' +
             '공용 공급 관로에 넣으면 다른 실린더까지 압력이 떨어지니 안 된다. <b>전기회로는 그대로.</b>',
           q: AIRONLY };
+      case 'supply':                 /* 상자 C — 서비스 유닛 설정압력 바꾸기(4 · 6 · 8 · 10 · 13 · 16형) */
+        return { title: '서비스 유닛 설정압력을 ' + ch.mpa + ' MPa 로', elec: false,
+          effect: '서비스 유닛 압력조절기 손잡이를 위로 당겨 풀고, 압력계를 보며 돌려 <b>' + ch.mpa + ' ± 0.05 MPa</b> 로 맞춘 뒤 눌러 잠근다. ' +
+            '공급 전체 압력이 내려가므로 <b>모든 실린더</b>의 힘이 약해진다 — 한 실린더만 낮추는 감압밸브 문제와 다르다. 부품을 더 달지 않고, <b>전기회로도 그대로.</b>',
+          tip: '바늘을 목표보다 조금 아래로 내렸다가 <b>올리면서</b> 맞추면 정확하다. 맞춘 뒤 실린더를 한 번 움직여 보고 압력계를 다시 본다.',
+          q: { right: '할 일 없음 — 서비스 유닛 압력만 다시 맞춘다',
+               wrong: ['압력이 낮아져 늦게 닿으니 모든 스텝 사이에 타이머를 넣는다',
+                       '압력스위치를 달아 ' + ch.mpa + ' MPa 아래가 되면 K1 을 끊는다',
+                       '힘이 약해지니 연속동작 사이클 수를 줄인다'] } };
       default:
         return { title: ch.title || '', effect: ch.effect || '', elec: !!ch.elec, q: ch.q || null };
     }

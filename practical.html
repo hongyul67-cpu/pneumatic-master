@@ -129,7 +129,7 @@ function dispSVG(t, hi) {
     s += '<line x1="' + lx + '" y1="' + y0 + '" x2="' + (lx + cw * n) + '" y2="' + y0 + '" stroke="#e8ebf0"/>';
     pts.push([lx, y0]);
     for (var i = 0; i < n; i++) {
-      if (t.seq[i][0] === c.n) v = t.seq[i][1] === '+' ? 1 : 0;
+      PRAC.moves(t.seq[i]).forEach(function (x) { if (x[0] === c.n) v = x[1] === '+' ? 1 : 0; });   /* 한 칸에 함께 움직이는 것도(상자 C) */
       pts.push([lx + cw * (i + 1), v ? y1 : y0]);
     }
     s += '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="#1c2430" stroke-width="2.6" stroke-linejoin="round"/>';
@@ -203,7 +203,8 @@ function layoutSVG(t, ch) {
          'paint-order="stroke" stroke="#fff" stroke-width="5">5/2 ' + (dbl ? '양측' : '편측') + ' 솔레노이드</text>';
   });
   s += '<path d="M' + (24 + 68) + ' ' + 216 + 'H' + (24 + bw * (cyls.length - 1) + 68) + '" stroke="#e5484d" stroke-width="2.4"/>';
-  s += '<text x="' + (W / 2) + '" y="' + 232 + '" text-anchor="middle" font-size="11" fill="#e5484d" font-weight="700">공급(서비스 유닛 0.5 MPa)</text>';
+  var sup = ch && ch.kind === 'supply';   /* 상자 C — 서비스 유닛 압력 바꾸기 */
+  s += '<text x="' + (W / 2) + '" y="' + 232 + '" text-anchor="middle" font-size="11" fill="' + (sup ? '#0f9d58' : '#e5484d') + '" font-weight="' + (sup ? 900 : 700) + '">공급(서비스 유닛 ' + (sup ? '0.5 → ' + ch.mpa : '0.5') + ' MPa)</text>';
   return s + '</svg>';
 }
 
@@ -307,6 +308,8 @@ function load(e, x, y, r, opt) {
   s += lbl(e, x - 20, y + 26, r, opt);
   return s + '</g>';
 }
+/* seq 를 글로 — 함께 움직이는 칸은 [B+ C+] 처럼 묶어 보인다(상자 C) */
+function seqText(t, sep) { return t.seq.map(function (m) { var ms = PRAC.moves(m); return ms.length > 1 ? '[' + ms.join(' ') + ']' : m; }).join(sep); }
 function fig(svg, cap) { return '<div class="figbox">' + svg + '</div>' + (cap ? '<div class="figcap">' + cap + '</div>' : ''); }
 
 /* ══ 홈 — 시험 안내 + 형 고르기 ═════════════════════════════════ */
@@ -338,7 +341,7 @@ function render() {
       var c = el('<div class="tcard"><div class="nm">' + t.title + ' ' +
         (best != null ? '<span class="pill' + (best >= 80 ? ' ok' : '') + '">최고 ' + best + '점</span>' : '') +
         (ST.learned[t.id] ? ' <span class="pill">📖 봄</span>' : '') + '</div>' +
-        '<div class="sq">' + t.seq.join(' ') + '</div>' +
+        '<div class="sq">' + seqText(t, ' ') + '</div>' +
         '<div class="row"><button class="btn btn-primary" data-a="learn">📖 배우기</button><button class="btn" data-a="test">🎯 테스트</button></div></div>');
       c.querySelector('[data-a=learn]').onclick = function () { openLearn(t, 0); };
       c.querySelector('[data-a=test]').onclick = function () { startTest(t); };
@@ -362,14 +365,15 @@ function learnPages(t) {
     (t.note ? '<div class="tip">' + t.note + '</div>' : '') });
   /* ② 변위단계선도 */
   var rows = t.seq.map(function (m, i) {
-    var y = PRAC.coilFor(t, m), c = PRAC.cylOf(t, m[0]);
-    return '<tr><td>' + (i + 1) + ' → ' + (i + 2) + '</td><td><b>' + m + '</b> ' + PRAC.moveText(m).replace(/ \(.+\)/, '') + '</td>' +
-      '<td>' + (y ? y + ' ON' : c.y[0] + ' OFF (스프링 복귀)') + '</td><td>' + K.step[i] + '</td><td>' + PRAC.doneSensor(t, m) + '</td></tr>';
+    var coil = PRAC.moves(m).map(function (x) { var y = PRAC.coilFor(t, x); return y ? y + ' ON' : PRAC.cylOf(t, x[0]).y[0] + ' OFF (스프링 복귀)'; }).join(' · ');
+    return '<tr><td>' + (i + 1) + ' → ' + (i + 2) + '</td><td><b>' + PRAC.moves(m).join(' ') + '</b> ' + PRAC.moveText(m).replace(/ \(.+\)/, '') + '</td>' +
+      '<td>' + coil + '</td><td>' + K.step[i] + '</td><td>' + PRAC.doneSensor(t, m) + '</td></tr>';
   }).join('');
+  var multi = t.seq.some(function (m) { return PRAC.moves(m).length > 1; });
   pages.push({ t: '② 변위단계선도 읽기', h:
-    fig(dispSVG(t), '선이 올라가면 전진(0→1), 내려가면 후진(1→0). 한 칸에 실린더 하나만 움직인다.') +
+    fig(dispSVG(t), '선이 올라가면 전진(0→1), 내려가면 후진(1→0). ' + (multi ? '<b>이 형은 한 칸에서 둘 이상이 함께 움직이는 곳이 있다</b> — 그 칸은 스텝 릴레이 하나가 코일을 함께 켜고, 감지기 둘이 다 눌려야(직렬) 다음 스텝으로 간다.' : '한 칸에 실린더 하나만 움직인다.')) +
     '<table class="cmp"><tr><th>구간</th><th>동작</th><th>코일</th><th>맡는 스텝 릴레이</th><th>끝나면 눌리는 감지기</th></tr>' + rows + '</table>' +
-    '<div class="tip">순서를 글로 적어 두면 회로가 저절로 나온다: <b>' + t.seq.join(' → ') + '</b>. ' +
+    '<div class="tip">순서를 글로 적어 두면 회로가 저절로 나온다: <b>' + seqText(t, ' → ') + '</b>. ' +
     '각 동작이 끝났다는 신호(감지기)가 <b>다음 스텝 릴레이를 켜는 조건</b>이 된다.</div>' });
   /* ③ 제어 회로 */
   pages.push({ t: '③ 스텝 회로 — 동작 하나에 릴레이 하나', h:
@@ -420,7 +424,7 @@ function learnPages(t) {
       if (changedOut || ch.kind === 'sol') h += fig(ladderSVG(L2.out), '바꾼 뒤 출력 회로 — 초록색이 바뀐 곳.');
       if (ch.kind === 'sol' && ch.to === 1) h += '<div class="muted">후진 코일 ' + PRAC.cylOf(t, ch.cyl).y[1] + ' 줄이 없어졌다.</div>';
     } else {
-      h += fig(layoutSVG(t, ch), '초록 상자가 새로 다는 부품 자리.');
+      h += fig(layoutSVG(t, ch), ch.kind === 'supply' ? '초록 글자가 바꾸는 곳 — 부품은 그대로.' : '초록 상자가 새로 다는 부품 자리.');
       if (info.link) h += '<a class="linkcard" href="index.html"><b>직접 해 보기 →</b> 공유압 마스터 · 🔧 회로 실습 · 과제 ' + info.link +
         ' <span class="muted">(' + (info.link === 4 ? '복귀를 빠르게 — 급속 배기 밸브' : '속도를 고르게 — 미터인 · 미터아웃') + ')</span></a>';
     }
@@ -480,10 +484,19 @@ function buildQuestions(t) {
   pick(t.seq.map(function (m, i) { return i; }), Math.min(3, n)).sort(function (a, b) { return a - b; }).forEach(function (i) {
     var m = t.seq[i];
     if (t.seq.indexOf(m) !== i) return;        /* 같은 동작이 두 번이면 건너뜀 */
-    var o = opts(PRAC.moveText(m), allMoves.map(PRAC.moveText));
+    var ms = PRAC.moves(m), pool = allMoves.map(PRAC.moveText);
+    if (ms.length > 1) {                       /* 함께 움직이는 칸 — 오답도 같은 수의 묶음으로(길이로 풀리지 않게) */
+      pool = [];
+      (function grow(from, acc) {              /* 실린더가 겹치지 않는 같은 개수 묶음 모두 */
+        if (acc.length === ms.length) { pool.push(PRAC.moveText(acc.join(''))); return; }
+        for (var a = from; a < allMoves.length; a++) if (!acc.some(function (x) { return x[0] === allMoves[a][0]; })) grow(a + 1, acc.concat([allMoves[a]]));
+      }(0, []));
+    }
+    var o = opts(PRAC.moveText(m), pool);
     Q.push({ sec: '선도 읽기', q: '변위단계선도에서 <b>' + (i + 1) + ' → ' + (i + 2) + '</b> 구간(노란 칸)에 움직이는 것은?', ch: o.ch, a: o.a,
       fig: function () { return fig(dispSVG(t, i + 1)); },
-      ex: '그 칸에서 기울어진 선은 실린더 ' + m[0] + ' 하나다 — 선이 ' + (m[1] === '+' ? '올라가면 전진' : '내려가면 후진') + '.' });
+      ex: ms.length > 1 ? '그 칸에서 기울어진 선이 ' + ms.length + '개다 — ' + ms.map(function (x) { return x[0] + ' ' + (x[1] === '+' ? '전진(올라감)' : '후진(내려감)'); }).join(' · ') + ' 이 함께 움직인다.'
+                        : '그 칸에서 기울어진 선은 실린더 ' + m[0] + ' 하나다 — 선이 ' + (m[1] === '+' ? '올라가면 전진' : '내려가면 후진') + '.' });
   });
   /* 나. 전환 조건 — 스텝 줄 · 리셋 줄에서 4개 */
   var condRungs = L.ctrl.filter(function (r) { return /^K\d+$/.test(r.id) && r.id !== K.step[0]; }).concat(L.ctrl.filter(function (r) { return r.id === 'reset'; }));
@@ -503,7 +516,7 @@ function buildQuestions(t) {
       ex: r.why });
   });
   /* 라. 코일 고르기 1 */
-  var withCoil = t.seq.filter(function (m) { return PRAC.coilFor(t, m); });
+  var withCoil = [].concat.apply([], t.seq.map(PRAC.moves)).filter(function (m) { return PRAC.coilFor(t, m); });
   var mc = pick(withCoil, 1)[0], coils = [];
   t.cyl.forEach(function (c) { coils = coils.concat(c.y); });
   var oc = opts(PRAC.coilFor(t, mc), coils);
