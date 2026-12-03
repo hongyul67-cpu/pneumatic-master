@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공유압 마스터 — 실기 공개문제</title>
+<!-- 수업용 「모두 같은 문제」 — 다른 공용 스크립트보다 먼저 -->
+<script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e2e5ea; --tx:#1c2430; --dim:#6b7684;
+    --pri:#2563eb; --ok:#12a150; --no:#e5484d; --warn:#f5a524; --chg:#0f9d58; --ask:#e8590c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+       font:15px/1.65 "Pretendard","맑은 고딕",system-ui,sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:16px 14px 120px}
+  header{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+  header h1{font-size:20px;margin:0;font-weight:800}
+  header .sub{color:var(--dim);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;
+       font-weight:700;cursor:pointer;font-size:14px;color:var(--tx)}
+  .btn-primary{background:var(--pri);border-color:var(--pri);color:#fff}
+  .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .muted{color:var(--dim);font-size:13px}
+  .pill{display:inline-block;background:#eef1f5;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;color:var(--dim)}
+  .pill.ok{background:#eafaf1;color:#0d7a3c}
+  .kw{background:#eef4ff;color:#1d4ed8;border-radius:6px;padding:1px 6px;font-weight:700}
+  ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin:2px 0}
+  details.exam summary{cursor:pointer;font-weight:800}
+  details.exam h4{margin:12px 0 4px;font-size:14px}
+
+  .typegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .tcard{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+  .tcard .nm{font-weight:900;font-size:17px}
+  .tcard .sq{font-family:Consolas,monospace;font-weight:700;color:#334;margin:4px 0 10px;letter-spacing:.5px}
+  .tcard .btn{padding:8px 12px;font-size:13.5px}
+
+  .pager{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}
+  .pager button{min-width:32px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);
+                font-weight:800;cursor:pointer;color:var(--dim);font-size:12.5px;padding:0 8px}
+  .pager button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  .pg h2{font-size:18px;margin:0 0 10px}
+  .figbox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;margin:10px 0}
+  .figbox svg{display:block;height:auto}
+  .figcap{color:var(--dim);font-size:12.5px;margin:-4px 0 10px}
+  table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  table.cmp th{background:#f2f5fa}
+  .why{margin:6px 0 0;padding-left:20px;font-size:13.5px} .why li{margin:3px 0}
+  .tip{background:#fffaf0;border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:9px 13px;margin:10px 0;font-size:14px}
+  .chgnote{background:#effaf3;border-left:3px solid var(--chg);border-radius:0 8px 8px 0;padding:9px 13px;margin:10px 0;font-size:14px}
+  .navrow{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+
+  .qnum{color:var(--dim);font-size:13px;font-weight:700}
+  .qtext{font-size:17px;font-weight:700;margin:6px 0 12px;line-height:1.5}
+  .choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);
+          border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;color:var(--tx)}
+  .choice:hover{border-color:var(--pri)}
+  .choice.correct{border-color:var(--ok);background:#eafaf1}
+  .choice.wrong{border-color:var(--no);background:#fdeeee}
+  .explain{background:#f8fafc;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:10px;color:#334}
+  .progress{height:8px;background:#e8ebf0;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+  .progress > i{display:block;height:100%;background:var(--pri);width:0;transition:width .25s}
+  .score{font-size:34px;font-weight:900;letter-spacing:-1px}
+  .linkcard{display:block;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;padding:12px 14px;text-decoration:none;color:var(--tx);margin-top:10px}
+  .linkcard b{color:var(--pri)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>공유압 실기 공개문제</h1>
+    <span class="sub" id="hdSub"></span>
+  </header>
+  <div id="view"></div>
+</div>
+
+<!-- 자료 : 틀(prac-data.js) → 공기압(prac-pn.js) → 유압(prac-hy.js, 상자 D 가 만들면 아래에 한 줄 더한다) -->
+<script src="prac-data.js"></script>
+<script src="prac-pn.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   공유압 마스터 — 실기 공개문제 화면 (형 고르기 → 📖 배우기 → 🎯 테스트 → 결과 제출)
+   규약 : https://github.com/hongyul67-cpu/links/blob/master/CONVENTIONS.md
+   자료를 고칠 곳은 prac-pn.js · prac-hy.js, 틀은 prac-data.js 입니다.
+   그림(장치 배치 · 변위단계선도 · 래더)은 모두 자료로 이 화면이 그린다.
+   ?only=pn2 : 그 형만 바로 연다(형 하나씩 확인할 때)
+   ══════════════════════════════════════════════════════════════ */
+'use strict';
+
+var CFG = { storeKey: 'pneumatic-practical_v1', toolName: '공유압 마스터 실기' };
+var $ = function (s) { return document.querySelector(s); };
+var el = function (h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+function shuffle(a) { return a.map(function (v) { return [Math.random(), v]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (v) { return v[1]; }); }
+function pick(a, k) { return shuffle(a).slice(0, k); }
+function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
+
+var ST = (function () { try { return Object.assign({ best: {}, learned: {} }, JSON.parse(localStorage.getItem(CFG.storeKey) || '{}')); } catch (e) { return { best: {}, learned: {} }; } }());
+function save() { try { localStorage.setItem(CFG.storeKey, JSON.stringify(ST)); } catch (e) {} }
+
+var ONLY = (location.search.match(/[?&]only=([a-z]+\d+)/) || [])[1] || null;
+var VIEW = 'home', lastResult = null;
+
+/* 뒤로 단추(links/backbar.js) — 형 화면에서는 형 목록으로 */
+window.BACKBAR_HOME = function () { goHome(); };
+window.BACKBAR_ATHOME = function () { return VIEW === 'home'; };
+
+/* ══ 그림 1 : 변위단계선도 ═════════════════════════════════════ */
+function dispSVG(t, hi) {
+  var n = t.seq.length, cw = 62, rh = 52, lx = 92, top = 26;
+  var W = lx + cw * n + 30, H = top + rh * t.cyl.length + 10;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" style="max-width:100%;min-width:' + Math.min(W, 460) + 'px" font-family="맑은 고딕,sans-serif">';
+  if (hi) s += '<rect x="' + (lx + cw * (hi - 1)) + '" y="' + (top - 6) + '" width="' + cw + '" height="' + (rh * t.cyl.length + 6) + '" fill="#fff1d6"/>';
+  for (var i = 0; i <= n; i++) {
+    var x = lx + cw * i;
+    s += '<line x1="' + x + '" y1="' + (top - 4) + '" x2="' + x + '" y2="' + (H - 8) + '" stroke="#d5dbe4"/>';
+    s += '<text x="' + x + '" y="14" font-size="11.5" text-anchor="middle" fill="#6b7684">' + (i === n ? (n + 1) + '=1' : i + 1) + '</text>';
+  }
+  t.cyl.forEach(function (c, r) {
+    var y1 = top + rh * r + 8, y0 = y1 + rh - 22, v = 0, pts = [];
+    s += '<text x="8" y="' + (y1 + 20) + '" font-size="14" font-weight="700" fill="#1c2430">실린더 ' + c.n + '</text>';
+    s += '<text x="' + (lx - 8) + '" y="' + (y1 + 4) + '" font-size="10" text-anchor="end" fill="#9aa4b2">1</text>';
+    s += '<text x="' + (lx - 8) + '" y="' + (y0 + 4) + '" font-size="10" text-anchor="end" fill="#9aa4b2">0</text>';
+    s += '<line x1="' + lx + '" y1="' + y0 + '" x2="' + (lx + cw * n) + '" y2="' + y0 + '" stroke="#e8ebf0"/>';
+    pts.push([lx, y0]);
+    for (var i = 0; i < n; i++) {
+      if (t.seq[i][0] === c.n) v = t.seq[i][1] === '+' ? 1 : 0;
+      pts.push([lx + cw * (i + 1), v ? y1 : y0]);
+    }
+    s += '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="#1c2430" stroke-width="2.6" stroke-linejoin="round"/>';
+  });
+  return s + '</svg>';
+}
+
+/* ══ 그림 2 : 공기압 회로(간이 배치도) — 실린더 · 밸브 · 감지기 위치 ════ */
+function layoutSVG(t, ch) {
+  var cyls = t.cyl, bw = 210, W = 30 + bw * cyls.length, H = 236;
+  var marks = {};                         /* 속도 · 압력 부품 표시: { 'C': {side:'head'|'rod', txt} } */
+  if (ch && (ch.kind === 'speed' || ch.kind === 'pressure')) {
+    String(ch.cyl).split(/\s*·\s*/).forEach(function (cn) {
+      var head;
+      if (ch.kind === 'pressure') head = ch.dir !== '-';
+      else if (ch.how === 'meterIn') head = ch.dir === '+';
+      else head = ch.dir === '-';          /* 미터아웃 · 급속배기 = 빠져나가는 쪽 */
+      marks[cn] = { side: head ? 'head' : 'rod', txt: ch.kind === 'pressure' ? '감압' : (ch.how === 'quick' ? '급속배기' : '유량조절') };
+    });
+  }
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" style="max-width:100%;min-width:' + Math.min(W, 520) + 'px" font-family="맑은 고딕,sans-serif" font-size="12">';
+  cyls.forEach(function (c, i) {
+    var x = 24 + bw * i, cy = 30;
+    /* 실린더 */
+    s += '<text x="' + (x + 4) + '" y="' + (cy - 10) + '" font-size="16" font-weight="900">' + c.n + '</text>';
+    s += '<rect x="' + (x + 20) + '" y="' + cy + '" width="96" height="30" fill="#fff" stroke="#1c2430" stroke-width="2"/>';
+    s += '<rect x="' + (x + 34) + '" y="' + (cy + 2) + '" width="6" height="26" fill="#1c2430"/>';
+    s += '<line x1="' + (x + 40) + '" y1="' + (cy + 15) + '" x2="' + (x + 150) + '" y2="' + (cy + 15) + '" stroke="#1c2430" stroke-width="5"/>';
+    /* 감지기 — 후진 끝(로드가 들어와 있을 때 닿는 곳) · 전진 끝 */
+    [[0, x + 150], [1, x + 186]].forEach(function (p) {
+      var ls = c.ls[p[0]], sen = ch && ch.kind === 'sensor' && ch.ls.indexOf(ls) >= 0;
+      s += '<line x1="' + p[1] + '" y1="' + (cy - 6) + '" x2="' + p[1] + '" y2="' + (cy + 6) + '" stroke="' + (sen ? '#0f9d58' : '#1c2430') + '" stroke-width="2.4"/>';
+      if (sen) s += '<path d="M' + p[1] + ' ' + (cy - 16) + 'l5 5-5 5-5-5z" fill="#0f9d58"/>';
+      s += '<text x="' + p[1] + '" y="' + (cy - (sen ? 20 : 10)) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (sen ? '#0f9d58' : '#1c2430') + '">' + ls + '</text>';
+    });
+    s += '<text x="' + (x + 168) + '" y="' + (cy + 31) + '" text-anchor="middle" font-size="10" fill="#6b7684">후진끝 · 전진끝</text>';
+    /* 관로 — 헤드 쪽(왼쪽 포트) · 로드 쪽(오른쪽 포트) */
+    var vy = 140, hx = x + 30, rx = x + 106;
+    var m = marks[c.n];
+    s += '<path d="M' + hx + ' ' + (cy + 30) + 'V' + vy + '" stroke="#2f80ed" stroke-width="2.6" fill="none"/>';
+    s += '<path d="M' + rx + ' ' + (cy + 30) + 'V' + vy + '" stroke="#2f80ed" stroke-width="2.6" fill="none"/>';
+    s += '<text x="' + (hx - 4) + '" y="' + (cy + 46) + '" text-anchor="end" font-size="10" fill="#6b7684">헤드</text>';
+    s += '<text x="' + (rx + 4) + '" y="' + (cy + 46) + '" font-size="10" fill="#6b7684">로드</text>';
+    if (m) {
+      var mx = m.side === 'head' ? hx : rx;
+      s += '<rect x="' + (mx - 30) + '" y="' + (cy + 62) + '" width="60" height="22" rx="5" fill="#effaf3" stroke="#0f9d58" stroke-width="2"/>';
+      s += '<text x="' + mx + '" y="' + (cy + 77) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#0f9d58">' + m.txt + '</text>';
+    }
+    /* 밸브 5/2 — 칸 두 개 */
+    var vx = x + 34, vw = 68;
+    var dbl = c.sol === 2, chgV = ch && ch.kind === 'sol' && ch.cyl === c.n;
+    var col = chgV ? '#0f9d58' : '#1c2430';
+    s += '<rect x="' + vx + '" y="' + vy + '" width="' + vw + '" height="30" fill="#fff" stroke="' + col + '" stroke-width="2"/>';
+    s += '<line x1="' + (vx + vw / 2) + '" y1="' + vy + '" x2="' + (vx + vw / 2) + '" y2="' + (vy + 30) + '" stroke="' + col + '" stroke-width="2"/>';
+    s += '<path d="M' + (vx + 8) + ' ' + (vy + 24) + 'L' + (vx + 26) + ' ' + (vy + 6) + 'M' + (vx + 42) + ' ' + (vy + 6) + 'L' + (vx + 60) + ' ' + (vy + 24) + '" stroke="' + col + '" stroke-width="1.6"/>';
+    /* 왼쪽 솔레노이드(전진 코일) */
+    s += '<rect x="' + (vx - 22) + '" y="' + (vy + 6) + '" width="20" height="18" fill="#fff" stroke="' + col + '" stroke-width="1.8"/>';
+    s += '<line x1="' + (vx - 20) + '" y1="' + (vy + 22) + '" x2="' + (vx - 4) + '" y2="' + (vy + 8) + '" stroke="' + col + '" stroke-width="1.4"/>';
+    s += '<text x="' + (vx - 12) + '" y="' + (vy + 44) + '" text-anchor="middle" font-weight="800">' + c.y[0] + '</text>';
+    if (dbl) {
+      s += '<rect x="' + (vx + vw + 2) + '" y="' + (vy + 6) + '" width="20" height="18" fill="#fff" stroke="' + col + '" stroke-width="1.8"/>';
+      s += '<line x1="' + (vx + vw + 4) + '" y1="' + (vy + 22) + '" x2="' + (vx + vw + 20) + '" y2="' + (vy + 8) + '" stroke="' + col + '" stroke-width="1.4"/>';
+      s += '<text x="' + (vx + vw + 12) + '" y="' + (vy + 44) + '" text-anchor="middle" font-weight="800" fill="' + col + '">' + esc(c.y[1]) + '</text>';
+    } else {
+      s += '<path d="M' + (vx + vw) + ' ' + (vy + 15) + 'l4 -7 4 14 4 -14 4 14 4 -7" stroke="#6b7684" stroke-width="1.6" fill="none"/>';
+      s += '<text x="' + (vx + vw + 14) + '" y="' + (vy + 44) + '" text-anchor="middle" font-size="10" fill="#6b7684">스프링</text>';
+    }
+    /* 공급 — 선을 먼저 긋고 글자를 흰 테두리로 그 위에 */
+    s += '<path d="M' + (vx + vw / 2) + ' ' + (vy + 30) + 'V' + (vy + 76) + '" stroke="#e5484d" stroke-width="2.4"/>';
+    s += '<text x="' + (vx + vw / 2) + '" y="' + (vy + 62) + '" text-anchor="middle" font-size="11" fill="' + col + '" font-weight="700" ' +
+         'paint-order="stroke" stroke="#fff" stroke-width="5">5/2 ' + (dbl ? '양측' : '편측') + ' 솔레노이드</text>';
+  });
+  s += '<path d="M' + (24 + 68) + ' ' + 216 + 'H' + (24 + bw * (cyls.length - 1) + 68) + '" stroke="#e5484d" stroke-width="2.4"/>';
+  s += '<text x="' + (W / 2) + '" y="' + 232 + '" text-anchor="middle" font-size="11" fill="#e5484d" font-weight="700">공급(서비스 유닛 0.5 MPa)</text>';
+  return s + '</svg>';
+}
+
+/* ══ 그림 3 : 전기 래더(세로 줄 — 시험지 답안과 같은 모양) ══════════════
+   rungs = PRAC.ladder() 의 ctrl 또는 out. opt.hi = 강조할 줄 id 목록, opt.blank(e, r) = true 면 그 소자 이름을 ? 로 */
+var CW = 74, EH = 48, LH = 40;
+function ladderSVG(rungs, opt) {
+  opt = opt || {};
+  var hi = opt.hi || [];
+  var cols = rungs.map(function (r) { return r.par ? r.par.length : 1; });
+  var need = rungs.map(function (r) {
+    var ph = r.par ? Math.max.apply(null, r.par.map(function (b) { return b.length; })) * EH + 10 : 0;
+    return ph + (r.ser || []).length * EH;
+  });
+  var inner = Math.max.apply(null, need) + LH + 30;
+  var y0 = 30, yB = y0 + inner, H = yB + 26;
+  var W = 40 + cols.reduce(function (a, b) { return a + b; }, 0) * CW;
+  /* 글자가 읽히도록 원래 크기의 85% 아래로는 줄이지 않는다 — 넘치면 상자 안에서 옆으로 민다 */
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" style="min-width:' + Math.round(W * 0.85) + 'px;max-width:100%" font-family="맑은 고딕,sans-serif">';
+  var x = 40;
+  var draws = [];
+  rungs.forEach(function (r, ri) {
+    var nb = cols[ri], x0 = x + CW * 0.62;
+    if (hi.indexOf(r.id) >= 0) s += '<rect x="' + (x + 2) + '" y="' + (y0 - 2) + '" width="' + (nb * CW - 4) + '" height="' + (yB - y0 + 4) + '" rx="8" fill="#fff6df"/>';
+    var y = y0 + 8;
+    if (r.par) {
+      var depth = Math.max.apply(null, r.par.map(function (b) { return b.length; }));
+      r.par.forEach(function (b, k) {
+        var bx = x0 + k * CW, by = y0 + 8;
+        draws.push(dot(bx, y0)); draws.push(wire(bx, y0, bx, by));
+        b.forEach(function (e) { draws.push(elem(e, bx, by, r, opt)); by += EH; });
+        draws.push(wire(bx, by, bx, y0 + 8 + depth * EH));
+      });
+      y = y0 + 8 + depth * EH;
+      if (nb > 1) { draws.push(wire(x0, y, x0 + (nb - 1) * CW, y)); draws.push(dot(x0, y)); }
+      draws.push(wire(x0, y, x0, y + 10)); y += 10;
+    } else {
+      draws.push(dot(x0, y0)); draws.push(wire(x0, y0, x0, y));
+    }
+    (r.ser || []).forEach(function (e) { draws.push(elem(e, x0, y, r, opt)); y += EH; });
+    var yl = yB - 8 - LH;
+    draws.push(wire(x0, y, x0, yl));
+    draws.push(load(r.load, x0, yl, r, opt));
+    draws.push(wire(x0, yl + LH, x0, yB)); draws.push(dot(x0, yB));
+    x += nb * CW;
+  });
+  s += '<line x1="20" y1="' + y0 + '" x2="' + (W - 10) + '" y2="' + y0 + '" stroke="#e5484d" stroke-width="2.6"/>';
+  s += '<line x1="20" y1="' + yB + '" x2="' + (W - 10) + '" y2="' + yB + '" stroke="#2f80ed" stroke-width="2.6"/>';
+  s += '<text x="4" y="' + (y0 - 8) + '" font-size="11" font-weight="800" fill="#e5484d">+24V</text>';
+  s += '<text x="4" y="' + (yB + 18) + '" font-size="11" font-weight="800" fill="#2f80ed">0V</text>';
+  return s + draws.join('') + '</svg>';
+}
+function wire(x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#1c2430" stroke-width="1.6"/>'; }
+function dot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="2.8" fill="#1c2430"/>'; }
+function lbl(e, x, y, r, opt, anchor) {
+  var ask = opt.blank && opt.blank(e, r), col = ask ? '#e8590c' : (e.chg ? '#0f9d58' : '#1c2430');
+  var txt = ask ? '?' : esc(e.n);
+  var s = '';
+  if (ask) s += '<rect x="' + (x - 30) + '" y="' + (y - 14) + '" width="30" height="19" rx="4" fill="#fff0e6" stroke="#e8590c" stroke-width="1.6"/>';
+  return s + '<text x="' + (ask ? x - 15 : x) + '" y="' + y + '" font-size="12" font-weight="800" text-anchor="' + (ask ? 'middle' : (anchor || 'end')) + '" fill="' + col + '">' + txt + '</text>';
+}
+function elem(e, x, y, r, opt) {
+  var col = e.chg ? '#0f9d58' : '#1c2430', nc = /^(nc|cnc|lsb)$/.test(e.t);
+  var s = '<g' + (e.chg ? ' class="chg"' : '') + '>' + (opt.noWhy ? '' : '<title>' + esc(r.why || '') + '</title>');
+  s += wire(x, y, x, y + 14) + wire(x, y + 34, x, y + EH);
+  if (nc) {
+    s += '<line x1="' + x + '" y1="' + (y + 14) + '" x2="' + (x + 9) + '" y2="' + (y + 14) + '" stroke="' + col + '" stroke-width="1.8"/>';
+    s += '<line x1="' + x + '" y1="' + (y + 34) + '" x2="' + (x + 11) + '" y2="' + (y + 11) + '" stroke="' + col + '" stroke-width="2"/>';
+  } else {
+    s += '<line x1="' + x + '" y1="' + (y + 34) + '" x2="' + (x - 10) + '" y2="' + (y + 16) + '" stroke="' + col + '" stroke-width="2"/>';
+  }
+  var lx = x - 14;
+  if (e.t === 'pb') {
+    s += '<path d="M' + (x - 5) + ' ' + (y + 25) + 'H' + (x - 15) + 'M' + (x - 15) + ' ' + (y + 19) + 'V' + (y + 31) + '" stroke="' + col + '" stroke-width="1.6" stroke-dasharray="3 2"/>';
+    lx = x - 19;
+  } else if (e.t === 'sen') {
+    s += '<path d="M' + (x - 18) + ' ' + (y + 19) + 'l6 6-6 6-6-6z" fill="none" stroke="' + col + '" stroke-width="1.6"/>';
+    lx = x - 27;
+  } else if (e.t === 'tno') {
+    s += '<path d="M' + (x - 9) + ' ' + (y + 20) + 'a5 5 0 0 0 0 10" fill="none" stroke="' + col + '" stroke-width="1.6"/>';
+    lx = x - 16;
+  }
+  s += lbl(e, lx, y + 29, r, opt);
+  if (e.t === 'sen') s += '<text x="' + lx + '" y="' + (y + 41) + '" font-size="9" text-anchor="end" fill="' + col + '">' + esc(e.s) + '</text>';
+  return s + '</g>';
+}
+function load(e, x, y, r, opt) {
+  var col = e.chg ? '#0f9d58' : '#1c2430';
+  var s = '<g' + (e.chg ? ' class="chg"' : '') + '>' + (opt.noWhy ? '' : '<title>' + esc(r.why || '') + '</title>') + wire(x, y, x, y + 8) + wire(x, y + 32, x, y + LH);
+  if (e.t === 'H') {
+    s += '<circle cx="' + x + '" cy="' + (y + 20) + '" r="11" fill="#fff" stroke="' + col + '" stroke-width="2"/>';
+    s += '<path d="M' + (x - 7.5) + ' ' + (y + 12.5) + 'l15 15M' + (x + 7.5) + ' ' + (y + 12.5) + 'l-15 15" stroke="' + col + '" stroke-width="1.6"/>';
+  } else {
+    var w = e.t === 'C' || e.t === 'T' ? 36 : 30;
+    s += '<rect x="' + (x - w / 2) + '" y="' + (y + 8) + '" width="' + w + '" height="24" fill="#fff" stroke="' + col + '" stroke-width="2"/>';
+    if (e.t === 'Y') s += '<line x1="' + (x - 13) + '" y1="' + (y + 30) + '" x2="' + (x + 13) + '" y2="' + (y + 10) + '" stroke="' + col + '" stroke-width="1.4"/>';
+    if (e.t === 'C') s += '<text x="' + x + '" y="' + (y + 25) + '" font-size="11" text-anchor="middle" font-weight="800" fill="' + col + '">' + e.set + '회</text>';
+    if (e.t === 'R') s += '<text x="' + x + '" y="' + (y + 25) + '" font-size="11" text-anchor="middle" font-weight="800" fill="' + col + '">리셋</text>';
+    if (e.t === 'T') s += '<text x="' + x + '" y="' + (y + 25) + '" font-size="11" text-anchor="middle" font-weight="800" fill="' + col + '">' + e.sec + '초</text>';
+  }
+  s += lbl(e, x - 20, y + 26, r, opt);
+  return s + '</g>';
+}
+function fig(svg, cap) { return '<div class="figbox">' + svg + '</div>' + (cap ? '<div class="figcap">' + cap + '</div>' : ''); }
+
+/* ══ 홈 — 시험 안내 + 형 고르기 ═════════════════════════════════ */
+function goHome() { VIEW = 'home'; render(); }
+function render() {
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  var list = PRAC.types.filter(function (t) { return !ONLY || t.id === ONLY; });
+  var cnt = [['pn', '공기압'], ['hy', '유압']].map(function (g) {
+    var k = PRAC.types.filter(function (t) { return t.kind === g[0]; }).length;
+    return k ? g[1] + ' ' + k + '형' : '';
+  }).filter(Boolean).join(' · ');
+  $('#hdSub').textContent = cnt + ' — 공유압기능사 실기 공개문제(2022 제1회부터)';
+  var E = PRAC.exam.pn;
+  v.appendChild(el('<div class="card"><details class="exam"><summary>🏭 시험장은 이렇게 생겼다 — ' + E.name + ' (' + E.time + ')</summary>' +
+    '<h4>하는 일 순서</h4><ul class="tight">' + E.flow.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<h4>꼭 지킬 것</h4><ul class="tight">' + E.rules.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<h4>실험 세트에 있는 것</h4><ul class="tight">' + E.kit.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<div class="muted">' + E.bring + '</div>' +
+    '<div class="muted" style="margin-top:6px">출처: 큐넷 공개문제 「수험자 유의사항」 · 「지급재료 · 시험장 시설 목록」을 줄여 씀.</div></details></div>'));
+  v.appendChild(el('<div class="card"><b>공부하는 순서</b> — 형을 하나 골라 <span class="kw">📖 배우기</span>로 정답 회로를 끝까지 본 다음 ' +
+    '<span class="kw">🎯 테스트</span>. 스텝 회로가 처음이면 <a href="index.html">공유압 마스터 → 📖 배우기 12. 전기공압 회로</a>부터.' +
+    '<div class="muted" style="margin-top:4px">문제지의 그림은 옮기지 않고 같은 내용을 새로 그렸다(시험문제는 공단 저작물). 시험 볼 때는 큐넷 원본 문제지로 확인할 것.</div></div>'));
+  [['pn', '🌬️ 공기압 — [제1과제] 공기압시스템 설계 및 구성'], ['hy', '🛢️ 유압 — [제2과제] 유압시스템 설계 및 구성']].forEach(function (g) {
+    var ts = list.filter(function (t) { return t.kind === g[0]; });
+    if (!ts.length) return;
+    var box = el('<div class="card"><h3>' + g[1] + '</h3><div class="typegrid"></div></div>');
+    ts.forEach(function (t) {
+      var best = ST.best[t.id];
+      var c = el('<div class="tcard"><div class="nm">' + t.title + ' ' +
+        (best != null ? '<span class="pill' + (best >= 80 ? ' ok' : '') + '">최고 ' + best + '점</span>' : '') +
+        (ST.learned[t.id] ? ' <span class="pill">📖 봄</span>' : '') + '</div>' +
+        '<div class="sq">' + t.seq.join(' ') + '</div>' +
+        '<div class="row"><button class="btn btn-primary" data-a="learn">📖 배우기</button><button class="btn" data-a="test">🎯 테스트</button></div></div>');
+      c.querySelector('[data-a=learn]').onclick = function () { openLearn(t, 0); };
+      c.querySelector('[data-a=test]').onclick = function () { startTest(t); };
+      box.querySelector('.typegrid').appendChild(c);
+    });
+    v.appendChild(box);
+  });
+  if (ONLY && list.length === 1 && VIEW === 'home' && !render.once) { render.once = 1; openLearn(list[0], 0); }
+}
+
+/* ══ 📖 배우기 — 정답을 다 보여 준다 ════════════════════════════ */
+function learnPages(t) {
+  var L = PRAC.ladder(t), K = L.K, n = t.seq.length, pages = [];
+  /* ① 무엇을 만드나 */
+  pages.push({ t: '① 무엇을 만드나', h:
+    '<p>실린더 <b>' + t.cyl.map(function (c) { return c.n; }).join(' · ') + '</b> 를 변위단계선도 순서대로 움직이는 전기공압 회로를 짠다.</p>' +
+    fig(layoutSVG(t), '공기압 회로를 간단히 그린 배치도 — 밸브 왼쪽 코일이 전진, 오른쪽 코일(또는 스프링)이 후진.') +
+    '<table class="cmp"><tr><th style="width:110px">기본동작</th><td><b>' + t.start.basic + '</b> 를 누르면 선도대로 <b>1사이클</b></td></tr>' +
+    '<tr><th>연속동작</th><td><b>' + t.start.cont + '</b> 를 누르면 <b>' + t.start.cycles + '사이클</b> 돌고 멈춤 · 자동 리셋</td></tr>' +
+    '<tr><th>시스템 유지보수</th><td>' + t.changes.map(function (c) { return c.k + ') ' + PRAC.changeInfo(t, c).title; }).join('<br>') + '</td></tr></table>' +
+    (t.note ? '<div class="tip">' + t.note + '</div>' : '') });
+  /* ② 변위단계선도 */
+  var rows = t.seq.map(function (m, i) {
+    var y = PRAC.coilFor(t, m), c = PRAC.cylOf(t, m[0]);
+    return '<tr><td>' + (i + 1) + ' → ' + (i + 2) + '</td><td><b>' + m + '</b> ' + PRAC.moveText(m).replace(/ \(.+\)/, '') + '</td>' +
+      '<td>' + (y ? y + ' ON' : c.y[0] + ' OFF (스프링 복귀)') + '</td><td>' + K.step[i] + '</td><td>' + PRAC.doneSensor(t, m) + '</td></tr>';
+  }).join('');
+  pages.push({ t: '② 변위단계선도 읽기', h:
+    fig(dispSVG(t), '선이 올라가면 전진(0→1), 내려가면 후진(1→0). 한 칸에 실린더 하나만 움직인다.') +
+    '<table class="cmp"><tr><th>구간</th><th>동작</th><th>코일</th><th>맡는 스텝 릴레이</th><th>끝나면 눌리는 감지기</th></tr>' + rows + '</table>' +
+    '<div class="tip">순서를 글로 적어 두면 회로가 저절로 나온다: <b>' + t.seq.join(' → ') + '</b>. ' +
+    '각 동작이 끝났다는 신호(감지기)가 <b>다음 스텝 릴레이를 켜는 조건</b>이 된다.</div>' });
+  /* ③ 제어 회로 */
+  pages.push({ t: '③ 스텝 회로 — 동작 하나에 릴레이 하나', h:
+    '<p>스텝 릴레이 <b>' + K.step[0] + '~' + K.step[n - 1] + '</b> 가 동작을 하나씩 맡는다. 각 줄은 <b>(전환 조건 | 자기유지) · 앞 스텝 a접점</b> 모양 — ' +
+    '앞 스텝이 살아 있어야만 다음 스텝이 켜지므로 순서가 뒤엉키지 않는다.</p>' +
+    fig(ladderSVG(L.ctrl), '제어 회로 — 줄에 마우스를 올리면 설명이 뜬다. 맨 왼쪽 세 줄은 ⑤ 연속동작에서 본다.') +
+    '<ul class="why">' + L.ctrl.map(function (r) { return '<li><b>' + r.load.n + (r.load.t === 'R' ? ' 리셋' : '') + '</b> — ' + r.why + '</li>'; }).join('') + '</ul>' });
+  /* ④ 출력 회로 */
+  pages.push({ t: '④ 출력 회로 — 솔레노이드 켜고 끄기', h:
+    fig(ladderSVG(L.out), '출력 회로 — 스텝 릴레이 접점으로 솔레노이드 코일을 켠다.') +
+    '<div class="tip"><b>규칙 하나</b>: 그 동작의 코일을 <b>자기 스텝 a접점</b>으로 켜고, 같은 실린더가 <b>반대로 움직이는 스텝의 b접점</b>으로 끈다.<br>' +
+    '양측 밸브에서 전진 · 후진 코일이 동시에 켜지면 밸브가 먼저 켜진 쪽에 머물러 다음 동작이 안 된다 — b접점이 그것을 막는다. ' +
+    '편측 밸브는 코일을 끄는 순간이 곧 후진이다.</div>' +
+    '<ul class="why">' + L.out.map(function (r) { return '<li>' + r.why + '</li>'; }).join('') + '</ul>' +
+    '<div class="muted">다른 답안에는 「바로 다음 스텝 b접점」으로 끄는 것도 있다 — 두 코일이 겹치지만 않으면 동작은 같다. ' +
+    '이 도구는 위 규칙 하나로 통일했다(그래야 양측 → 편측 바꾸기가 쉽다).</div>' });
+  /* ⑤ 연속동작 */
+  pages.push({ t: '⑤ 연속동작 ' + t.start.cycles + '사이클 — 연속 릴레이와 카운터', h:
+    fig(ladderSVG(L.ctrl, { hi: ['cont', 'cnt', 'rst', 'K1'] }), '노랗게 칠한 네 줄이 연속동작 부분.') +
+    '<ol class="why"><li><b>' + t.start.cont + '</b> 를 누르면 카운터 ' + K.cnt + ' 가 0 으로 리셋되고, 연속 릴레이 <b>' + K.cont + '</b> 가 붙어 스스로 유지한다.</li>' +
+    '<li>' + K.cont + ' a접점이 ' + K.step[0] + ' 줄의 시작 단추 자리에 나란히 있어, 사이클이 끝나 리셋되면 ' + K.step[0] + ' 가 <b>곧바로 다시</b> 켜진다.</li>' +
+    '<li>마지막 스텝 ' + K.step[n - 1] + ' 가 켜질 때마다 ' + K.cnt + ' 가 하나씩 센다. ' + t.start.cycles + '번째에 ' + K.cnt + ' b접점이 열려 ' + K.cont + ' 가 떨어진다.</li>' +
+    '<li>' + K.cont + ' 가 떨어져도 지금 사이클은 스텝 자기유지로 끝까지 가고, 리셋 뒤에는 다시 시작하지 않는다 → <b>' + t.start.cycles + '사이클 뒤 정지</b>.</li></ol>' +
+    '<div class="tip">시험에서는 전원을 켠 채 <b>두 번</b> 동작시켜 본다. 카운터를 ' + t.start.cont + ' 로 리셋해 두지 않으면 두 번째 연속동작이 1사이클 만에 멈춘다.</div>' });
+  /* ⑥ 릴레이 점검 */
+  var use = PRAC.relayUse(L), rk = Object.keys(use).sort(function (a, b) { return a.localeCompare(b, 'ko', { numeric: true }); });
+  pages.push({ t: '⑥ 릴레이 점검 — 시험장 릴레이는 4C 형 9개', h:
+    '<p>쓰는 릴레이 ' + rk.length + '개 (스텝 ' + n + ' + 리셋 1 + 연속 1) — 9개 안에 든다. ' +
+    '4C 형 릴레이에는 <b>c접점 뭉치가 4개</b> 있고, 뭉치마다 a · b 가 <b>공통 단자 하나</b>를 같이 쓴다.</p>' +
+    '<table class="cmp"><tr><th>릴레이</th><th>a접점</th><th>b접점</th><th>판정</th></tr>' + rk.map(function (k) {
+      var u = use[k], sum = u.a + u.b;
+      var j = (u.a > 4 || u.b > 4) ? '<b style="color:#e5484d">모자람 — 줄을 고쳐야 한다</b>'
+            : sum > 4 ? '<b style="color:#b45309">뭉치 ' + (sum - 4) + '개는 a · b 를 같이</b>' : '그냥 된다';
+      return '<tr><td><b>' + k + '</b></td><td>' + u.a + '</td><td>' + u.b + '</td><td>' + j + '</td></tr>';
+    }).join('') + '</table>' +
+    '<div class="tip">a · b 를 합쳐 4개가 넘으면 한 뭉치에서 a 와 b 를 같이 꺼내 쓴다. 그 둘은 공통 단자가 하나라서 <b>같은 전선에 물려야</b> 한다 — ' +
+    '직렬로 이어진 접점은 순서를 바꿔도 동작이 같으니, 그 릴레이 접점을 +24V 모선 쪽(맨 위)으로 올려 두 접점의 공통을 모선에 함께 문다.</div>' +
+    '<div class="muted">배선하기 전에 이 표처럼 릴레이마다 몇 번 접점을 쓸지 적어 두면, 배선 중에 접점이 모자라 다시 뜯는 일이 없다. ' +
+    '유지보수에서 램프 · 타이머 줄이 붙으면 하나씩 더 늘어난다.</div>' });
+  /* ⑦~ 유지보수 */
+  t.changes.forEach(function (ch) {
+    var info = PRAC.changeInfo(t, ch), h = '<div class="chgnote">' + info.effect + '</div>' + (info.tip ? '<div class="tip">' + info.tip + '</div>' : '');
+    if (info.elec) {
+      var L2 = PRAC.ladder(t, ch);
+      var changedOut = L2.out.some(function (r) { return hasChg(r); }), changedCtrl = L2.ctrl.some(function (r) { return hasChg(r); });
+      if (ch.kind === 'sol' || ch.kind === 'sensor') h += fig(layoutSVG(L2.t, ch), '초록색이 바뀐 곳.');
+      if (changedCtrl) h += fig(ladderSVG(L2.ctrl), '바꾼 뒤 제어 회로 — 초록색이 바뀐 곳.');
+      if (changedOut || ch.kind === 'sol') h += fig(ladderSVG(L2.out), '바꾼 뒤 출력 회로 — 초록색이 바뀐 곳.');
+      if (ch.kind === 'sol' && ch.to === 1) h += '<div class="muted">후진 코일 ' + PRAC.cylOf(t, ch.cyl).y[1] + ' 줄이 없어졌다.</div>';
+    } else {
+      h += fig(layoutSVG(t, ch), '초록 상자가 새로 다는 부품 자리.');
+      if (info.link) h += '<a class="linkcard" href="index.html"><b>직접 해 보기 →</b> 공유압 마스터 · 🔧 회로 실습 · 과제 ' + info.link +
+        ' <span class="muted">(' + (info.link === 4 ? '복귀를 빠르게 — 급속 배기 밸브' : '속도를 고르게 — 미터인 · 미터아웃') + ')</span></a>';
+    }
+    pages.push({ t: '유지보수 ' + ch.k + ') ' + info.title, h: h });
+  });
+  return pages;
+}
+function hasChg(r) {
+  var all = [r.load].concat(r.ser || []);
+  (r.par || []).forEach(function (b) { all = all.concat(b); });
+  return all.some(function (e) { return e && e.chg; });
+}
+
+function openLearn(t, i) {
+  VIEW = 'learn';
+  var pages = learnPages(t), v = $('#view');
+  v.innerHTML = ''; window.scrollTo(0, 0);
+  if (i >= pages.length - 1) { ST.learned[t.id] = true; save(); }
+  var pager = el('<div class="pager"></div>');
+  pages.forEach(function (p, k) {
+    var b = el('<button' + (k === i ? ' class="on"' : '') + ' title="' + esc(p.t) + '">' + (k + 1) + '</button>');
+    b.onclick = function () { openLearn(t, k); };
+    pager.appendChild(b);
+  });
+  v.appendChild(el('<div class="row" style="justify-content:space-between;margin-bottom:6px"><b>📖 ' + t.title + ' 배우기</b>' +
+    '<span class="muted">' + (i + 1) + ' / ' + pages.length + '</span></div>'));
+  v.appendChild(pager);
+  var card = el('<div class="card pg"><h2>' + pages[i].t + '</h2>' + pages[i].h + '</div>');
+  v.appendChild(card);
+  /* 좁은 화면 — 래더가 옆으로 넘치면 바뀐 곳(초록)이 보이게 밀어 둔다 */
+  card.querySelectorAll('.figbox').forEach(function (b) {
+    var c = b.querySelector('.chg');
+    if (c && b.scrollWidth > b.clientWidth) b.scrollLeft = Math.max(0, c.getBoundingClientRect().left - b.getBoundingClientRect().left - 60);
+  });
+  var nav = el('<div class="navrow"><button class="btn" id="lpPrev">← 앞</button>' +
+    (i < pages.length - 1 ? '<button class="btn btn-primary" id="lpNext">다음 →</button>' : '<button class="btn btn-primary" id="lpTest">🎯 이 형 테스트</button>') + '</div>');
+  card.appendChild(nav);
+  nav.querySelector('#lpPrev').disabled = i === 0;
+  nav.querySelector('#lpPrev').onclick = function () { openLearn(t, i - 1); };
+  if (i < pages.length - 1) nav.querySelector('#lpNext').onclick = function () { openLearn(t, i + 1); };
+  else nav.querySelector('#lpTest').onclick = function () { startTest(t); };
+}
+
+/* ══ 🎯 테스트 문제 만들기 ═════════════════════════════════════
+   정답 유출 3원칙 : 힌트에 정답 없음 · 한 문제 한 번만 채점 · 발문은 한 값만 가리킴.
+   래더 문제는 <b>그 줄 하나만</b> 보여 준다(다른 줄을 보고 빠진 이름을 지워 가며 맞히지 못하게). */
+function buildQuestions(t) {
+  var L = PRAC.ladder(t), K = L.K, n = t.seq.length, Q = [];
+  var allLS = [], allMoves = [];
+  t.cyl.forEach(function (c) { allLS = allLS.concat(c.ls); allMoves.push(c.n + '+', c.n + '-'); });
+  function opts(correct, pool, k) {
+    var wrong = pick(uniq(pool).filter(function (x) { return x !== correct; }), k || 3);
+    var ch = shuffle([correct].concat(wrong));
+    return { ch: ch, a: ch.indexOf(correct) };
+  }
+  /* 가. 선도 읽기 — 구간 3개 */
+  pick(t.seq.map(function (m, i) { return i; }), Math.min(3, n)).sort(function (a, b) { return a - b; }).forEach(function (i) {
+    var m = t.seq[i];
+    if (t.seq.indexOf(m) !== i) return;        /* 같은 동작이 두 번이면 건너뜀 */
+    var o = opts(PRAC.moveText(m), allMoves.map(PRAC.moveText));
+    Q.push({ sec: '선도 읽기', q: '변위단계선도에서 <b>' + (i + 1) + ' → ' + (i + 2) + '</b> 구간(노란 칸)에 움직이는 것은?', ch: o.ch, a: o.a,
+      fig: function () { return fig(dispSVG(t, i + 1)); },
+      ex: '그 칸에서 기울어진 선은 실린더 ' + m[0] + ' 하나다 — 선이 ' + (m[1] === '+' ? '올라가면 전진' : '내려가면 후진') + '.' });
+  });
+  /* 나. 전환 조건 — 스텝 줄 · 리셋 줄에서 4개 */
+  var condRungs = L.ctrl.filter(function (r) { return /^K\d+$/.test(r.id) && r.id !== K.step[0]; }).concat(L.ctrl.filter(function (r) { return r.id === 'reset'; }));
+  pick(condRungs, 4).forEach(function (r) {
+    var target = r.id === 'reset' ? r.ser[0] : r.par[0][0];
+    var o = opts(target.n, allLS);
+    Q.push({ sec: '전기회로 빈칸', q: '<b>' + r.load.n + '</b>' + (r.id === 'reset' ? '(리셋 릴레이)' : '') + ' 를 켜는 <b>전환 조건</b>(빈칸 ?)은?', ch: o.ch, a: o.a,
+      fig: function () { return fig(dispSVG(t)) + fig(layoutSVG(t)) + fig(ladderSVG([r], { noWhy: true, blank: function (e) { return e === target; } }), '이 줄 하나만 보인다.'); },
+      ex: r.why });
+  });
+  /* 다. 출력 — 3줄 */
+  pick(L.out, Math.min(3, L.out.length)).forEach(function (r) {
+    var target = r.ser.length > 1 ? r.ser[1] : r.ser[0], isOff = r.ser.length > 1;
+    var o = opts(target.n, K.step);
+    Q.push({ sec: '전기회로 빈칸', q: '<b>' + r.load.n + '</b> 줄에서 ' + (isOff ? '코일을 <b>끄는 b접점</b>' : '코일을 <b>켜는 a접점</b>') + '(빈칸 ?)은 어느 릴레이의 접점인가?', ch: o.ch, a: o.a,
+      fig: function () { return fig(dispSVG(t)) + fig(ladderSVG([r], { noWhy: true, blank: function (e) { return e === target; } }), '스텝 릴레이 K1~K' + n + ' 는 선도의 동작 순서대로 하나씩 맡는다.'); },
+      ex: r.why });
+  });
+  /* 라. 코일 고르기 1 */
+  var withCoil = t.seq.filter(function (m) { return PRAC.coilFor(t, m); });
+  var mc = pick(withCoil, 1)[0], coils = [];
+  t.cyl.forEach(function (c) { coils = coils.concat(c.y); });
+  var oc = opts(PRAC.coilFor(t, mc), coils);
+  Q.push({ sec: '회로도 읽기', q: '<b>' + PRAC.moveText(mc) + '</b> 을 일으키는 솔레노이드 코일은?', ch: oc.ch, a: oc.a,
+    fig: function () { return fig(layoutSVG(t)); },
+    ex: '밸브 왼쪽 코일이 전진, 오른쪽 코일이 후진이다. ' + mc[0] + ' 밸브의 ' + (mc[1] === '+' ? '왼쪽' : '오른쪽') + ' 코일 = ' + PRAC.coilFor(t, mc) + '.' });
+  /* 마. 연속동작 2 */
+  var oc1 = opts(K.step[n - 1], [K.step[0], K.reset, K.cont, K.step[1]]);
+  Q.push({ sec: '연속동작', q: '카운터 ' + K.cnt + ' 는 <b>어느 릴레이의 a접점</b>으로 사이클을 하나씩 세는가?', ch: oc1.ch, a: oc1.a,
+    ex: '마지막 스텝 ' + K.step[n - 1] + ' 가 켜졌다는 것은 한 사이클의 마지막 동작이 시작됐다는 뜻이다. 그래서 ' + K.step[n - 1] + ' 로 센다.' });
+  var oc2 = opts(K.cnt + ' 의 b접점', [K.reset + ' 의 b접점', t.start.basic + ' 누름단추', K.step[0] + ' 의 a접점']);
+  Q.push({ sec: '연속동작', q: '연속운전 릴레이 <b>' + K.cont + '</b> 가 ' + t.start.cycles + '사이클 뒤 떨어지는 것은 줄에 있는 무엇이 열려서인가?', ch: oc2.ch, a: oc2.a,
+    ex: '카운터가 설정값(' + t.start.cycles + ')까지 세면 ' + K.cnt + ' 의 b접점이 열려 ' + K.cont + ' 의 자기유지가 풀린다.' });
+  /* 바. 유지보수 — 무엇이 바뀌나 + 속도 부품 자리 */
+  t.changes.forEach(function (ch) {
+    var info = PRAC.changeInfo(t, ch);
+    if (info.q) {                       /* 보기는 모두 같은 주제 안에서(prac-data.js changeInfo) */
+      var o = opts(info.q.right, info.q.wrong);
+      Q.push({ sec: '시스템 유지보수', q: '유지보수 ' + ch.k + ') <b>' + info.title + '</b> — 전기회로에서 할 일은?', ch: o.ch, a: o.a, ex: info.effect });
+    }
+    if (ch.kind === 'speed') {
+      var d = ch.dir === '+' ? '전진' : '후진';
+      var sides = ch.dir === '+' ? ['헤드 쪽(전진 때 공기가 들어가는 쪽)', '로드 쪽(전진 때 공기가 빠져나가는 쪽)']
+                                 : ['로드 쪽(후진 때 공기가 들어가는 쪽)', '헤드 쪽(후진 때 공기가 빠져나가는 쪽)'];
+      var os = opts(info.side, sides.concat(['서비스 유닛 바로 뒤 공급 관로(모든 실린더 공통)', '방향제어밸브의 배기구(소음기 자리)']));
+      Q.push({ sec: '시스템 유지보수', q: '실린더 ' + ch.cyl + ' ' + d + ' 속도 — <b>' + info.title.split(' — ')[1] + '</b> 는 어디에 다나?', ch: os.ch, a: os.a,
+        fig: function () { return fig(layoutSVG(t)); }, ex: info.effect });
+    }
+  });
+  /* 사. 형별 문제 */
+  (t.quiz || []).forEach(function (q) {
+    var ch = shuffle(q.ch.map(function (c, i) { return [c, i]; }));
+    Q.push({ sec: t.title, q: q.q, ch: ch.map(function (c) { return c[0]; }), a: ch.map(function (c) { return c[1]; }).indexOf(q.a), ex: q.ex });
+  });
+  return Q;
+}
+
+/* ══ 🎯 테스트 화면 ══════════════════════════════════════════ */
+var TS = null;
+function startTest(t) {
+  VIEW = 'test';
+  TS = { t: t, Q: buildQuestions(t), i: 0, ok: 0, bad: [], t0: Date.now() };
+  try { if (window.FX && FX.reset) FX.reset(); } catch (e) {}
+  showQ();
+}
+function showQ() {
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  var q = TS.Q[TS.i], N = TS.Q.length;
+  v.appendChild(el('<div class="row" style="justify-content:space-between"><b>🎯 ' + TS.t.title + ' 테스트</b><span class="muted">' + (TS.i + 1) + ' / ' + N + '</span></div>'));
+  v.appendChild(el('<div class="progress"><i style="width:' + (TS.i / N * 100) + '%"></i></div>'));
+  var card = el('<div class="card"><div class="qnum">' + q.sec + '</div><div class="qtext">' + q.q + '</div>' + (q.fig ? q.fig() : '') + '<div class="chs"></div></div>');
+  v.appendChild(card);
+  var done = false;
+  q.ch.forEach(function (c, k) {
+    var b = el('<button class="choice">' + (k + 1) + '. ' + c + '</button>');
+    b.onclick = function () {
+      if (done) return; done = true;                       /* 채점은 한 번만 */
+      var ok = k === q.a;
+      card.querySelectorAll('.choice').forEach(function (x, j) { x.disabled = true; if (j === q.a) x.classList.add('correct'); });
+      if (!ok) { b.classList.add('wrong'); TS.bad.push({ q: q, pick: k }); } else TS.ok++;
+      try { if (window.FX) ok ? FX.ok(b) : FX.no(b); } catch (e) { console.warn('FX', e); }
+      card.appendChild(el('<div class="explain">' + (ok ? '⭕ 맞았다. ' : '❌ 정답은 ' + (q.a + 1) + '번. ') + q.ex + '</div>'));
+      var nx = el('<div class="navrow"><span></span><button class="btn btn-primary">' + (TS.i < N - 1 ? '다음 →' : '결과 보기') + '</button></div>');
+      nx.querySelector('button').onclick = function () { if (TS.i < N - 1) { TS.i++; showQ(); } else showResult(); };
+      card.appendChild(nx);
+      nx.querySelector('button').focus();
+    };
+    card.querySelector('.chs').appendChild(b);
+  });
+}
+function showResult() {
+  var t = TS.t, N = TS.Q.length, pct = Math.round(TS.ok / N * 100), sec = Math.round((Date.now() - TS.t0) / 1000);
+  ST.best[t.id] = Math.max(ST.best[t.id] || 0, pct); save();
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  var plain = function (s) { return String(s).replace(/<[^>]+>/g, ''); };
+  var card = el('<div class="card"><div class="muted">' + t.title + ' 테스트 결과</div><div class="score">' + pct + '점</div>' +
+    '<div>' + N + '문항 중 ' + TS.ok + '개 맞음 · ' + Math.floor(sec / 60) + '분 ' + (sec % 60) + '초</div><div id="rankBox"></div>' +
+    '<div id="rSubmitAnchor" style="margin-top:12px"></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn" id="rLearn">📖 다시 배우기</button><button class="btn" id="rAgain">🎯 다시 테스트</button><button class="btn" id="rHome">형 목록</button></div></div>');
+  v.appendChild(card);
+  card.querySelector('#rLearn').onclick = function () { openLearn(t, 0); };
+  card.querySelector('#rAgain').onclick = function () { startTest(t); };
+  card.querySelector('#rHome').onclick = goHome;
+  TS.bad.forEach(function (b) {
+    v.appendChild(el('<div class="card"><span class="pill">' + b.q.sec + '</span><div class="qtext">' + b.q.q + '</div>' +
+      '<div class="muted">내가 고른 답 : ' + b.q.ch[b.pick] + '</div><div style="color:var(--ok);font-weight:700">정답 : ' + b.q.ch[b.q.a] + '</div>' +
+      '<div class="explain">' + b.q.ex + '</div></div>'));
+  });
+  /* 결과 제출(규약 1) — 번호가 아니라 무엇을 틀렸는지 */
+  lastResult = { mode: CFG.toolName + ' — ' + t.title, score: pct, correct: TS.ok, total: N, durationSec: sec,
+    wrong: TS.bad.map(function (b) { return b.q.sec + ' · ' + plain(b.q.q).slice(0, 26) + '… → ' + plain(b.q.ch[b.pick]).slice(0, 18) + ' (정답 ' + plain(b.q.ch[b.q.a]).slice(0, 18) + ')'; }) };
+  if (window.ResultCollector && ResultCollector.attach) {
+    var btn = ResultCollector.attach($('#rSubmitAnchor'), function () { return lastResult; }, {
+      id: 'rcBtn', className: 'btn btn-primary', mode: lastResult.mode,
+      extra: ['공유압 실기 회로 설계', CFG.toolName + ' ' + t.title + ' ' + pct + '점'] });
+    if (btn) { btn.style.width = '100%'; btn.textContent = '📤 [' + t.title + '] 결과 제출'; }
+  }
+  try { if (window.FX && pct >= 60) FX.banner({ title: pct >= 90 ? t.title + ' 완벽!' : t.title + ' 통과!', sub: pct + '점', stars: FX.starsFor ? FX.starsFor(TS.bad.length) : 0 }); } catch (e) { console.warn('FX', e); }
+  try { if (window.Rank) { var res = Rank.award(pct, { mode: CFG.toolName + ' — ' + t.title }); $('#rankBox').innerHTML = Rank.resultBox(res); } } catch (e) { console.warn('Rank', e); }
+}
+
+render();
+</script>
+
+<!-- 공용 위젯 — 순서 그대로 (규약 1 · 3 · 3-1). 계급은 본 도구와 같이 쌓이게 data-tool="공유압 마스터" -->
+<script src="https://hongyul67-cpu.github.io/links/collector.js" data-tool="공유압 마스터 실기"></script>
+<script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/rank.js" data-tool="공유압 마스터" data-pace="class"></script>
+<script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+</body>
+</html>
