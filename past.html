@@ -125,7 +125,7 @@
 
   <!-- HOME -->
   <section class="screen on" id="s-home">
-    <button class="back" onclick="location.href='index.html'">🏠 처음으로</button>
+    <button class="back" onclick="location.href=(window.carryQ?carryQ('index.html'):'index.html')">🏠 처음으로</button>
     <div class="hero">
       <h1>📜 공유압기능사 옛 기출 CBT</h1>
       <p><b style="color:#fff">2002~2010 옛 기출 — 지금 출제기준과 다를 수 있음</b> · 2002 · 2003 · 2004 · 2005 · 2006 · 2007 · 2008 · 2009 · 2010년 9회분입니다.<br>
@@ -222,6 +222,27 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<script>
+/* 다른 화면(index · practical · past)으로 갈 때 제출 링크 설정(?rc= 등)을 그대로 가져간다 (2026-12-03).
+   collector.js 는 설정을 주소에서만 읽으므로, 이게 없으면 화면을 옮기는 순간 제출 단추가 「링크 없음」이 된다. */
+(function () {
+  var KEEP = ['rc', 'cls', 'max', 'sec', 'fixcls', 'name', 'grade', 'dept', 'fix', 'tool'];
+  var q = new URLSearchParams(location.search), keep = [];
+  KEEP.forEach(function (k) { if (q.has(k)) keep.push([k, q.get(k)]); });
+  window.carryQ = function (href) {
+    if (!keep.length) return href;
+    var u = new URL(href, location.href);
+    keep.forEach(function (kv) { if (!u.searchParams.has(kv[0])) u.searchParams.set(kv[0], kv[1]); });
+    return u.href;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !keep.length) return;
+    var h = a.getAttribute('href');
+    if (/^(index|practical|past)\.html/.test(h)) a.href = carryQ(h);
+  }, true);
+})();
+</script>
 <script src="https://hongyul67-cpu.github.io/links/collector.js" data-tool="공유압 마스터"></script>
 <script src="https://hongyul67-cpu.github.io/links/rank.js" data-tool="공유압 마스터" data-pace="class"></script>
 <script>
