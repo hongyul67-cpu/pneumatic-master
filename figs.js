@@ -142,6 +142,49 @@ var FIGS = (function () {
     return g;
   }
 
+  /* ── 전기 회로(래더) 도우미 — 10단원부터 (2026-12-03 받은 수업자료 반영, 상자 A) ──
+     가로줄(래더) 한 줄 = 왼쪽 모선(+24V) → 접점 → 코일 → 오른쪽 모선(0V).
+     a접점 | |  ·  b접점 |/|  ·  릴레이 코일 ○  ·  솔레노이드 코일 □  ·  타이머 코일 □(T)  ·  램프 ⊗ */
+  function eA(x, y, c) { return line(x - 8, y - 13, x - 8, y + 13, { w: 2.2, c: c }) + line(x + 8, y - 13, x + 8, y + 13, { w: 2.2, c: c }); }
+  function eB(x, y, c) { return eA(x, y, c) + line(x - 14, y + 13, x + 14, y - 13, { w: 1.8, c: c }); }
+  function eK(x, y, lb, c, fill) {               /* 릴레이 코일 */
+    return F.circle(x, y, 18, { fill: fill || C.paper, c: c || C.ink, w: 2.2 }) +
+      t(x, y + 1, lb, { a: 'm', b: 1, size: 14, halo: false, c: c || C.ink });
+  }
+  function eY(x, y, lb, c, fill) {               /* 솔레노이드 · 타이머 코일 — 네모 */
+    return box(x - 20, y - 14, 40, 28, { fill: fill || C.paper, c: c || C.ink, w: 2.2, r: 2 }) +
+      t(x, y + 1, lb, { a: 'm', b: 1, size: 14, halo: false, c: c || C.ink });
+  }
+  function eH(x, y, c, fill) {                   /* 램프 */
+    var d = 12.7;
+    return F.circle(x, y, 18, { fill: fill || C.paper, c: c || C.ink, w: 2.2 }) +
+      line(x - d, y - d, x + d, y + d, { w: 1.8, c: c }) + line(x - d, y + d, x + d, y - d, { w: 1.8, c: c });
+  }
+  function eW(x1, y, x2, c) { return line(x1, y, x2, y, { w: 2, c: c }); }
+  function eDot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + C.ink + '"/>'; }
+  function eRails(L, R, y1, y2) {
+    return line(L, y1, L, y2, { w: 3 }) + line(R, y1, R, y2, { w: 3 }) +
+      t(L, y1 - 11, '+24V', { a: 'm', size: 12, c: C.sub }) + t(R, y1 - 11, '0V', { a: 'm', size: 12, c: C.sub });
+  }
+  /* 가로줄 한 줄 — parts: [[x, 'a'|'b', 이름, 색]…], end: 끝 그림 문자열, ex: 끝 그림의 왼쪽 x */
+  function eRung(L, R, y, parts, end, ex) {
+    var g = '', x0 = L;
+    parts.forEach(function (p) {
+      g += eW(x0, y, p[0] - 8) + (p[1] === 'b' ? eB(p[0], y, p[3]) : eA(p[0], y, p[3]));
+      if (p[2]) g += t(p[0], y - 24, p[2], { a: 'm', b: 1, size: 13, c: p[3] || C.ink });
+      x0 = p[0] + 8;
+    });
+    return g + eW(x0, y, ex) + end + eW(ex + 40, y, R);
+  }
+  /* 릴리프 밸브 — 입구는 칸 위 가운데(mx, y), 넘친 기름은 칸 아래 가운데에서 tankY 의 탱크로 (setp 그림과 같은 모양) */
+  function reliefV(x, y, S, tankY, c) {
+    var mx = x + S / 2, g = '';
+    g += sq(x, y, S) + ia(x + 14, y + 3, x + 14, y + S - 3) + spr(x + S, y + S / 2, 20, 1);
+    g += F.poly([[mx, y - 10], [x - 14, y - 10], [x - 14, y + S / 2], [x, y + S / 2]], { w: 1.5, dash: '4 3', c: C.orange });
+    g += line(mx, y + S, mx, tankY, { w: 2.2, c: c || C.orange }) + tank(mx - 20, tankY, 40);
+    return g;
+  }
+
   return {
 
   /* ─────────── 1. 공압 장치의 구성 ─────────── */
@@ -478,7 +521,7 @@ var FIGS = (function () {
       return F.svg(480, 290, s);
     } },
 
-  solenoid: { cards: ['조작 방식 읽기'],
+  solenoid: { cards: ['조작 방식 읽기', '솔레노이드 밸브 — 전기와 공기가 만나는 곳'],
     cap: '칸 옆 그림이 조작 방식 — 편솔레노이드는 전기가 끊기면 스프링 쪽으로, 양솔레노이드는 그 자리에 머문다',
     draw: function () {
       var s = '', S = 56;
@@ -960,6 +1003,426 @@ var FIGS = (function () {
       }
       s += row(34, true) + hdiv(150) + row(184, false);
       return F.svg(480, 308, s);
+    } },
+
+  /* ─────────── 10. 전기공압 기초 (2026-12-03 상자 A) ───────────
+     근거: 대한상의 「전기공압기초」 1단원(제어의 네 단계 · 접점 · 릴레이 · 자기유지 · 타이머 · 카운터),
+           훼스토 전기공압 실습지시서 과제 1~3(접점 논리 · 직접/간접 제어). 그림은 새로 짰다. */
+  epchain: { cards: ['전기로 공압을 움직이는 길 — 제어의 네 단계'],
+    cap: '버튼·센서가 보낸 신호를 릴레이가 판단하고, 솔레노이드 밸브가 전기를 공기 흐름으로 바꿔 실린더를 움직인다',
+    draw: function () {
+      var s = '', st = [
+        ['신호 입력', '누름 버튼\n리밋 스위치\n센서', C.blue, C.blueL],
+        ['신호 처리', '릴레이\n타이머 · 카운터\nPLC', C.purple, C.purpleL],
+        ['최종 제어', '솔레노이드\n밸브', C.orange, C.orangeL],
+        ['구동', '실린더\n공압 모터', C.green, C.greenL]];
+      st.forEach(function (a, i) {
+        var x = 14 + i * 118;
+        s += box(x, 40, 98, 44, { fill: a[3], c: a[2], w: 2, label: a[0], lc: a[2], size: 16 });
+        s += t(x + 49, 128, a[1], { a: 'm', size: 14 });
+        if (i < 3) s += arrow(x + 100, 62, x + 116, 62, { c: C.sub, w: 2, head: 9 });
+      });
+      s += line(14, 182, 230, 182, { w: 5, c: C.blue }) + t(122, 202, '전기 신호 (DC 24 V)', { a: 'm', b: 1, size: 14, c: C.blue });
+      s += line(368, 182, 466, 182, { w: 5, c: C.green }) + t(417, 202, '압축공기', { a: 'm', b: 1, size: 14, c: C.green });
+      s += t(299, 202, '전기 → 공기', { a: 'm', b: 1, size: 14, c: C.orange });
+      s += F.route([[250, 182], [348, 182]], { c: C.orange, w: 2.4, head: 9 });
+      return F.svg(480, 224, s);
+    } },
+
+  contacts: { cards: ['a접점 · b접점 · c접점'],
+    cap: 'a접점은 평소 열려 있다가 누르면 닫히고, b접점은 그 반대다. c접점은 공통 단자 하나에 둘이 함께 달려 있다',
+    draw: function () {
+      var s = '', G = C.green, R = C.red;
+      s += head(80, 28, 'a접점 (NO)') + eW(30, 76, 72) + eA(80, 76) + eW(88, 76, 130);
+      s += t(80, 112, '평소 열림', { a: 'm', size: 14, c: C.sub }) + t(80, 134, '누르면 닫힌다', { a: 'm', b: 1, size: 14, c: G });
+      s += divider(160, 20, 160);
+      s += head(240, 28, 'b접점 (NC)') + eW(190, 76, 232) + eB(240, 76) + eW(248, 76, 290);
+      s += t(240, 112, '평소 닫힘', { a: 'm', size: 14, c: C.sub }) + t(240, 134, '누르면 열린다', { a: 'm', b: 1, size: 14, c: R });
+      s += divider(320, 20, 160);
+      s += head(400, 28, 'c접점 (전환)') + eW(334, 76, 352) + eDot(352, 76);
+      s += F.poly([[352, 76], [352, 56], [392, 56]], { w: 2 }) + eA(400, 56) + eW(408, 56, 452);
+      s += F.poly([[352, 76], [352, 98], [392, 98]], { w: 2 }) + eB(400, 98) + eW(408, 98, 452);
+      s += t(338, 94, 'COM', { a: 'm', size: 12, c: C.sub }) + t(456, 56, 'NO', { a: 's', size: 12, c: C.sub }) + t(456, 98, 'NC', { a: 's', size: 12, c: C.sub });
+      s += t(400, 140, '하나가 닫히면\n하나는 열린다', { a: 'm', b: 1, size: 13 });
+      s += hdiv(170);
+      s += box(28, 186, 424, 62, { fill: C.yellowL, c: C.orange, w: 1.4, r: 8 });
+      s += t(240, 204, '같은 「닫힘(NC)」인데 결과가 반대다', { a: 'm', b: 1, size: 15, c: C.orange });
+      s += t(240, 230, '밸브의 NC = 평소 공기가 막힘  ·  접점의 NC(b) = 평소 전기가 통함', { a: 'm', size: 14 });
+      return F.svg(480, 262, s);
+    } },
+
+  relay: { cards: ['릴레이 — 작은 전기로 큰 전기를'],
+    cap: '코일 K1 에 전기가 오면 같은 이름(K1)의 접점이 한꺼번에 바뀐다 — a접점은 닫히고 b접점은 열린다',
+    draw: function () {
+      var s = '', P = C.purple;
+      s += head(90, 28, '코일 (A1 – A2)', { c: P });
+      s += line(90, 50, 90, 82, { w: 2 }) + eK(90, 100, 'K1', P, C.purpleL) + line(90, 118, 90, 150, { w: 2 });
+      s += t(104, 56, 'A1', { a: 's', size: 13, c: C.sub }) + t(104, 146, 'A2', { a: 's', size: 13, c: C.sub });
+      s += line(110, 100, 200, 100, { w: 1.6, dash: '6 4', c: P }) + line(200, 64, 200, 146, { w: 1.6, dash: '6 4', c: P });
+      s += line(200, 64, 262, 64, { w: 1.6, dash: '6 4', c: P }) + line(200, 146, 262, 146, { w: 1.6, dash: '6 4', c: P });
+      s += head(330, 28, '접점 — 이름이 K1');
+      s += eW(230, 64, 262) + eA(270, 64) + eW(278, 64, 310) + t(256, 40, '13', { a: 'm', size: 12, c: C.sub }) + t(286, 40, '14', { a: 'm', size: 12, c: C.sub });
+      s += t(320, 64, 'a접점 → 닫힌다', { a: 's', b: 1, size: 14, c: C.green });
+      s += eW(230, 146, 262) + eB(270, 146) + eW(278, 146, 310) + t(256, 122, '21', { a: 'm', size: 12, c: C.sub }) + t(286, 122, '22', { a: 'm', size: 12, c: C.sub });
+      s += t(320, 146, 'b접점 → 열린다', { a: 's', b: 1, size: 14, c: C.red });
+      s += t(160, 86, '함께 움직인다', { a: 's', size: 12, c: P });
+      s += hdiv(178);
+      s += t(240, 202, '작은 전류(코일)로 큰 전류(접점)를 켜고 끈다', { a: 'm', size: 14 });
+      s += t(240, 226, '코일 하나가 접점 여러 개를 한꺼번에 바꾼다', { a: 'm', size: 14 });
+      return F.svg(480, 244, s);
+    } },
+
+  elogic: { cards: ['전기로 만드는 AND · OR · NOT'],
+    cap: '직렬로 이으면 AND, 병렬로 이으면 OR, b접점을 쓰면 NOT 이 된다',
+    draw: function () {
+      var s = '', L = 40, R = 440;
+      s += eRails(L, R, 30, 262);
+      /* AND */
+      s += eRung(L, R, 62, [[110, 'a', 'S1'], [180, 'a', 'S2']], eH(370, 62), 350);
+      s += t(260, 50, 'AND — 직렬', { a: 'm', b: 1, size: 14, c: C.blue });
+      /* OR */
+      var y = 130, y2 = 176;
+      s += eW(L, y, 140) + eDot(140, y) + eW(140, y, 182) + eA(190, y) + eW(198, y, 240) + eDot(240, y);
+      s += line(140, y, 140, y2, { w: 2 }) + eW(140, y2, 182) + eA(190, y2) + eW(198, y2, 240) + line(240, y2, 240, y, { w: 2 });
+      s += t(190, y - 24, 'S3', { a: 'm', b: 1, size: 13 }) + t(190, y2 + 25, 'S4', { a: 'm', b: 1, size: 13 });
+      s += eW(240, y, 352) + eH(370, y) + eW(388, y, R);
+      s += t(300, 118, 'OR — 병렬', { a: 'm', b: 1, size: 14, c: C.green });
+      /* NOT */
+      s += eRung(L, R, 232, [[110, 'b', 'S5']], eH(370, 232), 350);
+      s += t(240, 220, 'NOT — b접점', { a: 'm', b: 1, size: 14, c: C.red });
+      s += t(370, 92, 'H1', { a: 'm', size: 13, c: C.sub }) + t(370, 160, 'H2', { a: 'm', size: 13, c: C.sub }) + t(370, 262, 'H3', { a: 'm', size: 13, c: C.sub });
+      return F.svg(480, 280, s);
+    } },
+
+  direct: { cards: ['직접 제어와 간접 제어'],
+    cap: '직접 제어는 버튼이 솔레노이드 코일을 바로 켜고, 간접 제어는 버튼이 릴레이를 켜고 그 릴레이 접점이 코일을 켠다',
+    draw: function () {
+      var s = '', L = 40, R = 440, P = C.purple;
+      s += head(20, 26, '직접 제어', { a: 's' });
+      s += line(L, 46, L, 84, { w: 3 }) + line(R, 46, R, 84, { w: 3 });
+      s += eRung(L, R, 66, [[130, 'a', 'S1']], eY(380, 66, 'Y1', C.blue, C.blueL), 360);
+      s += hdiv(104);
+      s += head(20, 128, '간접 제어', { a: 's' });
+      s += line(L, 146, L, 238, { w: 3 }) + line(R, 146, R, 238, { w: 3 });
+      s += eRung(L, R, 166, [[130, 'a', 'S1']], eK(378, 166, 'K1', P, C.purpleL), 360);
+      s += eRung(L, R, 220, [[130, 'a', 'K1', P]], eY(380, 220, 'Y1', C.blue, C.blueL), 360);
+      s += F.route([[362, 182], [150, 210]], { c: P, w: 1.6, dash: '6 4', head: 9 });
+      s += t(250, 252, 'K1 코일이 켜지면 같은 이름의 K1 접점이 닫힌다', { a: 'm', size: 12, c: P });
+      return F.svg(480, 266, s);
+    } },
+
+  /* ─────────── 11. 센서 ───────────
+     근거: 오토미(Autome) 센서 기본·응용 과정 교재(2014) — 리드 · 유도형 · 용량형 · 광 · 3선식(PNP/NPN),
+           대한상의 「전기공압기초」 근접 센서 표. 그림은 새로 짰다. */
+  reed: { cards: ['리드 스위치 — 실린더 몸통 위의 위치 센서'],
+    cap: '피스톤에 자석이 들어 있다. 자석이 가까이 오면 리드 스위치 속 두 쇳조각이 붙어 신호가 나간다',
+    draw: function () {
+      var s = '', G = C.green;
+      s += cylCut(40, 62, 300, 64, 92, 430);
+      s += box(93, 70, 10, 48, { fill: C.red, r: 1, w: 1, c: C.red });
+      s += t(98, 146, '자석', { a: 'm', b: 1, size: 13, c: C.red });
+      s += box(70, 34, 56, 20, { fill: C.greenL, c: G, w: 1.8, r: 3 }) + t(98, 22, 'a0 — ON', { a: 'm', b: 1, size: 14, c: G });
+      s += '<circle cx="118" cy="44" r="4" fill="' + G + '"/>';
+      s += box(270, 34, 56, 20, { fill: C.grayL, c: C.sub, w: 1.8, r: 3 }) + t(298, 22, 'a1 — OFF', { a: 'm', b: 1, size: 14, c: C.sub });
+      s += t(380, 150, '실린더 A', { a: 'm', size: 13, c: C.sub });
+      s += hdiv(170);
+      function tube(x, on) {
+        var g = box(x, 196, 160, 34, { fill: '#eef6ff', c: C.blue, w: 1.4, r: 17 });
+        g += line(x - 14, 213, x + 80, 213, { w: 2.4 });
+        g += on ? line(x + 174, 213, x + 80, 213, { w: 2.4, c: C.green }) : line(x + 174, 213, x + 94, 205, { w: 2.4 });
+        return g;
+      }
+      s += tube(40, false) + tube(282, true);
+      s += box(312, 244, 100, 16, { fill: C.red, r: 2, w: 1, c: C.red });
+      s += t(120, 252, '자석이 멀다 → 떨어져 있다', { a: 'm', b: 1, size: 13, c: C.sub });
+      s += t(362, 276, '자석이 왔다 → 붙는다', { a: 'm', b: 1, size: 13, c: G });
+      return F.svg(480, 292, s);
+    } },
+
+  prox3: { cards: ['근접 센서 셋 — 유도형 · 용량형 · 광'],
+    cap: '유도형은 금속만, 용량형은 금속·비금속 모두, 광센서는 빛을 가리거나 되비추는 물체를 가장 멀리서 알아챈다',
+    draw: function () {
+      var s = '', cols = [
+        ['유도형', C.orange, ['○', '✗'], '금속만'],
+        ['용량형', C.purple, ['○', '○'], '금속 · 비금속'],
+        ['광 (반사형)', C.blue, ['○', '○'], '빛으로 · 가장 멀리']];
+      cols.forEach(function (c, i) {
+        var cx = 84 + i * 156;
+        s += head(cx, 26, c[0], { c: c[1] });
+        s += box(cx - 16, 44, 32, 56, { fill: C.grayL, c: C.ink, w: 1.8, r: 3 }) + box(cx - 16, 92, 32, 10, { fill: c[1], c: c[1], w: 1, r: 2 });
+        if (i < 2) {
+          s += F.path('M' + (cx - 24) + ',112 Q' + cx + ',134 ' + (cx + 24) + ',112', { w: 1.4, c: c[1], dash: '4 3' });
+          s += F.path('M' + (cx - 32) + ',114 Q' + cx + ',148 ' + (cx + 32) + ',114', { w: 1.4, c: c[1], dash: '4 3' });
+        } else {
+          s += arrow(cx - 7, 104, cx - 7, 150, { c: C.red, w: 1.8, head: 8 }) + arrow(cx + 7, 150, cx + 7, 106, { c: C.red, w: 1.8, head: 8, dash: '4 3' });
+        }
+        s += box(cx - 64, 160, 58, 34, { fill: C.grayM, c: C.ink, w: 1.6, r: 3, label: '금속', size: 13 });
+        s += box(cx + 6, 160, 58, 34, { fill: '#fff7ed', c: C.ink, w: 1.6, r: 3, label: '플라스틱', size: 12 });
+        s += t(cx - 35, 214, c[2][0], { a: 'm', b: 1, size: 20, c: c[2][0] === '○' ? C.green : C.red });
+        s += t(cx + 35, 214, c[2][1], { a: 'm', b: 1, size: 20, c: c[2][1] === '○' ? C.green : C.red });
+        s += t(cx, 246, c[3], { a: 'm', b: 1, size: 14, c: c[1] });
+      });
+      s += divider(162, 20, 256) + divider(318, 20, 256);
+      return F.svg(480, 266, s);
+    } },
+
+  wire3: { cards: ['3선식 센서 배선 — 갈색 · 파랑 · 검정'],
+    cap: '갈색은 +24V, 파랑은 0V, 검정은 출력. PNP 는 부하를 출력과 0V 사이에, NPN 은 +24V 와 출력 사이에 단다',
+    draw: function () {
+      var s = '', BN = '#92400e';
+      function panel(ox, pnp) {
+        var g = '';
+        g += line(ox + 10, 52, ox + 214, 52, { w: 3, c: C.red }) + t(ox + 214, 38, '+24V', { a: 'e', b: 1, size: 13, c: C.red });
+        g += line(ox + 10, 238, ox + 214, 238, { w: 3, c: C.blue }) + t(ox + 214, 256, '0V', { a: 'e', b: 1, size: 13, c: C.blue });
+        g += box(ox + 26, 110, 74, 70, { fill: C.grayL, c: C.ink, w: 2, r: 6, label: pnp ? 'PNP' : 'NPN', size: 17 });
+        g += line(ox + 50, 110, ox + 50, 52, { w: 3, c: BN }) + eDot(ox + 50, 52) + t(ox + 44, 82, '갈색', { a: 'e', b: 1, size: 12, c: BN });
+        g += line(ox + 50, 180, ox + 50, 238, { w: 3, c: C.blue }) + eDot(ox + 50, 238) + t(ox + 44, 210, '파랑', { a: 'e', b: 1, size: 12, c: C.blue });
+        g += line(ox + 100, 145, ox + 164, 145, { w: 3, c: C.ink }) + t(ox + 132, 132, '검정', { a: 'm', b: 1, size: 12 });
+        if (pnp) {
+          g += line(ox + 164, 145, ox + 164, 172, { w: 2 }) + eK(ox + 164, 190, '부하', C.ink) + line(ox + 164, 208, ox + 164, 238, { w: 2 }) + eDot(ox + 164, 238);
+          g += t(ox + 112, 278, '출력이 + 를 내보낸다', { a: 'm', b: 1, size: 13 });
+        } else {
+          g += line(ox + 164, 145, ox + 164, 118, { w: 2 }) + eK(ox + 164, 100, '부하', C.ink) + line(ox + 164, 82, ox + 164, 52, { w: 2 }) + eDot(ox + 164, 52);
+          g += t(ox + 112, 278, '출력이 0V 로 당긴다', { a: 'm', b: 1, size: 13 });
+        }
+        return g;
+      }
+      s += panel(8, true) + divider(240, 24, 290) + panel(248, false);
+      return F.svg(480, 298, s);
+    } },
+
+  /* ─────────── 12. 전기공압 회로 ───────────
+     근거: 훼스토 전기공압 실습지시서 과제 4~12(양솔 · 연속/단속 · 비상정지 · 캐스케이드 · 스텝),
+           공유압기능사 실기 공개문제의 변위단계선도 표기(A+ · a0/a1), 실습과제 hwp(타이머 · 카운터 · 플리커). */
+  displace: { cards: ['동작을 그림으로 — 변위 단계 선도'],
+    cap: '가로는 단계, 세로는 실린더 위치(0 = 후진 끝, 1 = 전진 끝). A+ B+ B- A- 를 그린 것이다',
+    draw: function () {
+      var s = '', X = [0, 110, 195, 280, 365, 450];
+      function rowL(y0, name, pts, c) {
+        var g = t(28, y0 + 25, name, { a: 'm', b: 1, size: 20, c: c }) + t(70, y0, '1', { a: 'm', size: 13, c: C.sub }) + t(70, y0 + 50, '0', { a: 'm', size: 13, c: C.sub });
+        g += line(X[1], y0, X[5], y0, { w: 1, c: C.grayM }) + line(X[1], y0 + 50, X[5], y0 + 50, { w: 1, c: C.grayM });
+        g += F.poly(pts.map(function (p) { return [X[p[0]], y0 + (p[1] ? 0 : 50)]; }), { w: 3, c: c });
+        return g;
+      }
+      for (var k = 1; k <= 5; k++) {
+        s += line(X[k], 40, X[k], 216, { w: 1, c: C.grayM, dash: '4 4' }) + t(X[k], 28, String(k), { a: 'm', b: 1, size: 14, c: C.sub });
+      }
+      s += t(X[1] - 48, 28, '단계', { a: 'm', size: 12, c: C.sub });
+      s += rowL(56, 'A', [[1, 0], [2, 1], [4, 1], [5, 0]], C.blue);
+      s += rowL(146, 'B', [[1, 0], [2, 0], [3, 1], [4, 0], [5, 0]], C.orange);
+      var lb = ['A+', 'B+', 'B-', 'A-'];
+      for (var j = 0; j < 4; j++) s += t((X[j + 1] + X[j + 2]) / 2, 240, lb[j], { a: 'm', b: 1, size: 16, c: j === 0 || j === 3 ? C.blue : C.orange });
+      s += note(240, 268, '5 단계는 1 단계와 같다 — 한 사이클이 끝나 처음 자리로 돌아왔다');
+      return F.svg(480, 284, s);
+    } },
+
+  solhold: { cards: ['편솔과 양솔 — 기억은 누가 하나'],
+    cap: '편솔 밸브는 전기가 끊기면 돌아가므로 릴레이가 자기 유지로 기억해야 하고, 양솔 밸브는 밸브 스스로 기억한다',
+    draw: function () {
+      var s = '', L = 40, R = 440, G = C.green, P = C.purple;
+      s += head(20, 24, '편솔 — 릴레이가 기억한다', { a: 's' });
+      s += line(L, 44, L, 168, { w: 3 }) + line(R, 44, R, 168, { w: 3 });
+      s += eW(L, 64, 102) + eA(110, 64) + eW(118, 64, 212) + eB(220, 64) + eW(228, 64, 360) + eK(378, 64, 'K1', P, C.purpleL) + eW(396, 64, R);
+      s += eDot(70, 64) + eDot(160, 64) + line(70, 64, 70, 108, { w: 2, c: G }) + eW(70, 108, 102, G) + eA(110, 108, G) + eW(118, 108, 160, G) + line(160, 108, 160, 64, { w: 2, c: G });
+      s += t(110, 40, '기동', { a: 'm', b: 1, size: 13 }) + t(220, 40, '정지', { a: 'm', b: 1, size: 13 }) + t(110, 132, 'K1', { a: 'm', b: 1, size: 13, c: G });
+      s += eRung(L, R, 150, [[260, 'a', 'K1', P]], eY(380, 150, 'Y1', C.blue, C.blueL), 360);
+      s += hdiv(184);
+      s += head(20, 204, '양솔 — 밸브가 기억한다', { a: 's' });
+      s += line(L, 232, L, 314, { w: 3 }) + line(R, 232, R, 314, { w: 3 });
+      s += eRung(L, R, 254, [[110, 'a', '전진']], eY(380, 254, 'Y1', C.blue, C.blueL), 360);
+      s += eRung(L, R, 298, [[110, 'a', '후진']], eY(380, 298, 'Y2', C.blue, C.blueL), 360);
+      s += t(250, 276, '짧게 눌러도 그 자리에 머문다', { a: 'm', size: 13, c: C.blue });
+      return F.svg(480, 328, s);
+    } },
+
+  overlap: { cards: ['신호가 겹치면 — A+ B+ B- A- 의 함정'],
+    cap: 'B 를 되돌릴 때(b1) 아직 B 를 내보내라는 신호(a1)가 살아 있고, 시작할 때 A 를 되돌리라는 신호(b0)가 이미 살아 있다',
+    draw: function () {
+      var s = '', X = [0, 110, 195, 280, 365, 450], rows = [
+        ['a0', C.blue, [[X[1] - 30, X[1] + 12], [X[5] - 4, X[5] + 20]]],
+        ['a1', C.blue, [[X[2] - 4, X[4] + 12]]],
+        ['b0', C.orange, [[X[1] - 30, X[2] + 12], [X[4] - 4, X[5] + 20]]],
+        ['b1', C.orange, [[X[3] - 4, X[3] + 12]]]];
+      for (var k = 1; k <= 5; k++) s += line(X[k], 30, X[k], 214, { w: 1, c: C.grayM, dash: '4 4' }) + t(X[k], 20, String(k), { a: 'm', b: 1, size: 14, c: C.sub });
+      var lb = ['A+', 'B+', 'B-', 'A-'];
+      for (var j = 0; j < 4; j++) s += t((X[j + 1] + X[j + 2]) / 2, 20, lb[j], { a: 'm', b: 1, size: 13, c: C.sub });
+      rows.forEach(function (r, i) {
+        var y = 52 + i * 42;
+        s += t(44, y, r[0], { a: 'm', b: 1, size: 16, c: r[1] });
+        r[2].forEach(function (b) { s += box(b[0], y - 9, b[1] - b[0], 18, { fill: r[1] === C.blue ? C.blueL : C.orangeL, c: r[1], w: 1.4, r: 4 }); });
+      });
+      s += box(X[3] - 22, 74, 52, 108, { fill: 'none', c: C.red, w: 2.4, r: 6, dash: '6 4' });
+      s += box(X[1] - 22, 32, 44, 134, { fill: 'none', c: C.red, w: 2.4, r: 6, dash: '6 4' });
+      s += t(240, 256, '③ a1 · b1 동시 → B 가 안 돌아온다', { a: 'm', b: 1, size: 13, c: C.red });
+      s += t(240, 232, '① 시작할 때 b0 이 이미 ON → A 가 안 나간다', { a: 'm', b: 1, size: 13, c: C.red });
+      s += note(240, 282, '센서 신호를 그대로 코일에 이으면 양쪽 코일이 함께 켜지는 단계가 생긴다');
+      return F.svg(480, 298, s);
+    } },
+
+  cascade: { cards: ['캐스케이드 — 그룹으로 나눠 신호를 끊는다'],
+    cap: '한 그룹 안에 같은 실린더가 두 번 나오지 않게 자른다. 전원이 들어가는 그룹 줄은 언제나 하나뿐이라 겹침이 사라진다',
+    draw: function () {
+      var s = '', B = C.blue, O = C.orange, acts = [['A+', 60, B], ['B+', 150, B], ['B-', 300, O], ['A-', 390, O]];
+      s += box(36, 34, 184, 66, { fill: C.blueL, c: B, w: 1.6, r: 10, dash: '6 4' }) + t(128, 22, '그룹 1 (G1)', { a: 'm', b: 1, size: 14, c: B });
+      s += box(276, 34, 184, 66, { fill: C.orangeL, c: O, w: 1.6, r: 10, dash: '6 4' }) + t(368, 22, '그룹 2 (G2)', { a: 'm', b: 1, size: 14, c: O });
+      acts.forEach(function (a) { s += box(a[1], 48, 70, 38, { fill: C.paper, c: a[2], w: 2, r: 6, label: a[0], lc: a[2], size: 17 }); });
+      s += arrow(132, 67, 148, 67, { c: C.sub, w: 1.8, head: 8 }) + arrow(372, 67, 388, 67, { c: C.sub, w: 1.8, head: 8 });
+      s += t(140, 112, 'a1', { a: 'm', b: 1, size: 13, c: C.sub }) + t(380, 112, 'b0', { a: 'm', b: 1, size: 13, c: C.sub });
+      s += F.route([[222, 67], [274, 67]], { c: C.red, w: 2.4, head: 10 }) + t(248, 120, 'b1 이\nG2 로 넘긴다', { a: 'm', b: 1, size: 13, c: C.red });
+      s += line(40, 160, 220, 160, { w: 6, c: B }) + t(130, 180, 'G1 줄 — 릴레이 K1', { a: 'm', b: 1, size: 13, c: B });
+      s += line(280, 160, 460, 160, { w: 6, c: O }) + t(370, 180, 'G2 줄 — 릴레이 K2', { a: 'm', b: 1, size: 13, c: O });
+      [95, 185].forEach(function (x) { s += line(x, 154, x, 90, { w: 1.4, c: B, dash: '4 3' }); });
+      [335, 425].forEach(function (x) { s += line(x, 154, x, 90, { w: 1.4, c: O, dash: '4 3' }); });
+      s += F.route([[460, 200], [470, 200], [470, 214], [24, 214], [24, 160], [36, 160]], { c: C.green, w: 2, head: 9 });
+      s += t(248, 230, 'a0 + 시작 버튼 → 다시 G1', { a: 'm', b: 1, size: 13, c: C.green });
+      s += note(240, 258, 'K1 과 K2 는 서로의 b접점으로 막아 둘이 함께 켜지지 않는다');
+      return F.svg(480, 274, s);
+    } },
+
+  stepper: { cards: ['스텝 방식 — 한 단계에 릴레이 하나'],
+    cap: '앞 단계 릴레이가 켜져 있고 그 동작이 끝났다는 신호가 와야 다음 단계 릴레이가 켜진다 — 순서가 꼬이지 않는다',
+    draw: function () {
+      var s = '', P = C.purple, st = [['K1', 'A+'], ['K2', 'B+'], ['K3', 'B-'], ['K4', 'A-']], sg = ['a1', 'b1', 'b0'];
+      st.forEach(function (a, i) {
+        var x = 22 + i * 116;
+        s += box(x, 40, 88, 46, { fill: C.purpleL, c: P, w: 2, r: 8, label: a[0], lc: P, size: 18 });
+        s += t(x + 44, 106, a[1], { a: 'm', b: 1, size: 18, c: i === 0 || i === 3 ? C.blue : C.orange });
+        if (i < 3) {
+          s += arrow(x + 90, 63, x + 114, 63, { c: C.ink, w: 2, head: 9 });
+          s += t(x + 102, 34, sg[i], { a: 'm', b: 1, size: 13, c: C.sub });
+        }
+      });
+      s += F.route([[460, 86], [460, 130], [22, 130], [22, 92]], { c: C.green, w: 2, head: 9, dash: '6 4' });
+      s += t(240, 146, 'a0 — 한 사이클 끝, 다시 처음으로', { a: 'm', b: 1, size: 13, c: C.green });
+      s += hdiv(166);
+      s += box(28, 180, 424, 70, { fill: C.grayL, c: C.edge, w: 1, r: 8 });
+      s += t(240, 200, 'K2 가 켜지는 조건 = K1 이 켜져 있다  AND  a1 이 왔다', { a: 'm', b: 1, size: 14 });
+      s += t(240, 228, 'K2 는 자기 유지로 버티고, 켜지면서 K1 을 끈다', { a: 'm', size: 14 });
+      return F.svg(480, 264, s);
+    } },
+
+  timer: { cards: ['타이머 — 늦게 켜기, 늦게 끄기'],
+    cap: '온 딜레이는 켤 때만 늦고(한시 동작 · 순시 복귀), 오프 딜레이는 끌 때만 늦다(순시 동작 · 한시 복귀)',
+    draw: function () {
+      var s = '', x0 = 150, on = 190, off = 330, T = 70;
+      function wave(y, a, b, c, fill) {
+        return line(x0, y + 20, 466, y + 20, { w: 1, c: C.grayM }) +
+          F.poly([[x0, y + 20], [a, y + 20], [a, y], [b, y], [b, y + 20], [466, y + 20]], { w: 2.6, c: c }) +
+          box(a, y, b - a, 20, { fill: fill, r: 0, w: 0, c: 'none' });
+      }
+      s += t(136, 50, '코일 (입력)', { a: 'e', b: 1, size: 14 }) + wave(40, on, off, C.ink, 'rgba(31,41,55,.08)');
+      s += t(136, 120, '온 딜레이 접점', { a: 'e', b: 1, size: 14, c: C.blue }) + wave(110, on + T, off, C.blue, 'rgba(37,99,235,.12)');
+      s += t(136, 190, '오프 딜레이 접점', { a: 'e', b: 1, size: 14, c: C.orange }) + wave(180, on, off + T, C.orange, 'rgba(234,88,12,.12)');
+      s += line(on, 30, on, 214, { w: 1, c: C.sub, dash: '4 4' }) + line(off, 30, off, 214, { w: 1, c: C.sub, dash: '4 4' });
+      s += F.dim(on, 100, on + T, 100, '설정 시간', { size: 12, c: C.blue });
+      s += F.dim(off, 170, off + T, 170, '설정 시간', { size: 12, c: C.orange });
+      s += t(on, 232, '켠다', { a: 'm', size: 13, c: C.sub }) + t(off, 232, '끈다', { a: 'm', size: 13, c: C.sub });
+      s += note(240, 258, '보통 「타이머」라고 하면 온 딜레이를 말한다');
+      return F.svg(480, 274, s);
+    } },
+
+  flicker: { cards: ['카운터와 플리커 — 횟수 세기와 깜빡이기'],
+    cap: '플리커 회로 — 타이머 둘이 서로를 끊었다 이었다 하며 램프를 켰다 껐다 한다',
+    draw: function () {
+      var s = '', L = 40, R = 440, P = C.purple;
+      s += eRails(L, R, 30, 186);
+      s += eRung(L, R, 58, [[100, 'a', 'S1 (유지형)'], [200, 'b', 'T2', P]], eY(380, 58, 'T1', P, C.purpleL), 360);
+      s += eRung(L, R, 112, [[100, 'a', 'T1', P]], eY(380, 112, 'T2', P, C.purpleL), 360);
+      s += eRung(L, R, 166, [[100, 'a', 'T1', P]], eH(380, 166), 362);
+      s += hdiv(200);
+      var y = 226, xs = 70, a = 60, b = 50, x = xs, pts = [[xs, y + 20]];
+      for (var i = 0; i < 3; i++) { x += a; pts.push([x, y + 20], [x, y]); x += b; pts.push([x, y], [x, y + 20]); }
+      pts.push([466, y + 20]);
+      s += t(60, y + 10, '램프', { a: 'e', b: 1, size: 13 }) + F.poly(pts, { w: 2.6, c: C.orange });
+      s += F.dim(xs, y + 34, xs + a, y + 34, 'T1 시간 — 꺼짐', { size: 11, side: -1, c: C.sub });
+      s += F.dim(xs + a, y - 8, xs + a + b, y - 8, 'T2 시간 — 켜짐', { size: 11, c: C.orange });
+      return F.svg(480, 290, s);
+    } },
+
+  /* ─────────── 13. 전기유압 ───────────
+     근거: 전기유압 실습지시서(압력 스위치 · 카운터 · 위치 · 구간 속도 과제),
+           산업인력공단 훈련교재 「공유압」 제5장(카운터 밸런스 · 재생 회로 · 압력 제어 회로). */
+  pswitch: { cards: ['압력 스위치 — 꽉 물었는지 확인하고 넘어간다'],
+    cap: '바이스가 공작물을 물면 실린더 압력이 올라간다. 설정값에 닿으면 압력 스위치가 켜져 다음 동작(드릴)으로 넘어간다',
+    draw: function () {
+      var s = '', B = C.blue;
+      s += box(330, 46, 26, 70, { fill: C.grayM, c: C.ink, w: 1.6, r: 2 }) + t(343, 128, '고정 조', { a: 'm', size: 12, c: C.sub });
+      s += box(282, 58, 48, 46, { fill: '#fff7ed', c: C.ink, w: 1.6, r: 3, label: '공작물', size: 12 });
+      s += cylSym(60, 54, 150, 54, 150, 282, { fill: C.blueL });
+      s += line(80, 108, 80, 150, { w: 2.2, c: B }) + line(80, 150, 30, 150, { w: 2.2, c: B }) + t(24, 150, 'P', { a: 'e', b: 1, size: 13, c: B });
+      s += eDot(80, 136) + line(80, 136, 130, 136, { w: 1.5, dash: '4 3', c: B });
+      s += box(130, 122, 46, 28, { fill: C.greenL, c: C.green, w: 2, r: 3, label: 'PS', lc: C.green, size: 14 });
+      s += t(190, 136, '압력 스위치', { a: 's', b: 1, size: 13, c: C.green });
+      /* 압력 그래프 */
+      var gx = 60, gy = 284, set = 214;
+      s += arrow(gx, gy, 460, gy, { c: C.sub, w: 1.4, head: 9 }) + arrow(gx, gy, gx, 178, { c: C.sub, w: 1.4, head: 9 });
+      s += t(gx - 6, 186, '압력', { a: 'e', size: 12, c: C.sub }) + note(452, gy - 14, '시간', { a: 'e' });
+      s += F.poly([[gx, 270], [210, 266], [230, 250], [262, 214], [292, 196], [460, 194]], { w: 2.8, c: B });
+      s += line(gx, set, 460, set, { w: 1.4, c: C.green, dash: '6 4' }) + t(470, set, '설정값', { a: 'e', b: 1, size: 12, c: C.green });
+      s += t(136, 252, '가는 동안 — 낮다', { a: 'm', size: 12, c: C.sub });
+      s += '<circle cx="262" cy="214" r="6" fill="' + C.green + '"/>' + t(276, 234, 'PS ON → 드릴', { a: 's', b: 1, size: 13, c: C.green });
+      return F.svg(480, 302, s);
+    } },
+
+  counterbal: { cards: ['매달린 무게를 붙잡는다 — 카운터 밸런스 회로'],
+    cap: '수직 실린더의 아래쪽(로드 쪽) 기름을 카운터 밸런스 밸브가 막고 있어, 무게만으로는 떨어지지 않고 펌프가 밀어 줄 때만 내려간다',
+    draw: function () {
+      var s = '', B = C.blue, O = C.orange;
+      s += box(150, 30, 80, 150, { fill: C.paper, c: C.ink, w: 2.2, r: 3 });
+      s += box(152, 32, 76, 58, { fill: C.blueL, r: 0, w: 0, c: 'none' });
+      s += box(152, 98, 76, 80, { fill: C.orangeL, r: 0, w: 0, c: 'none' });
+      s += box(152, 90, 76, 8, { fill: C.ink, r: 0, w: 1 }) + box(184, 98, 12, 124, { fill: C.grayM, c: C.ink, w: 1.4, r: 1 });
+      s += box(146, 222, 88, 40, { fill: C.grayM, c: C.ink, w: 1.8, r: 4, label: '무게', size: 15 });
+      s += arrow(190, 266, 190, 292, { c: C.red, w: 2.6 }) + t(204, 284, '끌어내린다', { a: 's', b: 1, size: 13, c: C.red });
+      s += arrow(212, 170, 212, 120, { c: O, w: 2.4, head: 9 }) + t(240, 140, '배압이\n붙잡는다', { a: 's', b: 1, size: 13, c: O });
+      s += line(150, 70, 40, 70, { w: 2.2, c: B }) + t(92, 48, '내릴 때\n펌프가 민다', { a: 'm', size: 12, b: 1, c: B });
+      s += F.poly([[230, 160], [358, 160], [358, 180]], { w: 2.2, c: O });
+      var vx = 330, vy = 180, S = 56;
+      s += sq(vx, vy, S) + ia(vx + 14, vy + 3, vx + 14, vy + S - 3) + spr(vx + S, vy + S / 2, 18, 1);
+      s += F.poly([[358, 170], [vx - 14, 170], [vx - 14, vy + S / 2], [vx, vy + S / 2]], { w: 1.5, dash: '4 3', c: O });
+      s += line(vx + 28, vy + S, vx + 28, 290, { w: 2.2, c: O }) + t(vx + 40, 280, '방향 밸브로', { a: 's', size: 12, c: C.sub });
+      s += t(410, 118, '카운터 밸런스\n밸브', { a: 'm', b: 1, size: 13 });
+      return F.svg(480, 304, s);
+    } },
+
+  regen: { cards: ['재생 회로 — 빠르게 내미는 꾀'],
+    cap: '전진할 때 로드 쪽에서 나온 기름을 다시 헤드 쪽으로 보낸다. 속도는 빨라지고 힘은 로드 단면적만큼으로 줄어든다',
+    draw: function () {
+      var s = '', B = C.blue, O = C.orange;
+      s += box(80, 40, 260, 70, { fill: C.paper, c: C.ink, w: 2.2, r: 3 });
+      s += box(82, 42, 128, 66, { fill: C.blueL, r: 0, w: 0, c: 'none' }) + box(218, 42, 120, 66, { fill: C.orangeL, r: 0, w: 0, c: 'none' });
+      s += box(210, 40, 8, 70, { fill: C.ink, r: 0, w: 1 }) + box(218, 69, 210, 12, { fill: C.grayM, c: C.ink, w: 1.4, r: 1 });
+      s += arrow(380, 52, 440, 52, { c: C.green, w: 2.6 }) + t(410, 36, '빠르게', { a: 'm', b: 1, size: 13, c: C.green });
+      s += line(110, 110, 110, 170, { w: 2.4, c: B }) + line(310, 110, 310, 150, { w: 2.4, c: O });
+      s += F.poly([[310, 150], [310, 170], [110, 170]], { w: 2.4, c: O });
+      s += eDot(110, 170) + line(110, 170, 110, 196, { w: 2.4, c: B });
+      s += arrow(110, 230, 110, 180, { c: B, w: 2.4, head: 9 }) + t(122, 224, 'Q (펌프)', { a: 's', b: 1, size: 13, c: B });
+      s += F.route([[296, 182], [130, 182]], { c: O, w: 2, head: 9, dash: '5 4' }) + t(214, 196, '로드 쪽 기름이 되돌아 합쳐진다', { a: 'm', b: 1, size: 12, c: O });
+      s += hdiv(240);
+      s += box(28, 254, 200, 40, { fill: C.greenL, c: C.green, w: 1.4, r: 8 }) + t(128, 274, '속도 v = Q ÷ A로드', { a: 'm', b: 1, size: 15, c: C.green });
+      s += box(252, 254, 200, 40, { fill: C.redL, c: C.red, w: 1.4, r: 8 }) + t(352, 274, '힘 F = p × A로드', { a: 'm', b: 1, size: 15, c: C.red });
+      return F.svg(480, 306, s);
+    } },
+
+  press2: { cards: ['두 가지 압력 — 2단 압력 회로'],
+    cap: '릴리프 밸브 두 개를 솔레노이드 밸브로 골라 쓴다. Y1 이 꺼져 있으면 높은 압력, 켜면 낮은 쪽 릴리프가 열려 낮은 압력',
+    draw: function () {
+      var s = '', B = C.blue;
+      s += tank(40, 262, 60) + line(70, 262, 70, 236, { w: 2 }) + pumpSym(70, 218, 18, true) + line(52, 218, 38, 218, { w: 2, dash: '2 3' });
+      s += line(70, 200, 70, 60, { w: 2.4, c: B }) + line(70, 60, 450, 60, { w: 2.4, c: B }) + arrow(410, 60, 460, 60, { c: B, w: 2.4 }) + t(430, 42, '회로로', { a: 'm', b: 1, c: B, size: 14 });
+      s += eDot(150, 60) + line(150, 60, 150, 106, { w: 2.2, c: B });
+      s += reliefV(122, 106, 56, 262);
+      s += t(160, 190, '① 높은 압력', { a: 's', b: 1, size: 13, c: C.red });
+      s += eDot(338, 60) + line(338, 60, 338, 92, { w: 2.2, c: B });
+      /* 2/2 솔레노이드 밸브 — 왼칸 = 켰을 때(통함), 오른칸 = 평소(막힘) */
+      s += sq(266, 92, 48) + sq(314, 92, 48) + ia(290, 137, 290, 95) + tee(338, 92, 1) + tee(338, 140, -1);
+      s += sol(266, 116, -1, C.blue) + spr(362, 116, 18, 1);
+      s += t(236, 92, 'Y1', { a: 'e', b: 1, size: 14, c: C.blue });
+      s += line(338, 140, 338, 160, { w: 2.2, c: B });
+      s += reliefV(314, 160, 48, 262);
+      s += t(386, 188, '② 낮은 압력', { a: 's', b: 1, size: 13, c: C.green });
+      s += note(230, 236, 'Y1 OFF → ① 로 높게', { a: 'm', b: 1, c: C.red }) + note(230, 258, 'Y1 ON → ② 로 낮게', { a: 'm', b: 1, c: C.green });
+      return F.svg(480, 284, s);
     } }
 
   };
