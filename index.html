@@ -139,10 +139,11 @@
     <button class="tab"    data-view="atlas">🔣 기호 도감</button>
     <button class="tab"    data-view="symgame">🎯 기호 맞히기</button>
     <button class="tab"    data-view="circuit">🔧 회로 실습</button>
+    <a class="tab" href="written.html" title="공유압기능사 필기 3과목 — 공유압 일반 · 기계제도/기계요소 · 기초전기일반">📘 필기 3과목</a>
     <a class="tab" href="practical.html" title="공유압기능사 실기 공개문제 — 공기압 18형 · 유압 18형">🏭 실기 공개문제</a>
     <button class="tab"    data-view="practice">✏️ 연습 8문항</button>
     <button class="tab"    data-view="exam">🏁 종합시험 20문항</button>
-    <a class="tab" href="past.html" title="공유압기능사 필기 2002~2010 옛 기출 9회 540문항(잠금)">📜 옛 기출</a>
+    <a class="tab" href="past.html" title="공유압기능사 필기 기출 — 옛 기출 · 교재 기출 · 기출복원 (잠금)">📜 기출</a>
     <button class="tab"    data-view="wrong">📕 오답노트</button>
   </div>
 
@@ -900,7 +901,12 @@ function renderWrong(v) {
 }
 
 $('#hdSub').textContent = '배우기 1~13단원 · 기호 ' + SYMBOLS.length + ' · 개념 ' + LEARN.length +
-  ' · 회로 과제 ' + CIRCUIT.MISSIONS.length + ' · 문항 ' + QUESTIONS.length + ' · 실기 공개문제 36형 · 옛 기출 9회';
+  ' · 회로 과제 ' + CIRCUIT.MISSIONS.length + ' · 문항 ' + QUESTIONS.length + ' · 필기 3과목 · 실기 공개문제 36형 · 기출';
+/* 기출 숫자는 past.enc 의 평문 칸(rounds · n)에서 읽는다 — 잠금은 풀지 않는다. 못 읽으면 「기출」 그대로. */
+fetch('past.enc', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  if (!d || !d.rounds || !d.n) return;
+  $('#hdSub').textContent += ' ' + d.rounds.length + '회 ' + Number(d.n).toLocaleString() + '문항';
+}).catch(function () {});
 
 /* 바로가기 — 다른 화면(practical.html 등)에서 특정 자리로 들어올 때 (2026-12-03)
    index.html?view=circuit&m=3   → 회로 실습 과제 3
@@ -936,7 +942,7 @@ $('#hdSub').textContent = '배우기 1~13단원 · 기호 ' + SYMBOLS.length + '
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !keep.length) return;
     var h = a.getAttribute('href');
-    if (/^(index|practical|past)\.html/.test(h)) a.href = carryQ(h);
+    if (/^(index|practical|past|written)\.html/.test(h)) a.href = carryQ(h);
   }, true);
 })();
 </script>
