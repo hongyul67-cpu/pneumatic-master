@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공유압 마스터 · 필기 3과목</title>
+<!-- 수업용 「모두 같은 문제」 — 다른 공용 스크립트보다 먼저 -->
+<script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
+<!--
+  📘 공유압기능사 필기 3과목 화면 (상자 F · 2026-12-07)
+  ① 공유압 일반  ② 기계제도(비절삭) 및 기계요소  ③ 기초전기일반 — 실제 시험은 세 과목을 섞어 60문항 60분.
+
+  화면 : 과목 고르기 → 단원 → 📖 배우기(정답을 다 보여 줌) → ✏️ 단원 연습(고르는 순간 1회 채점·해설)
+         → 📝 모의 60문항 60분(공용 links/cbt-exam.js, 끝날 때까지 정답 숨김) → 📕 오답노트 → 결과 제출
+         진행도 잠금 없음 — 어느 단계든 바로 열린다.
+  내용 : 과목마다 파일 세 개 — w-learnN.js(배우기 카드) · w-quizN.js(자작 문항) · w-figsN.js(그림, 전역 WFIGN)
+         · 슬라이드 w-lesson.js(공용 links/board-pro.js 뷰어). 형식은 각 파일 머리 주석과
+           _작업/유공압기능사반영/작업지시.md 2-3 절.
+         · 1과목은 지금 📖 배우기(index.html)에 없는 것만 더했다 — 이미 있는 것은 0단원 바로가기 카드.
+         · 모의 60 의 1과목 몫은 w-quiz1.js 와 quiz.js(종합시험 문항 107) 를 함께 쓴다.
+  그림 : links/fig.js 는 전역 FIGS 만 읽는다. 이 화면은 figs.js(배우기 그림)를 부르지 않으므로
+         WFIG1~3 을 모아 FIGS 를 이 화면에서 만든다(buildFigs). 그림 값은 function(F){…} 또는 {cap, draw(F)} — F = FIG.
+  바로가기 : written.html?s=2 (2과목) · ?s=1&u=3 (1과목 3단원 배우기) · ?s=1&u=3&v=quiz (그 단원 연습) · ?v=mock · ?v=wrong
+  비율 : 1과목 30 · 3과목 15 · 2과목 15 (교재 출제비율 50/25/25 + 기출 2006-5 · 2010-5 실제 배분 — _작업/유공압기능사반영/A/모의비율.md)
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e2e5ea; --tx:#1c2430; --dim:#6b7684;
+    --pri:#2563eb; --ok:#12a150; --no:#e5484d; --warn:#f5a524;
+    --s1:#2563eb; --s2:#16a34a; --s3:#ea580c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+       font:15px/1.65 "Pretendard","맑은 고딕",system-ui,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:16px 14px 120px}
+
+  header{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+  header h1{font-size:20px;margin:0;font-weight:800}
+  header .sub{color:var(--dim);font-size:13px}
+
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+       cursor:pointer;font-weight:700;font-size:14px;color:var(--dim)}
+  .tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  a.tab{text-decoration:none;display:inline-block}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:16px 18px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card .body{color:#333;overflow-wrap:anywhere}
+  .card .body p{margin:0 0 8px}
+  .card .body ul{margin:4px 0 8px;padding-left:20px}
+  .kw{background:#eef4ff;color:#1d4ed8;border-radius:6px;padding:1px 6px;font-weight:700}
+  .tip{background:#fff8e6;border:1px solid #f3dca4;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}
+  table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  table.cmp th{background:#f2f5fa}
+  .tblwrap{overflow-x:auto}
+
+  .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;
+       padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;color:var(--tx);text-decoration:none;display:inline-block}
+  .btn-primary{background:var(--pri);border-color:var(--pri);color:#fff}
+  .btn-ghost{background:#f2f4f7}
+  .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  .qnum{color:var(--dim);font-size:13px;font-weight:700}
+  .qtext{font-size:17px;font-weight:700;margin:6px 0 12px;line-height:1.5}
+  .choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);
+          border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;color:var(--tx)}
+  .choice:hover{border-color:var(--pri)}
+  .choice.correct{border-color:var(--ok);background:#eafaf1}
+  .choice.wrong{border-color:var(--no);background:#fdeeee}
+  .choice.picked{border-width:2px}
+  .explain{background:#f8fafc;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;
+           padding:10px 14px;margin-top:10px;color:#334}
+  .progress{height:8px;background:#e8ebf0;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+  .progress > i{display:block;height:100%;background:var(--pri);width:0;transition:width .25s}
+
+  .empty{color:var(--dim);text-align:center;padding:34px 10px}
+  .score{font-size:34px;font-weight:900;letter-spacing:-1px}
+  .muted{color:var(--dim);font-size:13px}
+  .pill{display:inline-block;background:#eef1f5;border-radius:99px;padding:2px 10px;
+        font-size:12px;font-weight:700;color:var(--dim)}
+  .combo{font-weight:900;color:var(--warn)}
+
+  /* 과목 카드 */
+  .subjgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+  .subj{border:1px solid var(--line);border-left:6px solid var(--s1);border-radius:14px;background:var(--card);
+        padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:var(--tx);width:100%}
+  .subj:hover{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .subj .no{font-size:12.5px;font-weight:800;color:var(--dim)}
+  .subj .nm{font-size:17px;font-weight:900;margin:2px 0 6px}
+  .subj .ct{font-size:13px;color:var(--dim)}
+  .subj .soon{display:inline-block;margin-top:6px;background:#fff3d6;color:#8a5a00;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
+  .subj.s2{border-left-color:var(--s2)} .subj.s3{border-left-color:var(--s3)}
+
+  /* 단원 목록 */
+  .unit{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;
+        background:var(--card);padding:12px 14px;margin-bottom:8px}
+  .unit .ut{flex:1 1 220px;font-weight:800}
+  .unit .ut small{display:block;font-weight:600;color:var(--dim);font-size:12.5px}
+  .unitnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .unitnav button{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+                  font-size:12.5px;font-weight:700;cursor:pointer;color:var(--dim)}
+  .unitnav button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+
+  .lfig{margin:14px 0}
+  .lfig figcaption{color:var(--dim)}
+  .more{display:inline-block;margin-top:8px;font-weight:800;color:var(--pri);text-decoration:none;font-size:14px}
+  .linkcard{display:block;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;
+            padding:12px 14px;text-decoration:none;color:var(--tx);margin-bottom:12px}
+  .linkcard b{color:var(--pri)}
+  .crumb{font-size:13px;color:var(--dim);margin:-4px 0 10px}
+  .crumb a{color:var(--pri);text-decoration:none;font-weight:700;cursor:pointer}
+  .qfig{margin:6px 0 10px}
+  .qfig svg{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>📘 공유압기능사 필기 3과목</h1>
+    <span class="sub" id="hdSub"></span>
+  </header>
+
+  <div class="tabs">
+    <a class="tab" href="index.html" title="공유압 마스터 처음 화면 — 배우기 · 기호 · 회로 실습">🔧 공유압 마스터</a>
+    <button class="tab on" data-view="home">📘 과목 고르기</button>
+    <button class="tab"    data-view="mock">📝 모의 60문항</button>
+    <button class="tab"    data-view="wrong">📕 오답노트</button>
+    <a class="tab" href="past.html" title="공유압기능사 필기 기출(잠금)">📜 기출</a>
+  </div>
+
+  <div id="view"></div>
+</div>
+
+<!-- 내용 — 과목마다 배우기 · 문항 · 그림. 빈 파일이면 그 과목은 「준비 중」으로 보인다 -->
+<script src="w-learn1.js"></script>
+<script src="w-quiz1.js"></script>
+<script src="w-learn2.js"></script>
+<script src="w-quiz2.js"></script>
+<script src="w-learn3.js"></script>
+<script src="w-quiz3.js"></script>
+<!-- 모의 60 의 1과목 몫에 지금 도구의 종합시험 문항(quiz.js)도 함께 쓴다 -->
+<script src="quiz.js"></script>
+<!-- 그림 — 그리는 도구(fig.js)는 links 공용, 그림 모음은 과목별 WFIG1~3 -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="w-figs1.js"></script>
+<script src="w-figs2.js"></script>
+<script src="w-figs3.js"></script>
+<!-- 수업 슬라이드 — 원고 w-lesson.js, 화면 board-pro.js 는 links 공용(사본 두지 않음) -->
+<script src="w-lesson.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
+<script>
+'use strict';
+
+var CFG = {
+  toolName : '공유압 마스터',            /* collector · rank 의 tool 이름 — index.html 과 같게 */
+  storeKey : 'pneumatic-master_written_v1',
+  mockMin  : 60,
+  mockPlan : [ { s: 1, n: 30 }, { s: 3, n: 15 }, { s: 2, n: 15 } ],   /* 실제 시험 순서: 공유압 → 기초전기 → 제도·요소 */
+  mock1New : 18,                        /* 1과목 30 중 w-quiz1(새 내용)에서 먼저 뽑는 수 — 나머지는 quiz.js */
+  subjPracN: 10
+};
+var SUBJ = {
+  1: { nm: '공유압 일반', icon: '🔧', cls: '' },
+  2: { nm: '기계제도(비절삭) 및 기계요소', icon: '📐', cls: 's2' },
+  3: { nm: '기초전기일반', icon: '⚡', cls: 's3' }
+};
+
+var $  = function (s) { return document.querySelector(s); };
+var el = function (h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); };
+var plain = function (s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); };
+function shuffle(a) { return a.map(function (v) { return [Math.random(), v]; })
+  .sort(function (x, y) { return x[0] - y[0]; }).map(function (v) { return v[1]; }); }
+
+var WL = (window.WLEARN || []).filter(function (c) { return c && c.subj && c.unit && c.t; });
+var WQ = (window.WQUIZ || []).filter(function (q) { return q && q.subj && q.unit && q.q && (q.c || []).length >= 2 && q.a >= 1 && q.a <= q.c.length; });
+
+/* 그림 — WFIG1~3 을 links/fig.js 가 읽는 FIGS 로 모은다 */
+(function buildFigs() {
+  var out = {};
+  [window.WFIG1, window.WFIG2, window.WFIG3].forEach(function (o) {
+    Object.keys(o || {}).forEach(function (k) {
+      var v = o[k];
+      if (typeof v === 'function') out[k] = { cap: '', draw: function () { return v(window.FIG); } };
+      else if (v && typeof v.draw === 'function') out[k] = { cap: v.cap || '', draw: function () { return v.draw(window.FIG); } };
+    });
+  });
+  window.FIGS = out;
+}());
+function figHtml(key, o) { return (window.FIG && FIG.has(key)) ? FIG.figure(key, o) : ''; }
+function figSvg(key) { return (window.FIG && FIG.has(key)) ? FIG.svgOf(key, { labels: false }) : ''; }
+
+/* 저장 — 오답노트 */
+var ST = (function () {
+  try { return Object.assign({ wrong: [] }, JSON.parse(localStorage.getItem(CFG.storeKey) || '{}')); }
+  catch (e) { return { wrong: [] }; }
+}());
+function save() { try { localStorage.setItem(CFG.storeKey, JSON.stringify(ST)); } catch (e) {} }
+
+/* 과목 · 단원 셈 — 모두 배열에서 센다 */
+function unitsOf(s) {
+  var u = [];
+  WL.concat(WQ).forEach(function (x) { if (x.subj === s && u.indexOf(x.unit) < 0) u.push(x.unit); });
+  return u;
+}
+function cardsOf(s, u) { return WL.filter(function (c) { return c.subj === s && (!u || c.unit === u); }); }
+function qsOf(s, u)    { return WQ.filter(function (q) { return q.subj === s && (!u || q.unit === u); }); }
+
+/* 화면 상태 */
+var cur = { s: 1, u: null };
+var quiz = null, lastResult = null;
+
+document.querySelectorAll('.tab[data-view]').forEach(function (t) {
+  t.onclick = function () { go(t.dataset.view); };
+});
+function setTab(v) {
+  document.querySelectorAll('.tab[data-view]').forEach(function (x) {
+    x.classList.toggle('on', x.dataset.view === v || (v !== 'mock' && v !== 'wrong' && x.dataset.view === 'home'));
+  });
+}
+function go(view) {
+  setTab(view);
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  if (view === 'home')  return renderHome(v);
+  if (view === 'subj')  return renderSubj(v);
+  if (view === 'learn') return renderLearn(v);
+  if (view === 'quiz')  return startPractice(v, cur.s, cur.u);
+  if (view === 'squiz') return startPractice(v, cur.s, null);
+  if (view === 'mock')  return renderMock(v);
+  if (view === 'wrong') return renderWrong(v);
+}
+
+/* ══ 과목 고르기 ══════════════════════════════════════════ */
+function renderHome(v) {
+  v.appendChild(el('<div class="card"><div class="body">' +
+    '필기는 <b>세 과목을 섞어 60문항 · 60분</b>, 60점이면 합격입니다. ' +
+    '과목을 골라 <b>📖 배우기 → ✏️ 단원 연습</b>을 하고, 마지막에 <b>📝 모의 60문항</b>으로 실제처럼 풀어 보세요. ' +
+    '<span class="muted">순서는 자유 — 잠긴 단계가 없습니다.</span></div></div>'));
+  var g = el('<div class="subjgrid"></div>');
+  [1, 2, 3].forEach(function (s) {
+    var nc = cardsOf(s).length, nq = qsOf(s).length, nu = unitsOf(s).length, S = SUBJ[s];
+    var b = el('<button type="button" class="subj ' + S.cls + '">' +
+      '<div class="no">' + s + '과목 · 시험 ' + (s === 1 ? '30' : '15') + '문항</div>' +
+      '<div class="nm">' + S.icon + ' ' + esc(S.nm) + '</div>' +
+      '<div class="ct">' + (nc || nq ? '단원 ' + nu + ' · 배우기 ' + nc + '장 · 연습 ' + nq + '문항' : '') + '</div>' +
+      (nc || nq ? '' : '<span class="soon">준비 중</span>') + '</button>');
+    b.onclick = function () { cur.s = s; cur.u = null; go('subj'); };
+    g.appendChild(b);
+  });
+  v.appendChild(g);
+
+  var mk = el('<div class="card row" style="justify-content:space-between">' +
+    '<div><b>📝 모의 60문항 · 60분</b><br><span class="muted">세 과목을 시험 비율대로 섞어 뽑습니다. 끝날 때까지 정답이 보이지 않습니다.</span></div>' +
+    '<button class="btn btn-primary" id="goMock">모의시험 보기 →</button></div>');
+  mk.querySelector('#goMock').onclick = function () { go('mock'); };
+  v.appendChild(mk);
+
+  var lessonN = (window.WLESSON || []).length;
+  var bd = el('<div class="card" style="text-align:center;padding:8px">' +
+    '<button type="button" id="openBoard" style="background:none;border:none;color:var(--dim);font-size:.85rem;cursor:pointer"' +
+    (lessonN ? '' : ' disabled') + '>📽️ 필기 수업 슬라이드 (선생님용) ' + (lessonN ? lessonN + '장 →' : '— 준비 중') + '</button></div>');
+  bd.querySelector('#openBoard').onclick = openBoard;
+  v.appendChild(bd);
+
+  v.appendChild(el('<a class="linkcard" href="index.html?view=learn&u=1">' +
+    '<b>🔧 공유압 기호 · 회로를 처음부터 →</b><br><span class="muted">1과목의 밸브 · 실린더 · 회로는 공유압 마스터 📖 배우기 13단원과 회로 실습에 자세히 있습니다.</span></a>'));
+}
+
+/* ══ 과목 — 단원 목록 ═════════════════════════════════════ */
+function renderSubj(v) {
+  var s = cur.s, S = SUBJ[s], us = unitsOf(s);
+  v.appendChild(el('<div class="crumb"><a data-go="home">📘 과목</a> › ' + s + '과목 ' + esc(S.nm) + '</div>'));
+  wireCrumb(v);
+  if (!us.length) {
+    v.appendChild(el('<div class="empty">' + S.icon + ' ' + esc(S.nm) + ' — 준비 중입니다.<br>' +
+      '<span class="muted">다른 과목부터 공부하세요. 모의 60문항은 준비된 과목만으로 낼 수 있습니다.</span></div>'));
+    return;
+  }
+  us.forEach(function (u) {
+    var nc = cardsOf(s, u).length, nq = qsOf(s, u).length;
+    var r = el('<div class="unit"><div class="ut">' + esc(u) + '<small>배우기 ' + nc + '장' + (nq ? ' · 연습 ' + nq + '문항' : '') + '</small></div></div>');
+    if (nc) { var lb = el('<button class="btn">📖 배우기</button>'); lb.onclick = function () { cur.u = u; go('learn'); }; r.appendChild(lb); }
+    if (nq) { var qb = el('<button class="btn btn-ghost">✏️ 연습</button>'); qb.onclick = function () { cur.u = u; go('quiz'); }; r.appendChild(qb); }
+    v.appendChild(r);
+  });
+  var all = qsOf(s).length;
+  if (all) {
+    var f = el('<div class="card row"><b>' + s + '과목 전체에서 ' + Math.min(CFG.subjPracN, all) + '문항</b>' +
+      '<button class="btn btn-primary">✏️ 과목 연습</button></div>');
+    f.querySelector('button').onclick = function () { go('squiz'); };
+    v.appendChild(f);
+  }
+}
+function wireCrumb(v) {
+  v.querySelectorAll('[data-go]').forEach(function (a) { a.onclick = function () { go(a.dataset.go); }; });
+}
+
+/* ══ 배우기 ══════════════════════════════════════════════ */
+function renderLearn(v) {
+  var s = cur.s, us = unitsOf(s).filter(function (u) { return cardsOf(s, u).length; });
+  if (us.indexOf(cur.u) < 0) cur.u = us[0];
+  v.appendChild(el('<div class="crumb"><a data-go="home">📘 과목</a> › <a data-go="subj">' + s + '과목 ' +
+    esc(SUBJ[s].nm) + '</a> › 📖 배우기</div>'));
+  wireCrumb(v);
+  var nav = el('<div class="unitnav"></div>');
+  us.forEach(function (u) {
+    var b = el('<button' + (u === cur.u ? ' class="on"' : '') + '>' + esc(u) + '</button>');
+    b.onclick = function () { cur.u = u; go('learn'); };
+    nav.appendChild(b);
+  });
+  v.appendChild(nav);
+
+  cardsOf(s, cur.u).forEach(function (c) {
+    var card = el('<div class="card"><span class="pill">' + esc(c.unit) + '</span>' +
+      '<h3>' + esc(c.t) + '</h3><div class="body">' + c.body + '</div></div>');
+    if (c.fig) { var f = figHtml(c.fig); if (f) card.appendChild(el('<div class="lfig">' + f + '</div>')); }
+    if (c.more) {
+      var m = /[?&]u=(\d+)/.exec(c.more);
+      card.appendChild(el('<a class="more" href="' + esc(c.more) + '">📖 더 자세히 → ' +
+        (m ? '공유압 마스터 배우기 ' + m[1] + '단원' : '바로가기') + '</a>'));
+    }
+    v.appendChild(card);
+  });
+  v.querySelectorAll('.card .body table').forEach(function (t) {     /* 폰 폭에서 표가 넘치면 옆으로 밀어 보기 */
+    if (t.parentNode.className !== 'tblwrap') { var w = document.createElement('div'); w.className = 'tblwrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); }
+  });
+
+  var i = us.indexOf(cur.u), last = i >= us.length - 1, nq = qsOf(s, cur.u).length;
+  var foot = el('<div class="card row"><b>' + (last ? '다 읽었으면' : '이 단원을 다 읽었으면') + '</b></div>');
+  if (nq) { var qb = el('<button class="btn' + (last ? ' btn-primary' : '') + '">✏️ 이 단원 연습 ' + nq + '문항</button>'); qb.onclick = function () { go('quiz'); }; foot.appendChild(qb); }
+  if (!last) { var nb = el('<button class="btn btn-primary">다음 단원 →</button>'); nb.onclick = function () { cur.u = us[i + 1]; go('learn'); }; foot.appendChild(nb); }
+  else { var mb = el('<button class="btn">📝 모의 60문항</button>'); mb.onclick = function () { go('mock'); }; foot.appendChild(mb); }
+  v.appendChild(foot);
+}
+
+/* ══ 연습 (단원 · 과목) — 고르는 순간 한 번만 채점하고 정답 · 해설 ══ */
+function toItem(q) {
+  /* 보기 순서를 섞는다 — 정답 자리가 한쪽에 몰리지 않게(?fix 로 수업용 고정은 fixorder.js) */
+  var order = shuffle(q.c.map(function (c, i) { return i; }));
+  return { subj: q.subj, unit: q.unit, q: q.q, fig: q.fig || null, e: q.e || '',
+           c: order.map(function (i) { return q.c[i]; }), a: order.indexOf(q.a - 1) };
+}
+function startPractice(v, s, u) {
+  var pool = qsOf(s, u);
+  var list = shuffle(pool.slice());
+  if (!u) list = list.slice(0, CFG.subjPracN);
+  if (!list.length) { v.appendChild(el('<div class="empty">문항이 아직 없습니다.</div>')); return; }
+  quiz = { s: s, u: u, i: 0, correct: 0, combo: 0, best: 0, picks: [], list: list.map(toItem), start: Date.now(),
+           part: '필기 ' + s + '과목 연습' };
+  drawQ(v);
+}
+function drawQ(v) {
+  var q = quiz.list[quiz.i];
+  v.innerHTML = '';
+  v.appendChild(el('<div class="crumb"><a data-go="subj">' + quiz.s + '과목 ' + esc(SUBJ[quiz.s].nm) + '</a> › ✏️ ' +
+    esc(quiz.u || '과목 연습') + '</div>'));
+  wireCrumb(v);
+  v.appendChild(el('<div class="progress"><i style="width:' + (quiz.i / quiz.list.length * 100) + '%"></i></div>'));
+  var card = el('<div class="card"><div class="qnum">' + (quiz.i + 1) + ' / ' + quiz.list.length +
+    ' <span class="pill" style="margin-left:6px">' + quiz.correct + '개 맞힘</span>' +
+    (quiz.combo >= 2 ? ' <span class="combo">🔥 ' + quiz.combo + '연속</span>' : '') +
+    (quiz.u ? '' : ' <span class="pill" style="margin-left:4px">' + esc(q.unit) + '</span>') + '</div>' +
+    '<div class="qtext">' + q.q + '</div>' + (q.fig ? '<div class="qfig">' + figSvg(q.fig) + '</div>' : '') +
+    '<div id="chs"></div><div id="exp"></div></div>');
+  v.appendChild(card);
+  var chs = card.querySelector('#chs');
+  q.c.forEach(function (c, idx) {
+    var b = el('<button class="choice">' + (idx + 1) + '. ' + c + '</button>');
+    b.onclick = function () { pick(v, idx, b); };
+    chs.appendChild(b);
+  });
+}
+function pick(v, idx, btn) {
+  var q = quiz.list[quiz.i], ok = idx === q.a;
+  if (quiz.picks.length > quiz.i) return;           /* 채점은 한 번만 */
+  quiz.picks.push({ q: q, pick: idx, ok: ok });
+  if (ok) { quiz.correct++; quiz.combo++; quiz.best = Math.max(quiz.best, quiz.combo); }
+  else { quiz.combo = 0; pushWrong(q, idx); }
+  document.querySelectorAll('.choice').forEach(function (b, i) {
+    b.disabled = true;
+    if (i === q.a) b.classList.add('correct');
+    if (i === idx) b.classList.add('picked', ok ? 'correct' : 'wrong');
+  });
+  try { if (window.FX) { ok ? FX.ok(btn) : FX.no(btn); if (ok && quiz.combo >= 3 && FX.sound) FX.sound('combo'); } } catch (e) { console.warn('FX', e); }
+  var exp = document.querySelector('#exp');
+  exp.appendChild(el('<div class="explain"><b>' + (ok ? '맞았습니다' : '정답은 ' + (q.a + 1) + '번') + '</b><br>' + q.e + '</div>'));
+  var next = el('<div class="row" style="margin-top:12px"><button class="btn btn-primary">' +
+    (quiz.i + 1 >= quiz.list.length ? '결과 보기' : '다음 문제 →') + '</button></div>');
+  exp.appendChild(next);
+  next.querySelector('button').onclick = function () {
+    quiz.i++;
+    if (quiz.i >= quiz.list.length) return finishPractice(v);
+    drawQ(v);
+  };
+}
+function finishPractice(v) {
+  var n = quiz.list.length, pct = Math.round(quiz.correct / n * 100);
+  var sec = Math.round((Date.now() - quiz.start) / 1000);
+  v.innerHTML = '';
+  v.appendChild(el('<div class="card" style="text-align:center"><div class="score">' + pct + '점</div>' +
+    '<div class="muted">' + esc(quiz.u || (quiz.s + '과목 연습')) + ' · ' + n + '문항 중 ' + quiz.correct + '개 정답 · 최고 ' + quiz.best + '연속 · ' +
+    Math.floor(sec / 60) + '분 ' + (sec % 60) + '초</div>' +
+    '<div id="rankBox" style="margin-top:12px"></div><div id="rSubmitAnchor" style="margin-top:12px"></div></div>'));
+  var bad = quiz.picks.filter(function (p) { return !p.ok; });
+  bad.forEach(function (p) {
+    v.appendChild(el('<div class="card"><span class="pill">' + esc(p.q.unit) + '</span>' +
+      '<div class="qtext">' + p.q.q + '</div>' +
+      '<div class="muted">내가 고른 답 : ' + (p.pick + 1) + '. ' + p.q.c[p.pick] + '</div>' +
+      '<div style="color:var(--ok);font-weight:700">정답 : ' + (p.q.a + 1) + '. ' + p.q.c[p.q.a] + '</div>' +
+      '<div class="explain">' + p.q.e + '</div></div>'));
+  });
+  var row = el('<div class="card row"></div>');
+  var again = el('<button class="btn btn-primary">다시 풀기</button>');
+  var s = quiz.s, u = quiz.u;
+  again.onclick = function () { cur.s = s; cur.u = u; go(u ? 'quiz' : 'squiz'); };
+  var back = el('<button class="btn">단원 목록</button>'); back.onclick = function () { cur.s = s; go('subj'); };
+  row.appendChild(again); row.appendChild(back);
+  v.appendChild(row);
+  var part = quiz.part;
+  mountSubmit($('#rSubmitAnchor'), pct, quiz.correct, n, sec, part,
+    bad.map(function (p) {
+      return p.q.unit + ' · ' + plain(p.q.q).slice(0, 24) + '… → ' + plain(p.q.c[p.pick]).slice(0, 16) +
+        ' 로 고름 (정답 ' + plain(p.q.c[p.q.a]).slice(0, 16) + ')';
+    }), [SUBJ[s].nm + ' 이해']);
+  var rk = rankAward(pct, part); if (rk) $('#rankBox').innerHTML = rk;
+  banner(pct, part);
+}
+
+/* ══ 모의 60문항 ══════════════════════════════════════════ */
+function legacyPool() {     /* quiz.js(종합시험 문항) → 같은 꼴로. a 는 0부터라 1 을 더한다 */
+  return (window.QUESTIONS || []).map(function (q) {
+    return { subj: 1, unit: '공유압 마스터 · ' + q.unit, q: q.q, c: q.ch, a: q.a + 1, e: q.ex, fig: null };
+  });
+}
+function buildMock() {
+  var out = [], short = [];
+  CFG.mockPlan.forEach(function (p) {
+    var pick;
+    if (p.s === 1) {
+      var fresh = shuffle(qsOf(1)).slice(0, Math.min(CFG.mock1New, p.n));
+      pick = fresh.concat(shuffle(legacyPool()).slice(0, p.n - fresh.length));
+    } else pick = shuffle(qsOf(p.s)).slice(0, p.n);
+    if (pick.length < p.n) short.push(p.s + '과목 ' + pick.length + '/' + p.n);
+    out = out.concat(pick);
+  });
+  return { list: out, short: short };
+}
+function renderMock(v) {
+  var probe = buildMock();
+  var counts = CFG.mockPlan.map(function (p) {
+    var have = p.s === 1 ? qsOf(1).length + legacyPool().length : qsOf(p.s).length;
+    return '<tr><td>' + p.s + '과목 ' + esc(SUBJ[p.s].nm) + '</td><td>' + p.n + '</td><td>' +
+      (have ? '문제 은행 ' + have + '문항' : '<b style="color:#8a5a00">준비 중</b>') + '</td></tr>';
+  }).join('');
+  var c = el('<div class="card"><h3>📝 모의 60문항 · 60분</h3><div class="body">' +
+    '<p>실제 시험처럼 <b>세 과목을 섞어</b> 냅니다. 채점은 <b>마지막에 한 번</b>, 푸는 동안에는 정답도 점수도 보이지 않습니다. 60점 이상이면 합격선.</p>' +
+    '<div class="tblwrap"><table class="cmp"><tr><th>과목</th><th>문항</th><th>지금</th></tr>' + counts + '</table></div>' +
+    (probe.short.length ? '<p class="muted">⚠️ 아직 문항이 모자란 과목이 있어 이번에는 <b>' + probe.list.length + '문항</b>만 나옵니다(' +
+      esc(probe.short.join(' · ')) + '). 시간은 문항 수에 맞춰 줄입니다.</p>' : '') +
+    '<p class="muted">문항은 모두 이 도구에서 새로 만든 연습 문항입니다. 실제 기출은 📜 기출 화면(잠금)에 있습니다.</p>' +
+    '</div><div class="row"><button class="btn btn-primary" id="mockGo">시작하기 (' + probe.list.length + '문항)</button></div></div>');
+  c.querySelector('#mockGo').onclick = function () { startMock(); };
+  if (!probe.list.length) c.querySelector('#mockGo').disabled = true;
+  v.appendChild(c);
+}
+function startMock() {
+  var m = buildMock(), list = m.list.map(toItem);
+  if (!list.length) return;
+  var minutes = Math.max(1, Math.round(CFG.mockMin * list.length / 60));
+  var start = Date.now(), part = '필기 모의 60';
+  if (!window.CBTExam) {     /* 공용 시험 화면을 못 불러오면 — 이 화면에서 순서대로(정답 숨김) */
+    quiz = { s: 0, u: null, i: 0, correct: 0, picks: [], list: list, start: start, part: part, exam: true };
+    return drawExamFallback($('#view'));
+  }
+  CBTExam.start({
+    tool: '공유압기능사 필기', title: '모의 ' + list.length + '문항 (자작 문항)',
+    items: list.map(function (q, i) {
+      return { q: q.q + (q.fig ? '<div class="qfig">' + figSvg(q.fig) + '</div>' : ''), o: q.c, a: q.a, e: q.e,
+               subject: SUBJ[q.subj].nm, no: i + 1 };
+    }),
+    subjects: CFG.mockPlan.map(function (p) { return SUBJ[p.s].nm; }),
+    minutes: minutes, pass: { score: 60 }, calc: true,
+    css: '.qfig svg{max-width:100%;height:auto}.kw{font-weight:700}',
+    retryText: '새 문제로 다시',
+    onRetry: function () { startMock(); },
+    onExit: function () { go('mock'); },
+    onFinish: function (res) {
+      var wrongs = [];
+      list.forEach(function (q, i) {
+        var a = res.answers[i];
+        if (a !== q.a) { wrongs.push(q); pushWrong(q, a == null ? -1 : a); }
+      });
+      var rk = rankAward(res.score, part);
+      return {
+        html: rk + '<div style="color:#5a6878;font-size:13.5px;margin-top:6px">틀린 문제 ' + wrongs.length +
+          '개는 📕 오답노트에 모였어요.</div><div class="cxRsa" style="margin-top:10px"></div>',
+        after: function (node) {
+          mountSubmit(node.querySelector('.cxRsa'), res.score, res.correct, res.total, res.sec, part,
+            list.map(function (q, i) { return { q: q, a: res.answers[i] }; }).filter(function (x) { return x.a !== x.q.a; })
+              .map(function (x, k) {
+                return SUBJ[x.q.subj].nm.slice(0, 6) + ' · ' + plain(x.q.q).slice(0, 22) + '… → ' +
+                  (x.a == null ? '안 풂' : plain(x.q.c[x.a]).slice(0, 14)) + ' (정답 ' + plain(x.q.c[x.q.a]).slice(0, 14) + ')';
+              }), ['필기 3과목 모의시험']);
+          banner(res.score, part);
+        }
+      };
+    }
+  });
+}
+function drawExamFallback(v) {
+  var q = quiz.list[quiz.i];
+  v.innerHTML = '';
+  v.appendChild(el('<div class="progress"><i style="width:' + (quiz.i / quiz.list.length * 100) + '%"></i></div>'));
+  var card = el('<div class="card"><div class="qnum">' + (quiz.i + 1) + ' / ' + quiz.list.length +
+    ' <span class="pill">채점은 마지막에</span> <span class="pill">' + esc(SUBJ[q.subj].nm) + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>' + (q.fig ? '<div class="qfig">' + figSvg(q.fig) + '</div>' : '') + '<div id="chs"></div></div>');
+  v.appendChild(card);
+  q.c.forEach(function (c, idx) {
+    var b = el('<button class="choice">' + (idx + 1) + '. ' + c + '</button>');
+    b.onclick = function () {
+      var ok = idx === q.a; quiz.picks.push({ q: q, pick: idx, ok: ok });
+      if (ok) quiz.correct++; else pushWrong(q, idx);
+      quiz.i++;
+      if (quiz.i >= quiz.list.length) { quiz.u = '모의 60'; quiz.s = 1; quiz.best = 0; return finishPractice(v); }
+      drawExamFallback(v);
+    };
+    card.querySelector('#chs').appendChild(b);
+  });
+}
+
+/* ══ 연출 · 계급 · 제출 (공용 fx.js · rank.js · collector.js) ══ */
+function banner(pct, part) {
+  try {
+    if (window.FX && pct >= 60) FX.banner({ title: pct >= 90 ? '훌륭합니다!' : '통과!', sub: part + ' ' + pct + '점',
+      stars: FX.starsFor ? FX.starsFor(pct) : 0 });
+  } catch (e) { console.warn('FX', e); }
+}
+function rankAward(pct, part) {
+  try {
+    if (window.Rank) { var r = Rank.award(pct, { mode: CFG.toolName + ' — ' + part }); return Rank.resultBox ? (Rank.resultBox(r) || '') : ''; }
+  } catch (e) { console.warn('Rank', e); }
+  return '';
+}
+function mountSubmit(anchor, pct, correct, total, sec, part, wrongList, keywords) {
+  lastResult = { mode: CFG.toolName + ' — ' + part, score: pct, correct: correct, total: total,
+                 wrong: wrongList || [], durationSec: sec };
+  if (!(window.ResultCollector && ResultCollector.attach) || !anchor) return;
+  var btn = ResultCollector.attach(anchor, function () { return lastResult; }, {
+    id: 'rcBtn', className: 'btn btn-primary', mode: lastResult.mode,
+    extra: (keywords || []).concat([CFG.toolName + ' ' + part + ' ' + pct + '점'])
+  });
+  if (btn) { btn.style.width = '100%'; btn.textContent = '📤 [' + part + '] 결과 제출'; }
+}
+
+/* ══ 오답노트 ════════════════════════════════════════════ */
+function pushWrong(q, pick) {
+  ST.wrong = ST.wrong.filter(function (x) { return x.q !== q.q; });
+  ST.wrong.unshift({ subj: q.subj, unit: q.unit, q: q.q, c: q.c, a: q.a, pick: pick, e: q.e, fig: q.fig || null, at: Date.now() });
+  ST.wrong = ST.wrong.slice(0, 150);
+  save();
+}
+function renderWrong(v) {
+  if (!ST.wrong.length) {
+    v.appendChild(el('<div class="empty">🗒️ 아직 오답이 없어요!<br>단원 연습 · 과목 연습 · 모의 60문항에서 틀린 문제가 여기에 모입니다.</div>'));
+    return;
+  }
+  var head = el('<div class="card row"><b>' + ST.wrong.length + '개</b><span class="muted">과목별로 보기</span></div>');
+  var filt = 0;
+  [0, 1, 2, 3].forEach(function (s) {
+    var n = ST.wrong.filter(function (w) { return !s || w.subj === s; }).length;
+    var b = el('<button class="btn' + (s === 0 ? ' btn-primary' : '') + '" data-s="' + s + '">' + (s ? s + '과목' : '전체') + ' ' + n + '</button>');
+    b.onclick = function () { filt = s; head.querySelectorAll('[data-s]').forEach(function (x) { x.classList.toggle('btn-primary', +x.dataset.s === s); }); draw(); };
+    head.appendChild(b);
+  });
+  var clr = el('<button class="btn">비우기</button>');
+  clr.onclick = function () { if (confirm('필기 오답노트를 모두 지울까요?')) { ST.wrong = []; save(); go('wrong'); } };
+  head.appendChild(clr);
+  v.appendChild(head);
+  var box = el('<div></div>'); v.appendChild(box);
+  function draw() {
+    box.innerHTML = '';
+    ST.wrong.filter(function (w) { return !filt || w.subj === filt; }).forEach(function (w) {
+      box.appendChild(el('<div class="card"><span class="pill">' + w.subj + '과목 · ' + esc(w.unit) + '</span>' +
+        '<div class="qtext">' + w.q + '</div>' + (w.fig ? '<div class="qfig">' + figSvg(w.fig) + '</div>' : '') +
+        '<div class="muted">내가 고른 답 : ' + (w.pick >= 0 ? (w.pick + 1) + '. ' + w.c[w.pick] : '안 풂') + '</div>' +
+        '<div style="color:var(--ok);font-weight:700">정답 : ' + (w.a + 1) + '. ' + w.c[w.a] + '</div>' +
+        '<div class="explain">' + w.e + '</div></div>'));
+    });
+  }
+  draw();
+}
+
+/* ══ 수업 슬라이드 (선생님용) — 원고 w-lesson.js, 화면 links/board-pro.js ══ */
+function openBoard() {
+  var ALL = window.WLESSON || [];
+  if (!window.BoardPro || !ALL.length) { alert('필기 수업 슬라이드는 준비 중입니다.'); return; }
+  var units = [];
+  ALL.forEach(function (s) { if (units.indexOf(s.u) < 0) units.push(s.u); });
+  var menu = units.map(function (u) {
+    var list = ALL.filter(function (s) { return s.u === u; });
+    return { icon: '📘', title: u, desc: '슬라이드 ' + list.length + '장 · ' + list[0].t, run: { kind: 'lesson', deck: list } };
+  });
+  menu.push({ icon: '📚', wide: true, title: '전체 이어서 (' + ALL.length + '장)', desc: '처음부터 순서대로 진행합니다.',
+              run: { kind: 'lesson', deck: ALL } });
+  menu.push({ icon: '⬜', wide: true, title: '빈 칠판', desc: '슬라이드 없이 판서만.', run: { kind: 'blank' } });
+  BoardPro.open({
+    title: '📽️ 공유압기능사 필기 · 수업 슬라이드',
+    sub: '요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+    menu: menu,
+    fig: function (s) { return s.fig ? (window.FIG && FIG.has(s.fig) ? FIG.svgOf(s.fig, s.nolabel ? { labels: false } : {}) : '') : ''; }
+  });
+}
+
+/* ══ 머리 · 바로가기 ═════════════════════════════════════ */
+$('#hdSub').textContent = '배우기 ' + WL.length + '장 · 연습 ' + WQ.length + '문항 · 모의 60문항 60분';
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = parseInt(q.get('s'), 10), u = parseInt(q.get('u'), 10), v = q.get('v');
+  if (v === 'mock' || v === 'wrong') return go(v);
+  if (s >= 1 && s <= 3) {
+    cur.s = s;
+    if (u >= 0) {
+      var hit = unitsOf(s).filter(function (x) { return x.indexOf(u + '.') === 0; })[0];
+      if (hit) { cur.u = hit; return go(v === 'quiz' && qsOf(s, hit).length ? 'quiz' : 'learn'); }
+    }
+    return go('subj');
+  }
+  go('home');
+})();
+</script>
+
+<script>
+/* 다른 화면(index · practical · past · written)으로 갈 때 제출 링크 설정(?rc= 등)을 그대로 가져간다.
+   collector.js 는 설정을 주소에서만 읽으므로, 이게 없으면 화면을 옮기는 순간 제출 단추가 「링크 없음」이 된다. */
+(function () {
+  var KEEP = ['rc', 'cls', 'max', 'sec', 'fixcls', 'name', 'grade', 'dept', 'fix', 'tool'];
+  var q = new URLSearchParams(location.search), keep = [];
+  KEEP.forEach(function (k) { if (q.has(k)) keep.push([k, q.get(k)]); });
+  window.carryQ = function (href) {
+    if (!keep.length) return href;
+    var u = new URL(href, location.href);
+    keep.forEach(function (kv) { if (!u.searchParams.has(kv[0])) u.searchParams.set(kv[0], kv[1]); });
+    return u.href;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !keep.length) return;
+    var h = a.getAttribute('href');
+    if (/^(index|practical|past|written)\.html/.test(h)) a.href = carryQ(h);
+  }, true);
+})();
+</script>
+<!-- 공용 위젯 — 순서 그대로 두세요 (규약 1 · 3 · 3-1) -->
+<script src="https://hongyul67-cpu.github.io/links/collector.js"  data-tool="공유압 마스터"></script>
+<script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/rank.js"       data-tool="공유압 마스터" data-pace="class"></script>
+<script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+</body>
+</html>
