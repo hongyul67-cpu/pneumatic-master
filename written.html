@@ -187,7 +187,7 @@ var WQ = (window.WQUIZ || []).filter(function (q) { return q && q.subj && q.unit
   [window.WFIG1, window.WFIG2, window.WFIG3].forEach(function (o) {
     Object.keys(o || {}).forEach(function (k) {
       var v = o[k];
-      if (typeof v === 'function') out[k] = { cap: '', draw: function () { return v(window.FIG); } };
+      if (typeof v === 'function') out[k] = { cap: v.cap || '', draw: function () { return v(window.FIG); } };   /* 함수 꼴도 .cap 을 캡션으로 */
       else if (v && typeof v.draw === 'function') out[k] = { cap: v.cap || '', draw: function () { return v.draw(window.FIG); } };
     });
   });
