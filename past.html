@@ -8,15 +8,27 @@
 <script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/cbt-home.js"></script>   <!-- 첫 화면 공용 틀 (cbt-exam.js 다음) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>📜 공유압기능사 옛 기출 CBT — 공유압 마스터</title>
+<title>📜 공유압기능사 기출 CBT — 공유압 마스터</title>
 <meta name="robots" content="noindex">
 <!--
-  공유압기능사 필기 옛 기출 CBT (2002~2010년 9회 · 540문항)
-  · 문항·그림은 기출 시험지에서 옮긴 것이라 past.enc / enc/*.enc 로 암호화해 올린다(평문 _src/ img/past/ 는 커밋 금지).
+  공유압기능사 필기 기출 CBT — 묶음 셋 (2026-12-07 상자 B)
+    📜 옛 기출 2002~2010   — 자격증공부방 시험지 9회 540문항(_src/20NN-N.js, group 없음 = 'old')
+    📗 교재 과년도 2006~2016 — 「Win-Q 공유압기능사」(시대에듀 2022) PART 02 과년도(_src/bYYYY-N.js, group:'book')
+    📕 기출복원 2017~2021   — 같은 교재 기출복원(_src/bYYYY-N.js, group:'restore')
+    회차 목록은 묶음마다 따로, 섞어 종합시험 · 기출 오답은 묶음 전체에서.
+  · 문항·그림은 기출 시험지 · 교재에서 옮긴 것이라 past.enc / enc/*.enc 로 암호화해 올린다(평문 _src/ img/past/ 는 커밋 금지).
+    해설은 모두 우리 말로 새로 썼다(교재 해설 베끼기 금지).
   · 3D프린터 마스터 past.html 을 본떠 만듦(공용 cbt-exam.js · cbt-home.js · print-exam.js · ?fix=1).
   · 암호: 교사용(만료 없음) 또는 그 주 학생 코드(8자리). 도구 전체 공용(hong_pw_v1)이라
     다른 도구에서 한 번 열었으면 여기서도 그냥 열린다.
-  · 빌드: python _src/crop.py (그림) → python build_lock.py
+  · 빌드(상자 Z 만): python _src/crop.py (옛 기출 그림) → python _src/crop_book.py (교재 그림) → python build_lock.py
+
+  ■ 잠금 굽기 전에 평문으로 확인하는 법 (이 PC 에서만 — 상자 C · D · E 용)
+      1) python _src/plain.py                 → _src/_plain.js (평문 회차 전부를 한 파일로, gitignore)
+      2) python _src/crop_book.py b2011-1      → img/past/b2011-1-q*.png (그 회차 그림만)
+      3) 공유압 마스터 폴더에서 python -m http.server 8480 → http://localhost:8480/past.html?plain=1
+         암호 없이 평문 회차가 열리고 그림은 img/past/ 에서 바로 읽는다.
+         ?plain=1 은 localhost · 127.0.0.1 · *.test 에서만 듣는다(배포 주소에는 _src/ 도 없다).
 -->
 <style>
   :root{
@@ -121,14 +133,14 @@
 </head>
 <body>
 <div class="wrap">
-  <header><div class="logo">📜 옛 기출 CBT<small>공유압기능사 필기 · 2002~2010 옛 기출 9회 540문항</small></div></header>
+  <header><div class="logo">📜 기출 CBT<small>공유압기능사 필기 · 옛 기출 2002~2010 · 교재 과년도 2006~2016 · 기출복원 2017~2021</small></div></header>
 
   <!-- HOME -->
   <section class="screen on" id="s-home">
     <button class="back" onclick="location.href=(window.carryQ?carryQ('index.html'):'index.html')">🏠 처음으로</button>
     <div class="hero">
-      <h1>📜 공유압기능사 옛 기출 CBT</h1>
-      <p><b style="color:#fff">2002~2010 옛 기출 — 지금 출제기준과 다를 수 있음</b> · 2002 · 2003 · 2004 · 2005 · 2006 · 2007 · 2008 · 2009 · 2010년 9회분입니다.<br>
+      <h1>📜 공유압기능사 기출 CBT</h1>
+      <p><b style="color:#fff">기출 묶음 셋</b> — 📜 옛 기출 2002~2010 · 📗 교재 과년도 2006~2016 · 📕 기출복원 2017~2021. 오래된 회차는 지금 출제기준과 다를 수 있어요.<br>
         <b style="color:#fff">📖 풀이 보기</b>로 정답과 해설을 먼저 읽고 → <b style="color:#fff">✏️ 연습</b>으로 한 문제씩 풀어 본 뒤 →
         <b style="color:#fff">🧪 실전</b>으로 60문항·60분 시험을 봐요.</p>
     </div>
@@ -148,15 +160,14 @@
     <label class="mix"><input type="checkbox" id="mixChk" checked> 문제 순서와 보기 순서 섞기
       <span id="mixHint" class="pill" style="display:none">수업용 링크 — 기본 해제</span></label>
 
-    <div class="sec">회차별 기출</div>
     <div class="rounds" id="roundList"></div>
     <div id="pePrint"></div>
 
     <div class="sec">섞어서 풀기</div>
     <div class="rounds">
       <div class="rd" id="mixCard">
-        <h3>🎲 9회 섞어 종합시험 <span class="pill">20문항</span></h3>
-        <div class="meta">9회 540문항에서 20문항을 고르게 뽑아요. 푸는 동안 정답·점수는 감추고 마지막에 한 번 채점합니다.</div>
+        <h3>🎲 전체 섞어 종합시험 <span class="pill">20문항</span></h3>
+        <div class="meta">열린 모든 회차에서 20문항을 고르게 뽑아요. 푸는 동안 정답·점수는 감추고 마지막에 한 번 채점합니다.</div>
         <div class="row"><button class="btn btn-primary" data-act="mix20">🧪 시험 시작</button></div>
       </div>
       <div class="rd" id="wrongCard">
@@ -165,7 +176,7 @@
         <div class="row"><button class="btn btn-ghost" data-act="wrong">✏️ 오답 연습</button></div>
       </div>
     </div>
-    <div class="foot">문항 출처: 공유압기능사 필기 2002~2010년 기출 시험지 · 수업용으로만 씁니다. 지금 출제기준과 다를 수 있어요.<br>
+    <div class="foot">문항 출처: 공유압기능사 필기 2002~2010년 기출 시험지 · 「Win-Q 공유압기능사 필기+실기」(시대에듀, 2022) 과년도 · 기출복원 문항. 해설은 새로 썼습니다. 수업용으로만 씁니다. 지금 출제기준과 다를 수 있어요.<br>
       시험지의 인쇄 오류·정답표 오류는 문항 아래 📝 메모로 무엇을 어떻게 고쳤는지 알려 줍니다.</div>
   </section>
 
@@ -255,6 +266,23 @@ let EX=null;               // 풀린 기출 [{key,year,round,title,questions:[..
 let META=null;             // past.enc 의 바깥 정보(회차·문항 수·build)
 let Q=null;                // 지금 풀고 있는 세트
 
+/* 기출 묶음 셋 (2026-12-07 상자 B) — 회차 객체의 group 이 없으면 옛 기출.
+   목록은 묶음마다 따로 그리고, 섞어 종합시험 · 기출 오답은 묶음 전체에서 고른다. */
+const GROUPS=[
+  {id:'old',    icon:'📜',title:'옛 기출 2002~2010',    tag:'옛 기출', desc:'자격증공부방 시험지에서 옮김 · 지금 출제기준과 다를 수 있어요'},
+  {id:'book',   icon:'📗',title:'교재 과년도 2006~2016',tag:'교재 기출',desc:'Win-Q 교재의 과년도 기출 · 옛 기출과 같은 시험은 넣지 않았어요'},
+  {id:'restore',icon:'📕',title:'기출복원 2017~2021',   tag:'기출복원', desc:'CBT 시험을 수험생 기억으로 되살린 문항 · 실제 시험과 조금 다를 수 있어요'}];
+const grpOf=e=>(e&&e.group)||'old';
+const grpInfo=g=>GROUPS.find(x=>x.id===g)||GROUPS[0];
+const gOrd=g=>{const i=GROUPS.findIndex(x=>x.id===g);return i<0?9:i;};
+const sortEx=a=>a.slice().sort((x,y)=>gOrd(grpOf(x))-gOrd(grpOf(y))||x.year-y.year||x.round-y.round);
+/* 평문 미리보기 — 이 PC(localhost · *.test)에서 ?plain=1 이면 잠금 없이 _src/_plain.js 를 읽는다(굽기 전 확인용, 머리 주석) */
+const PLAIN=new URLSearchParams(location.search).has('plain')&&/^(localhost|127\.0\.0\.1|\[::1\])$|\.test$/.test(location.hostname);
+function roundsList(){
+  if(EX) return EX.map(e=>({key:e.key,title:e.title,n:e.questions.length,group:grpOf(e)}));
+  return ((META&&META.rounds)||[]).map(r=>Object.assign({},r,{group:grpOf(r)}));
+}
+
 function go(name){
   /* 새 첫 화면(공용 틀)이 있으면 — 회차 목록은 틀이 그리고(예전 .wrap 은 숨김),
      풀이 보기 등 다른 화면으로 가면 틀을 닫고 예전 화면을 다시 보인다 */
@@ -324,7 +352,7 @@ async function unlock(pw,quiet){
     const sealed=b64(blob.data);
     const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12)},ck,sealed.slice(12));
     const txt=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-    EX=JSON.parse(txt).exams;
+    EX=sortEx(JSON.parse(txt).exams);
     ENC_CK=ck; fillEnc();
     try{ localStorage.setItem(LOCK_KEY,pw); if(!info.exp) localStorage.setItem(SHARED_KEY,pw);
          else if(info.role==='teacher'&&info.sem) localStorage.setItem(SEM_KEY,pw); }catch(_){}   // 학기 교사 코드는 따로 — 한 번 넣으면 그 학기 동안 모든 도구가 교사로
@@ -354,6 +382,7 @@ $('lockPw').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing) 
 /* ── 문제 그림: <img data-enc="이름.png"> → enc/이름.png.enc?b=<build> 를 받아 같은 CK 로 푼다 ── */
 function encImg(el){
   const nm=el.getAttribute('data-enc'); if(!nm) return;
+  if(PLAIN){el.src='img/past/'+encodeURIComponent(nm);return;}
   if(ENC_CACHE[nm]){el.src=ENC_CACHE[nm];return;}
   if(!ENC_CK){el.classList.add('encwait');return;}
   fetch('enc/'+encodeURIComponent(nm)+'.enc?b='+encodeURIComponent((META&&META.build)||''),{cache:'force-cache'})
@@ -376,9 +405,12 @@ function bestKey(k){return 'pn_past_best_'+k;}
 function renderHome(){
   if(window.CBTHome) return homeNew();      // 공용 첫 화면 틀 — 못 불러오면 아래 예전 홈 그대로
   const box=$('roundList'); box.innerHTML='';
-  const rounds=EX?EX.map(e=>({key:e.key,title:e.title,n:e.questions.length})):((META&&META.rounds)||[]);
+  const rounds=roundsList();
   if(!rounds.length){box.innerHTML='<div class="empty">회차 목록을 불러오는 중…</div>';}
+  let lastG=null;
   rounds.forEach(r=>{
+    if(r.group!==lastG){ lastG=r.group; const gi=grpInfo(r.group), h=document.createElement('div');
+      h.className='sec'; h.textContent=gi.icon+' '+gi.title; box.appendChild(h); }
     const best=localStorage.getItem(bestKey(r.key));
     const d=document.createElement('div'); d.className='rd'+(EX?'':' locked');
     d.innerHTML=`<h3>${esc(r.title)} <span class="pill">${r.n}문항</span>${best!==null?` <span class="pill ok">최고 ${best}점</span>`:''}</h3>
@@ -439,7 +471,7 @@ function mixQ(q){
   const o=shuffled(ord);
   return Object.assign({},q,{_ord:o, c:o.map(i=>q.c[i]), a:o.indexOf(q.a-1)+1, e:remapNums(q.e,o), note:remapNums(q.note,o)});
 }
-function pickMix(n){                       // 9회에서 고르게: 회차를 돌아가며 하나씩
+function pickMix(n){                       // 열린 모든 회차(묶음 셋)에서 고르게: 회차를 돌아가며 하나씩
   RND=mixRnd('mix20');
   const pools=EX.map(e=>shuffled(e.questions.map(q=>Object.assign({_k:e.key,_t:e.title},q))));
   const out=[];let i=0;while(out.length<n&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)out.push(p.pop());i++;}
@@ -461,6 +493,7 @@ function qHtml(q,opts){
    교사 암호로 열었을 때만 단추가 보인다. 순서는 기출 번호 그대로(섞지 않음).
    문제 속 그림(<img data-enc>)은 화면과 같은 enc/ 암호문을 CK 로 풀어 넘긴다. */
 function encImgUrl(nm){
+  if(nm&&PLAIN) return Promise.resolve('img/past/'+encodeURIComponent(nm));
   if(!nm||!ENC_CK) return Promise.resolve('');
   if(ENC_CACHE[nm]) return Promise.resolve(ENC_CACHE[nm]);
   return fetch('enc/'+encodeURIComponent(nm)+'.enc?b='+encodeURIComponent((META&&META.build)||''),{cache:'force-cache'})
@@ -471,7 +504,7 @@ function encImgUrl(nm){
 if(window.PrintExam) PrintExam.attach({
   tool:'공유압기능사 필기', mount:'#pePrint',
   isTeacher:()=>!!(LOCK_INFO&&LOCK_INFO.role==='teacher'),
-  sets:()=>(EX||[]).map(e=>({id:e.key, title:e.title, group:'📜 기출문제',
+  sets:()=>(EX||[]).map(e=>({id:e.key, title:e.title, group:grpInfo(grpOf(e)).icon+' '+grpInfo(grpOf(e)).title,
     items:e.questions.map(q=>({q:qHtml(q), o:(q.c||[]).map(esc), a:q.a-1,
       e:esc(q.e||'').replace(/\n/g,'<br>')}))})),
   img:it=>encImgUrl(it.img),
@@ -570,7 +603,7 @@ function cbtSet(){
 }
 
 /* ═════════════ 새 첫 화면 — 공용 틀 links/cbt-home.js (CBT 도구 11곳이 같은 배치, 2026-12-03) ═════════════
-   위 띠 → 숫자 타일 → 잠금 → 큰 카드(풀이 보기 → 연습 → 9회 섞어 종합시험 → 기출 오답) → 시험 설정(섞기) →
+   위 띠 → 숫자 타일 → 잠금 → 큰 카드(풀이 보기 → 연습 → 전체 섞어 종합시험 → 기출 오답) → 시험 설정(섞기) →
    회차 목록(회차마다 📖 풀이 보기 · ✏️ 연습 · 🧪 실전 60분) → 선생님용(시험지 PDF · 이번 주 학생 코드).
    틀이 떠 있는 동안 예전 .wrap 은 숨기고, 풀이 보기로 가면(go) 다시 보인다.
    id 겹침 함정 — 새 잠금 칸도 lockPw·lockGo·lockMsg·lockN 을 쓴다(unlock()·시험 스크립트가 이 id 로 찾음).
@@ -589,8 +622,9 @@ function scrollRounds(){
 function homeNew(){
   homeOnce();
   document.querySelector('.wrap').style.display='none';
-  const rounds=EX?EX.map(e=>({key:e.key,title:e.title,n:e.questions.length})):((META&&META.rounds)||[]);
-  const nQ=rounds.reduce((a,r)=>a+(r.n||0),0)||(META&&META.n)||540;
+  const rounds=roundsList();
+  const nQ=rounds.reduce((a,r)=>a+(r.n||0),0)||(META&&META.n)||0;
+  const grps=GROUPS.filter(g=>rounds.some(r=>r.group===g.id));
   const wn=EX?wrongSet().size:0, isT=!!(LOCK_INFO&&LOCK_INFO.role==='teacher');
   const bests=rounds.map(r=>localStorage.getItem(bestKey(r.key))).filter(x=>x!==null).map(Number);
   let rk=null; try{ if(window.Rank) rk=Rank.get(); }catch(e){}
@@ -601,8 +635,8 @@ function homeNew(){
   const modes=[
     {id:'study',kind:'learn',icon:'📖',title:'풀이 보기',desc:'정답(초록)과 해설을 먼저 읽어요 — 아래 회차 목록에서 「📖 풀이 보기」',onClick:scrollRounds},
     {id:'prac',kind:'practice',icon:'✏️',title:'회차 연습',desc:'한 문제씩 고르면 바로 정답·해설 · 시간 제한 없음 — 아래 회차 목록에서 「✏️ 연습」',onClick:scrollRounds},
-    {id:'mix20',kind:'exam',icon:'🎲',title:'9회 섞어 종합시험',badge:'20문항',primary:true,disabled:!EX,
-     desc:EX?'9회 540문항에서 20문항을 고르게 · 푸는 동안 정답·점수는 감추고 마지막에 한 번 채점':'🔒 위 잠금 칸에 코드를 넣으면 열려요',
+    {id:'mix20',kind:'exam',icon:'🎲',title:'전체 섞어 종합시험',badge:'20문항',primary:true,disabled:!EX,
+     desc:EX?rounds.length+'회 '+nQ+'문항에서 20문항을 고르게 · 푸는 동안 정답·점수는 감추고 마지막에 한 번 채점':'🔒 위 잠금 칸에 코드를 넣으면 열려요',
      onClick:()=>startSet(pickMix(20),{mode:'exam',key:'mix'})},
     {id:'wrong',kind:'review',icon:'📕',title:'기출 오답 다시 풀기',badge:wn?wn+'문항':'',disabled:!EX||!wn,
      desc:!EX?'🔒 잠금을 풀면 열려요':wn?'연습·시험에서 틀린 기출만 바로 채점으로 · 맞히면 목록에서 빠져요':'아직 쌓인 기출 오답이 없어요',
@@ -613,26 +647,29 @@ function homeNew(){
   secs.push({id:'set',type:'options',title:'⚙️ 시험 설정',rows:[
     {type:'check',key:'mix',label:'문제 순서와 보기 순서 섞기',value:$('mixChk').checked,onChange(v){$('mixChk').checked=v;},
      note:fixMode()?'수업용 링크(?fix=1)라 기본 해제 — 기출 번호 그대로 「42번 보세요」가 통해요.':'끄면 기출 번호·보기 순서 그대로 나와요.'}]});
-  if(rounds.length){
-    secs.push({id:'rounds',type:'list',title:'📄 회차별 기출',desc:EX?'풀이 보기 → 연습 → 실전 순서를 권해요':'🔒 위에서 잠금을 풀면 열립니다',
-      items:rounds.map(r=>{const best=localStorage.getItem(bestKey(r.key));
-        return {id:'round:'+r.key,kind:'exam',title:'📜 '+esc(r.title),meta:r.n+'문항'+(EX?'':' · 🔒 잠김'),
+  grps.forEach((g,gi)=>{
+    const rs=rounds.filter(r=>r.group===g.id), gn=rs.reduce((a,r)=>a+(r.n||0),0);
+    secs.push({id:gi?'rounds-'+g.id:'rounds',type:'list',title:g.icon+' '+g.title+' · '+rs.length+'회 '+gn+'문항',
+      desc:(EX?'':'🔒 위에서 잠금을 풀면 열립니다 · ')+g.desc,
+      items:rs.map(r=>{const best=localStorage.getItem(bestKey(r.key));
+        return {id:'round:'+r.key,kind:'exam',title:g.icon+' '+esc(r.title),meta:r.n+'문항'+(EX?'':' · 🔒 잠김'),
           badge:best!==null?'최고 '+best+'점':'',
           actions:[{id:'study:'+r.key,text:'📖 풀이 보기',disabled:!EX,onClick:()=>openStudy(r.key)},
                    {id:'practice:'+r.key,text:'✏️ 연습',disabled:!EX,onClick:()=>startSet(roundQs(r.key),{mode:'practice',key:r.key})},
                    {id:'exam:'+r.key,text:'🧪 실전 60분',primary:true,disabled:!EX,onClick:()=>startSet(roundQs(r.key),{mode:'exam',key:r.key,minutes:60})}]};})});
-  }else{
+  });
+  if(!rounds.length){
     secs.push({id:'rounds',type:'html',title:'📄 회차별 기출',html:'<div class="ch-muted">회차 목록을 불러오는 중…</div>'});
   }
 
   CBTHome.render({
-    tool:'공유압기능사 옛 기출 CBT', icon:'📜', sub:'2002~2010 옛 기출 9회 540문항 · 풀이 보기 → 연습 → 실전',
+    tool:'공유압기능사 기출 CBT', icon:'📜', sub:(rounds.length?rounds.length+'회 '+nQ+'문항':'기출')+' · '+grps.map(g=>g.icon+' '+g.title).join(' · ')+(PLAIN?' · 🧪 평문 미리보기':''),
     links:[{id:'home',text:'🏠 처음으로',href:'index.html'}],
     stats:[{value:'60문항',label:'필기 · 4지 선다'},{value:'60분',label:'제한 시간'},{value:'60점',label:'합격'},
-           {value:rounds.length?rounds.length+'회':'9회',label:'기출 회차',sub:nQ+'문항'}]
+           {value:rounds.length?rounds.length+'회':'–',label:'기출 회차',sub:nQ?nQ+'문항':''}]
       .concat(bests.length?[{value:Math.max(...bests)+'점',label:'회차 실전 최고'}]:[])
       .concat(rk&&rk.tier?[{value:rk.tier.full||rk.tier.name,label:'내 계급',sub:(rk.rp||0)+' RP'}]:[]),
-    notice:'<b>2002~2010 옛 기출 — 지금 출제기준과 다를 수 있음</b> · 2002 · 2003 · 2004 · 2005 · 2006 · 2007 · 2008 · 2009 · 2010년 9회분입니다. '+
+    notice:'<b>기출 묶음 셋</b> — '+GROUPS.map(g=>g.icon+' '+g.title).join(' · ')+'. 오래된 회차는 지금 출제기준과 다를 수 있어요. '+
       '<b>📖 풀이 보기</b>로 정답과 해설을 먼저 읽고 → <b>✏️ 연습</b>으로 한 문제씩 풀어 본 뒤 → <b>🧪 실전</b>으로 60문항·60분 시험을 봐요.',
     lock: EX
       ? {open:true,title:`기출 ${EX.length}회 ${EX.reduce((a,e)=>a+e.questions.length,0)}문항 열림`}
@@ -655,7 +692,7 @@ function homeNew(){
         if(isTeacherInfo(LOCK_INFO)) weekNow().then(c=>{const w=el.querySelector('#chWeek');
           if(w) w.innerHTML=`🔑 이번 주 학생 코드 — <b>${c?c.slice(0,4)+' '+c.slice(4):'–'}</b> (${semNote()})`;}).catch(()=>{});
       }} : null,
-    foot:'문항 출처: 공유압기능사 필기 2002~2010년 기출 시험지 · 수업용으로만 씁니다. 지금 출제기준과 다를 수 있어요.<br>'+
+    foot:'문항 출처: 공유압기능사 필기 2002~2010년 기출 시험지 · 「Win-Q 공유압기능사 필기+실기」(시대에듀, 2022) 과년도 · 기출복원 문항. 해설은 새로 썼습니다. 수업용으로만 씁니다. 지금 출제기준과 다를 수 있어요.<br>'+
       '시험지의 인쇄 오류·정답표 오류는 문항 아래 📝 메모로 무엇을 어떻게 고쳤는지 알려 줍니다.'
   });
   if(window.PrintExam) PrintExam.refresh();   // 교사로 열렸으면 「시험지 PDF」 단추
@@ -667,7 +704,7 @@ function tick(){
   if(left<=0){clearInterval(timerId);toast('⏰ 시간이 끝났어요. 채점합니다.');finish();}
 }
 function setLabel(){
-  if(Q.key==='mix') return '9회 섞어 종합시험';
+  if(Q.key==='mix') return '전체 섞어 종합시험';
   if(Q.key==='wrong') return '기출 오답 다시 풀기';
   return roundOf(Q.key).title+(Q.mode==='exam'?' · 실전':' · 연습');
 }
@@ -782,9 +819,11 @@ function renderReview(){
   });
 }
 function submitMode(){
-  if(Q.key==='mix') return '공유압기능사 — 옛 기출 종합시험(9회 섞어 20문항)';
-  if(Q.key==='wrong') return '공유압기능사 — 옛 기출 오답 다시 풀기';
-  return '공유압기능사 — 옛 기출 '+roundOf(Q.key).title.replace(' 기출문제','')+(Q.mode==='exam'?' 실전':' 연습');
+  /* 활동 이름 — rubric.json read 는 「옛 기출」 부분일치. 새 묶음(교재 기출 · 기출복원)은 Z 가 rubric 에 더한다 */
+  if(Q.key==='mix') return '공유압기능사 — 옛 기출 · 교재 기출 종합시험(전체 섞어 20문항)';
+  if(Q.key==='wrong') return '공유압기능사 — 옛 기출 · 교재 기출 오답 다시 풀기';
+  const e=roundOf(Q.key);
+  return '공유압기능사 — '+grpInfo(grpOf(e)).tag+' '+e.title.replace(/ ?(과년도 |최근 )?기출(복원)?문제/,'').replace(/ ?\(.*\)$/,'')+(Q.mode==='exam'?' 실전':' 연습');
 }
 const shortTxt=(t,l)=>{t=String(t==null?'':t);return t.length>l?t.slice(0,l-1)+'…':t;};
 function mountSubmit(pct,c,n,mode,anchorEl){
@@ -801,9 +840,20 @@ function mountSubmit(pct,c,n,mode,anchorEl){
 
 /* ═════════════ 시작 ═════════════ */
 if(fixMode()){ $('mixChk').checked=false; $('mixHint').style.display=''; }
+if(PLAIN){                                  // 평문 미리보기(이 PC 만) — 잠금·past.enc 를 건너뛴다
+  const sc=document.createElement('script'); sc.src='_src/_plain.js?t='+Date.now();
+  sc.onload=()=>{ (window.EXAMS_P||[]).forEach(e=>e.questions.forEach(q=>{   // build_lock.py 처럼 crop → img 이름
+      if(q.crop){ q.img=e.key+'-q'+String(q.no).padStart(2,'0')+'.png'; delete q.crop; } }));
+    EX=sortEx(window.EXAMS_P||[]);
+    META={rounds:roundsList(),n:EX.reduce((a,e)=>a+e.questions.length,0),build:'plain'};
+    LOCK_INFO={role:'plain'}; renderHome(); toast('🧪 평문 미리보기 — '+EX.length+'회'); };
+  sc.onerror=()=>toast('_src/_plain.js 가 없어요 — python _src/plain.py 먼저');
+  document.head.appendChild(sc);
+}else{
 getMeta().then(m=>{ const n=$('lockN'); if(n) n.textContent=m.rounds.length+'회 '+m.n+'문항'; renderHome(); })
   .catch(()=>{ const n=$('lockN'); if(n) n.textContent='(준비 중)'; renderHome(); });
-(function(){try{
+}
+if(!PLAIN)(function(){try{
   const t=[]; [LOCK_KEY,SHARED_KEY,SEM_KEY].forEach(k=>{const v=localStorage.getItem(k); if(v&&t.indexOf(v)<0)t.push(v);});
   (function next(i){ if(i>=t.length)return; unlock(t[i],true).then(ok=>{ if(!ok)next(i+1); }); })(0);
 }catch(_){}})();

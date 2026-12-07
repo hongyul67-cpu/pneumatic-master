@@ -1,7 +1,11 @@
-# 공유압기능사 필기 옛 기출(_src/20NN-N.js)과 문제 그림(img/past/) -> 암호화(past.enc · enc/*.enc)
+# 공유압기능사 필기 기출(_src/20NN-N.js · _src/bYYYY-N.js)과 문제 그림(img/past/) -> 암호화(past.enc · enc/*.enc)
 #
-#   python _src/crop.py     (그림 크롭 — 원본 PDF 는 업무폴더에만 있다)
+#   python _src/crop.py        (옛 기출 그림 — 원본 PDF 는 업무폴더에만 있다)
+#   python _src/crop_book.py   (교재 과년도 · 기출복원 그림 — Win-Q 교재 PDF)
 #   python build_lock.py
+#
+# 묶음 셋(2026-12-07): 20NN-N.js = 📜 옛 기출(group 없음) · bYYYY-N.js = 📗 교재 과년도(group:'book') / 📕 기출복원(group:'restore').
+#   past.enc 의 rounds[] 에 group 을 실어 잠긴 화면에서도 묶음별로 회차가 보인다.
 #
 # 왜 이렇게 하나:
 #   2002~2010년 기출 시험지(자격증공부방 스캔·글자판 PDF)에서 옮긴 문항·그림이라
@@ -35,9 +39,9 @@ ITER = 200_000
 
 
 def load_exams():
-    files = sorted(f for f in os.listdir(SRC) if re.match(r"^\d{4}-\d+\.js$", f))
+    files = sorted(f for f in os.listdir(SRC) if re.match(r"^b?\d{4}-\d+\.js$", f))
     if not files:
-        raise SystemExit("_src/ 에 기출 회차 파일(YYYY-N.js)이 없습니다")
+        raise SystemExit("_src/ 에 기출 회차 파일(YYYY-N.js · bYYYY-N.js)이 없습니다")
     js = "global.window=global;" + "".join(
         "require(%s);" % json.dumps(os.path.join(SRC, f).replace("\\", "/")) for f in files
     ) + "process.stdout.write(JSON.stringify(EXAMS_P))"
@@ -45,7 +49,11 @@ def load_exams():
     if r.returncode:
         raise SystemExit("node 평가 실패:\n" + r.stderr)
     exams = json.loads(r.stdout)
-    exams.sort(key=lambda e: (e["year"], e["round"]))
+    gord = {"old": 0, "book": 1, "restore": 2}
+    exams.sort(key=lambda e: (gord.get(e.get("group", "old"), 9), e["year"], e["round"]))
+    keys = [e["key"] for e in exams]
+    if len(keys) != len(set(keys)):
+        raise SystemExit("회차 key 가 겹칩니다: " + ", ".join(sorted({k for k in keys if keys.count(k) > 1})))
     for e in exams:
         for q in e["questions"]:
             if q.pop("crop", None):
@@ -119,7 +127,8 @@ def main():
 
     io.open(OUT, "w", encoding="utf-8").write(json.dumps({
         "v": 2, "cipher": "AES-GCM", "gz": True, "build": build_id,
-        "rounds": [{"key": e["key"], "title": e["title"], "n": len(e["questions"])} for e in exams],
+        "rounds": [{"key": e["key"], "title": e["title"], "n": len(e["questions"]), "group": e.get("group", "old")}
+                   for e in exams],
         "n": nq,
         "kdf": {"name": "PBKDF2", "hash": "SHA-256", "iter": ITER,
                 "salt": base64.b64encode(salt).decode()},
