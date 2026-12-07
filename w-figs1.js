@@ -472,16 +472,17 @@ WFIG1['w1-line-circle'] = { cap: '선의 모양과 원의 크기만 봐도 기�
     });
     /* 원 다섯 가지 */
     var cy = [62, 116, 164, 208, 256];
+    function lab(y, a, b) { return t(326, y - 9, a, { size: 14, b: 1, ans: true }) + t(326, y + 10, b, { size: 12, c: C.sub }); }
     s += F.circle(290, cy[0], 22, { fill: C.paper, c: C.ink, w: 2 });
-    s += t(326, cy[0], '큰 원 — 펌프 · 압축기 · 모터', { size: 13, b: 1 });
+    s += lab(cy[0], '큰 원', '펌프 · 압축기 · 모터');
     s += F.circle(290, cy[1], 14, { fill: C.paper, c: C.ink, w: 2 });
-    s += t(326, cy[1], '중간 원 — 계측기 · 회전 이음', { size: 13, b: 1 });
+    s += lab(cy[1], '중간 원', '계측기 · 회전 이음');
     s += F.circle(290, cy[2], 7, { fill: C.paper, c: C.ink, w: 2 });
-    s += t(326, cy[2], '작은 원 — 체크 볼 · 롤러', { size: 13, b: 1 });
+    s += lab(cy[2], '작은 원', '체크 볼 · 롤러');
     s += line(270, cy[3], 310, cy[3], { w: 2 }) + line(290, cy[3] - 16, 290, cy[3], { w: 2 }) + F.circle(290, cy[3], 4, { fill: C.ink, c: C.ink, w: 1 });
-    s += t(326, cy[3], '점 — 관로가 이어진 곳', { size: 13, b: 1 });
+    s += lab(cy[3], '점', '관로가 이어진 곳');
     s += F.path('M268,' + (cy[4] + 8) + ' A22,22 0 0 1 312,' + (cy[4] + 8) + ' Z', { fill: C.paper, c: C.ink, w: 2 });
-    s += t(326, cy[4], '반원 — 요동형(각도 제한)', { size: 13, b: 1 });
+    s += lab(cy[4], '반원', '요동형(각도 제한)');
     return F.svg(480, 300, s);
   } };
 
@@ -502,8 +503,7 @@ WFIG1['w1-circuit-layout'] = { cap: '회로도는 실제 자리와 상관없이 
       s += t(214, y + 23, b[1], { size: 13, c: C.ink });
     });
     s += F.arrow(52, 286, 52, 30, { c: C.red, w: 3, head: 14 });
-    s += t(38, 158, '에너지 · 신호', { a: 'm', b: 1, size: 13, c: C.red });
-    s += F.g(t(0, 0, '아래 → 위', { a: 'm', b: 1, size: 13, c: C.red }), { x: 72, y: 158, r: -90 });
+    s += F.g(t(0, 0, '에너지 · 신호 : 아래 → 위', { a: 'm', b: 1, size: 13, c: C.red }), { x: 76, y: 158, r: -90 });
     return F.svg(480, 308, s);
   } };
 
