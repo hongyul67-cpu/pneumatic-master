@@ -34,8 +34,8 @@
     var svg = s.svg.replace('<svg ',
       '<svg style="width:auto;height:clamp(54px,12vh,120px);display:block;margin:0 auto" ');
     var name = label || (s.name + (s.note ? ' · ' + s.note : ''));
-    return '<div style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#dbe6f5">' +
-      svg + '<div style="font-size:clamp(11px,1vw,15px);color:#9fb0c8;text-align:center;line-height:1.3">' +
+    return '<div style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#1c2430">' +
+      svg + '<div style="font-size:clamp(11px,1vw,15px);color:#4b5263;text-align:center;line-height:1.3">' +
       name + '</div></div>';
   }
   /* 기호 여러 칸을 한 줄로 */
@@ -50,17 +50,17 @@
 
   /* 표 — 슬라이드에서 비교는 표가 가장 빨리 읽힌다 */
   function tbl(head, rows) {
-    var h = '<table style="width:100%;border-collapse:collapse;color:#dbe6f5;' +
-      'font-size:clamp(12px,1.35vw,21px);line-height:1.45"><tr>';
+    var h = '<table style="width:100%;border-collapse:collapse;color:#1c2430;' +
+      'font-size:clamp(12px,1.15vw,19px);line-height:1.35"><tr>';   /* 다 열린 장에서 표가 그림 상자를 넘어 위아래가 잘려 조금 줄임 (12-08 검수) */
     for (var i = 0; i < head.length; i++) {
-      h += '<th style="border:1px solid #3a4a63;padding:5px 9px;background:#17263a;' +
-        'font-weight:700;color:#8fd0ff">' + head[i] + '</th>';
+      h += '<th style="border:1px solid #cbd5e1;padding:3px 8px;background:#eef2f7;' +
+        'font-weight:700;color:#1d4ed8">' + head[i] + '</th>';
     }
     h += '</tr>';
     for (var r = 0; r < rows.length; r++) {
       h += '<tr>';
       for (var c = 0; c < rows[r].length; c++) {
-        h += '<td style="border:1px solid #3a4a63;padding:5px 9px;' +
+        h += '<td style="border:1px solid #cbd5e1;padding:3px 8px;' +
           (c === 0 ? 'font-weight:700;white-space:nowrap;' : '') + '">' + rows[r][c] + '</td>';
       }
       h += '</tr>';
