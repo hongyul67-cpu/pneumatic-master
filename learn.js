@@ -449,11 +449,18 @@
       '<figcaption class="muted" style="margin-top:4px">📷 우리 학교 실습실 — ' + cap + '</figcaption></figure>';
   }
 
+  /* 더 깊이 → 시퀀스 마스터 (2026-12-08) — 시퀀스(유접점 릴레이) 본편은 sequence-master 로.
+     이 단원 내용은 그대로 두고 전기공압 단원 첫 카드 앞에 안내 한 줄만. 누를 때 ?rc= 를 물고 간다. */
+  var SEQM_RC = location.search.match(/[?&]rc=[^&]*/);
+  var SEQM = '<p class="seqm-note" style="margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f0c95a;color:#5a4300;font-size:14px;line-height:1.5">' +
+    '🔌 시퀀스를 처음부터 깊게 — <a href="https://hongyul67-cpu.github.io/sequence-master/' + (SEQM_RC ? '?' + SEQM_RC[0].slice(1) : '') + '" ' +
+    'target="_blank" rel="noopener" style="color:#8a5a00;font-weight:700">「시퀀스 마스터」</a>(회로를 직접 눌러 보는 시뮬레이터)</p>';
+
   /* ══ 10단원 — 전기공압 기초 ══════════════════════════════ */
   var U10 = '10. 전기공압 기초';
 
   add(U10, '전기로 공압을 움직이는 길 — 제어의 네 단계',
-    '지금까지는 손으로 누르는 밸브와 공기 신호로 실린더를 움직였다. 공장의 자동화 설비는 대부분 ' +
+    SEQM + '지금까지는 손으로 누르는 밸브와 공기 신호로 실린더를 움직였다. 공장의 자동화 설비는 대부분 ' +
     '<span class="kw">전기 신호</span>로 판단하고 공기로 힘을 낸다. 이것이 <b>전기공압</b>이다.' +
     P('epchain') +
     '<b>① 신호 입력</b> 사람이 누르는 버튼, 실린더 끝을 알려 주는 리밋 스위치와 센서.<br>' +
@@ -607,7 +614,7 @@
   var U12 = '12. 전기공압 회로';
 
   add(U12, '동작을 그림으로 — 변위 단계 선도',
-    '실린더 두세 개가 차례로 움직이는 동작은 말로 쓰면 길다. 그래서 <span class="kw">변위 단계 선도</span>로 그린다. ' +
+    SEQM + '실린더 두세 개가 차례로 움직이는 동작은 말로 쓰면 길다. 그래서 <span class="kw">변위 단계 선도</span>로 그린다. ' +
     '기능사 실기 문제지에도 이 그림이 나온다.' + P('displace') +
     '<b>읽는 법</b><br>' +
     '· 가로 칸 = <b>단계</b>(1, 2, 3 …). 한 칸 넘어갈 때 실린더 하나가 움직인다<br>' +
