@@ -153,6 +153,7 @@ span.gi-veil{display:inline-block}
     <button class="tab"    data-view="circuit">🔧 회로 실습</button>
     <a class="tab" href="written.html" title="공유압기능사 필기 3과목 — 공유압 일반 · 기계제도/기계요소 · 기초전기일반">📘 필기 3과목</a>
     <a class="tab" href="practical.html" title="공유압기능사 실기 공개문제 — 공기압 18형 · 유압 18형">🏭 실기 공개문제</a>
+    <a class="tab" href="pressure-flow.html" title="1~5주 수업 — 설명 슬라이드 · A4 학습지 · 파일 과제">🧭 1~5주 수업 · 압력과 유량</a>
     <button class="tab"    data-view="practice">✏️ 연습 8문항</button>
     <button class="tab"    data-view="exam">🏁 종합시험 20문항</button>
     <a class="tab" href="past.html" title="공유압기능사 필기 기출 — 옛 기출 · 교재 기출 · 기출복원 (잠금)">📜 기출</a>
@@ -985,7 +986,7 @@ fetch('past.enc', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.jso
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !keep.length) return;
     var h = a.getAttribute('href');
-    if (/^(index|practical|past|written)\.html/.test(h)) a.href = carryQ(h);
+    if (/^[\w-]+\.html/.test(h)) a.href = carryQ(h);   /* 같은 폴더 화면(수업 페이지 포함) */
   }, true);
 })();
 </script>

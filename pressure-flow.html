@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>유체의 압력·유량이 동작과 맺는 관계 읽기 · 공유압</title>
+<style>:root{--accent:#245b8f;--tint:#ecf3fa}*{box-sizing:border-box}html{scroll-padding:12px}body{margin:0;background:#f0f3f6;color:#1b2b38;font:16px/1.65 system-ui,"맑은 고딕",sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 70px}header,section{margin:16px 0;padding:clamp(18px,4vw,34px);background:white;border:1px solid #c5d2de;border-radius:10px}header{border-top:5px solid var(--accent)}h1,h2,h3{line-height:1.35;margin:.35em 0 .65em}header p{margin:0}a{color:var(--accent);font-weight:700}nav,.controls,.identity,.knobs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin-top:16px}nav a,button{padding:8px 13px;border:1px solid #9fb2c4;border-radius:6px;font:inherit;font-weight:650;background:#fff;color:var(--accent);cursor:pointer;text-decoration:none}button:disabled{opacity:.45;cursor:default}.primary{background:var(--accent);color:white}.slide{padding:18px;background:var(--tint);border-left:4px solid var(--accent);margin:14px 0}.slide p{margin:.45em 0}.prompt{font-weight:650}.case{padding:12px 17px;background:var(--tint)}.case p{margin:5px 0;line-height:1.5}.write{border-bottom:1px solid #a5b4c2;min-height:30px}.identity label{flex:1 1 90px}label{display:block;margin:12px 0;font-weight:650}.knobs label{flex:1 1 220px;margin:4px 0}input,textarea{display:block;width:100%;font:inherit;background:white;color:#142330;padding:7px;border:1px solid #8396a7;border-radius:4px}input[type=range]{padding:0;border:0}textarea{min-height:68px}.paper{display:none}.task-row p{margin:6px 0}.task-row{margin:15px 0}.status{color:var(--accent);font-weight:600}.back{display:inline-block;margin-bottom:12px}.links{font-size:.92em}[hidden]{display:none!important}svg{display:block;width:100%;height:auto;background:white;border:1px solid #d3dce4}figure{margin:8px 0;max-width:560px}figcaption{font-size:.84em;color:#3d5162}table{border-collapse:collapse;width:100%;font-size:.92em}td,th{border:1px solid #9fb0bf;padding:3px 7px;text-align:left}.eq{font-family:Consolas,"D2Coding",monospace;background:white;border:1px solid #c9d6e2;padding:4px 9px;display:inline-block;border-radius:4px}.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.meter div{background:white;border:1px solid #c9d6e2;border-radius:6px;padding:6px 9px}.meter b{display:block;font-size:1.15em}.meter small{color:#3d5162}@media (max-width:600px){.meter{grid-template-columns:1fr}}
+@page{size:A4 portrait;margin:11mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:16pt;margin:0 0 1mm}.paper{display:block;margin:0 0 1.5mm}.case{background:white;border:1px solid #555;padding:2mm 3.5mm}.case p{font-size:9pt;line-height:1.28;margin:.8mm 0}figure{margin:0}table{font-size:8.3pt}td,th{padding:.4mm 1.5mm}.task-row{break-inside:avoid;margin:1.8mm 0}.task-row p{font-size:9pt;margin:.4mm 0;line-height:1.22}.task-row b{font-size:10pt}.write{height:6mm;min-height:0}svg{border:0;max-height:34mm;width:auto;max-width:100%;margin:0 auto}}</style></head><body><main>
+<header><a class="back" href="./">공유압 마스터 홈</a><p>공유압 · 집중 수업 1~2차시 · 학기 편성 1~5주</p><h1>유체의 압력·유량이 동작과 맺는 관계 읽기</h1><p>실린더의 힘은 압력이, 빠르기는 유량이 정합니다. 손잡이를 하나씩만 바꿔 본 기록을 읽고, 달라진 것이 힘인지 속도인지 구분해 변수와 동작 비교표를 만드세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p class="links">함께 쓰는 기존 자료: <a href="./">공유압 마스터 배우기 2단원(파스칼의 원리 · 연속의 법칙)과 3단원(실린더가 내는 힘)</a></p></header>
+
+<section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><small>1주 · 압력과 힘</small><h3>압력에 피스톤 면적을 곱하면 힘</h3><p>압력은 면적 1 mm²를 누르는 힘입니다. 1 MPa = 1 N/mm²이므로 <span class="eq">F = p × A</span>로 실린더가 낼 수 있는 힘을 구합니다(파스칼의 원리). 단위를 맞추는 것이 먼저입니다. 1 cm² = 100 mm²입니다.</p><p><b>보기</b> 피스톤 면적 10 cm² = 1000 mm², 압력 3 MPa → 3 × 1000 = <b>3000 N = 3 kN</b>.</p><p>유압 회로의 <b>릴리프 밸브</b>는 압력이 설정값을 넘지 않게 합니다. 압력계는 부하를 밀 만큼만 오르고, 설정 압력은 그 위의 <b>최대</b>입니다.</p><p class="prompt">면적은 그대로 두고 설정 압력만 두 배로 올리면 낼 수 있는 힘은 어떻게 될까요?</p></article>
+<article class="slide" hidden><small>2주 · 유량과 속도</small><h3>유량을 피스톤 면적으로 나누면 속도</h3><p>유량은 1분 동안 실린더로 들어가는 기름의 부피입니다. 그 부피만큼 피스톤이 밀려 나가므로 <span class="eq">v = Q ÷ A</span>입니다(연속의 법칙). 1 L = 1000 cm³입니다.</p><p><b>보기</b> 면적 10 cm², 유량 3 L/min = 3000 cm³/min → 3000 ÷ 10 = 300 cm/min = <b>5 cm/s</b>. 행정 150 mm(15 cm)는 15 ÷ 5 = <b>3 s</b>.</p><p>유량은 <b>유량 조절 밸브</b>로 바꿉니다. 이 밸브를 조여도 실린더가 낼 수 있는 최대 힘은 그대로입니다.</p><p class="prompt">유량을 절반으로 줄이면 같은 행정을 가는 시간은 어떻게 될까요?</p></article>
+<article class="slide" hidden><small>3주 · 하나만 바꿔 보기</small><h3>손잡이 두 개, 달라지는 것 두 가지</h3><p>피스톤 면적 10 cm², 행정 150 mm인 실린더가 60 mm 지점부터 3.5 kN 부하를 밀어야 합니다. 손잡이를 하나만 움직이고 「시운전」을 누른 뒤, 힘과 시간 중 무엇이 달라졌는지 보세요.</p>
+<div class="knobs"><label>릴리프 밸브 설정 압력 <output id="pOut">3</output> MPa<input id="pIn" type="range" min="1" max="7" step="1" value="3"></label><label>유량 조절 밸브 유량 <output id="qOut">3</output> L/min<input id="qIn" type="range" min="1" max="6" step="1" value="3"></label></div>
+<div class="controls"><button type="button" id="benchRun">시운전</button><output id="benchMsg" class="status" aria-live="polite"></output></div>
+<figure><svg id="benchSvg" viewBox="0 0 360 120" role="img" aria-label="실린더와 부하. 시운전 결과로 로드가 멈춘 위치를 보여 준다"></svg></figure>
+<div class="meter"><div><small>낼 수 있는 최대 힘</small><b id="mForce">—</b></div><div><small>압력계</small><b id="mGauge">—</b></div><div><small>걸린 시간</small><b id="mTime">—</b></div></div>
+<p class="prompt">부하 앞에서 멈춘 실린더를 끝까지 보내려면 두 손잡이 중 어느 것을 돌려야 할까요?</p></article>
+<article class="slide" hidden><small>4주 · 같은 유량, 다른 면적</small><h3>후진은 빠르고 힘은 작다</h3><p>편로드 실린더의 후진 쪽은 로드가 자리를 차지해 면적이 작습니다. 같은 유량을 넣으면 <b>작은 면적을 빨리 채우므로 후진이 빠르고</b>, 같은 압력이면 <b>면적이 작아 후진 힘은 작습니다</b>.</p><p><b>보기</b> 피스톤 10 cm², 로드 쪽 6 cm², 유량 3 L/min, 3 MPa → 전진 5 cm/s·3 kN, 후진 3000 ÷ 6 = 500 cm/min ≈ 8.3 cm/s·1.8 kN.</p><p>공기압 실린더도 같은 방향으로 움직이지만 공기는 눌리므로(보일의 법칙) 속도가 고르지 않고, 계산은 어림값입니다.</p><p class="prompt">같은 유량에서 전진과 후진의 시간 비는 무엇의 비와 같을까요?</p></article>
+<article class="slide" hidden><small>5주 · 비교표로 근거 쓰기</small><h3>바꾼 변수 하나, 달라진 관찰 하나</h3><p>시험 두 번을 비교할 때는 <b>바꾼 손잡이가 하나뿐인지</b> 먼저 봅니다. 그다음 표의 칸을 <b>힘 관찰</b>(압입 여부·로드셀·압력계)과 <b>속도 관찰</b>(걸린 시간)으로 나눠 적고, 계산값과 기록을 나란히 둡니다.</p><table><thead><tr><th>비교한 시험</th><th>바꾼 변수</th><th>힘 관찰</th><th>속도 관찰</th><th>계산과 일치?</th></tr></thead><tbody><tr><td>가 → 나</td><td></td><td></td><td></td><td></td></tr></tbody></table><p>짝은 내 표의 계산을 다른 단위(cm/s ↔ cm/min)로 다시 해서 대조합니다.</p><p class="prompt">두 손잡이를 한꺼번에 돌린 기록으로는 왜 결론을 내리기 어려울까요?</p></article>
+<div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
+
+<section id="worksheet"><h2>압력·유량 비교 학습지</h2><p class="paper">공유압 1~2차시 · 1~5주　반 ______　번호 ______　이름 ____________</p>
+<div class="case"><p><b>베어링 압입 유압 프레스 HP-20</b>　편로드 복동 실린더 · 피스톤 면적 20 cm² · 로드 쪽 면적 12 cm² · 행정 200 mm. 로드가 150 mm 나간 지점부터 베어링을 끝까지 눌러 넣는 데 <b>10 kN</b>이 필요합니다. 신입 작업자가 시운전한 기록입니다.</p>
+<figure><svg id="wsPress" viewBox="0 0 360 96" role="img" aria-label="HP-20 프레스. 실린더 로드가 150 mm 나간 지점에서 베어링과 닿고 200 mm에서 압입이 끝난다"></svg></figure>
+<table><thead><tr><th>시험</th><th>릴리프 설정</th><th>유량</th><th>150 mm까지</th><th>200 mm까지</th><th>압입</th><th>압력계 최대</th><th>로드셀 최대</th></tr></thead><tbody><tr><td>1</td><td>4 MPa</td><td>6 L/min</td><td>3.0 s</td><td>— (멈춤)</td><td>안 됨</td><td>4.0 MPa</td><td>8.0 kN</td></tr><tr><td>2</td><td>4 MPa</td><td>12 L/min</td><td>1.5 s</td><td>— (멈춤)</td><td>안 됨</td><td>4.0 MPa</td><td>8.0 kN</td></tr><tr><td>3</td><td>6 MPa</td><td>6 L/min</td><td>3.0 s</td><td>4.0 s</td><td>됨</td><td>5.0 MPa</td><td>10.0 kN</td></tr><tr><td>4</td><td>6 MPa</td><td>3 L/min</td><td>6.0 s</td><td>8.0 s</td><td>됨</td><td>5.0 MPa</td><td>10.0 kN</td></tr></tbody></table>
+<p><b>작업자 메모</b> 「시험 2에서 유량을 두 배로 올렸더니 빨라졌다. 빨라졌으니 미는 힘도 커졌을 텐데 왜 압입이 안 되는지 모르겠다. 다음에는 유량을 24 L/min으로 올려 보겠다.」</p></div>
+<div class="task-row"><b>1. 변수와 단위</b><p>이 프레스에서 압력·유량·피스톤 면적의 단위를 적고, 각각이 실린더의 힘과 속도 중 무엇을 정하는지 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2. 힘 계산과 압력계 읽기</b><p>릴리프 설정 압력 두 가지에서 낼 수 있는 최대 힘을 계산해 압입에 필요한 힘과 비교하고, 시험 3·4의 압력계가 설정값보다 낮은 까닭을 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3. 속도와 시간 계산</b><p>기록에 나온 세 가지 유량에서 전진 속도와 걸린 시간을 계산해 기록과 대조하고, 시험 1의 유량에서 후진에 걸리는 시간도 구하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>4. 변수와 동작 비교표</b><p>시험 1→2, 1→3, 3→4를 각각 비교해 바꾼 변수 하나와 달라진 관찰을 힘 관찰과 속도 관찰로 나누어 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>5. 작업자 메모 고치기</b><p>메모에서 힘과 속도를 섞어 판단한 곳을 찾고, 다음 시험에서 무엇을 하나만 바꿔야 하는지 근거와 함께 고쳐 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>6. 짝 대조와 설정 제안</b><p>압입을 끝내면서 전진(200 mm)을 3 s 안에 마칠 릴리프 설정 압력과 유량을 정하고, 짝의 계산과 대조해 고친 점을 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+
+<section id="assignment"><h2>개인 파일 과제 · 압력·유량 비교표</h2><p><a href="#worksheet">HP-20 시운전 기록 다시 보기</a></p>
+<form id="answer"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>변수와 단위<textarea name="units" placeholder="압력·유량·피스톤 면적의 단위와 각각이 힘과 속도 중 무엇을 정하는지 적으세요." maxlength="600" required></textarea></label>
+<label>힘 계산과 압력계 읽기<textarea name="force" placeholder="릴리프 설정 압력 두 가지의 최대 힘을 계산해 필요한 힘과 비교하고, 압력계가 설정값보다 낮은 까닭을 적으세요." maxlength="600" required></textarea></label>
+<label>속도와 시간 계산<textarea name="speed" placeholder="세 가지 유량의 전진 속도와 시간을 계산해 기록과 대조하고, 시험 1 유량의 후진 시간도 구하세요." maxlength="600" required></textarea></label>
+<label>변수와 동작 비교표<textarea name="table" placeholder="시험 1→2, 1→3, 3→4마다 바꾼 변수 하나와 힘 관찰·속도 관찰을 나누어 적으세요." maxlength="700" required></textarea></label>
+<label>작업자 메모 고치기<textarea name="memo" placeholder="힘과 속도를 섞은 곳과, 다음 시험에서 하나만 바꿀 변수를 근거와 함께 적으세요." maxlength="600" required></textarea></label>
+<label>짝 대조와 설정 제안<textarea name="partner" placeholder="압입을 끝내며 3 s 안에 전진할 설정과, 짝의 계산과 대조해 고친 점을 적으세요." maxlength="700" required></textarea></label>
+<button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status" class="status"></p><p>내려받은 답안 파일 한 개를 선생님이 안내한 곳에 제출하세요.</p></form>
+<p><a href="./">공유압 마스터에서 파스칼의 원리·연속의 법칙 다시 보기</a></p></section></main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.append(e);return e;}
+/* 실린더 그림: 행정 stroke mm 중 rod mm 나감, 부하가 contact mm 부터 */
+function drawCyl(svg,stroke,rod,contact,label){
+  svg.replaceChildren();
+  const x0=20,bw=120,y=34,h=40,sx=170/stroke;
+  el('rect',{x:x0,y,width:bw,height:h,fill:'#e4edf5',stroke:'#2b3d4d','stroke-width':2},svg);
+  const pistonX=x0+6+(Math.min(rod,stroke)/stroke)*(bw-22);
+  el('rect',{x:pistonX,y:y+3,width:10,height:h-6,fill:'#2b3d4d'},svg);
+  const rodEnd=x0+bw+rod*sx;
+  el('rect',{x:pistonX+10,y:y+15,width:rodEnd-(pistonX+10),height:10,fill:'#5b7187'},svg);
+  el('rect',{x:rodEnd,y:y+6,width:8,height:h-12,fill:'#2b3d4d'},svg);
+  const cx=x0+bw+contact*sx+8;
+  el('rect',{x:cx,y:y-4,width:22,height:h+8,fill:'#f3d9b1',stroke:'#9a6a2a','stroke-width':1.5},svg);
+  el('text',{x:cx+11,y:y+h+20,'font-size':10,'text-anchor':'middle',fill:'#6b4a1d'},svg,label);
+  const endX=x0+bw+stroke*sx+8;
+  el('path',{d:`M${endX+22} ${y-8}V${y+h+8}`,stroke:'#2b3d4d','stroke-width':2,'stroke-dasharray':'4 3'},svg);
+  el('text',{x:x0+bw,y:y-12,'font-size':10,fill:'#3d5162'},svg,'0');
+  el('text',{x:cx,y:y-12,'font-size':10,fill:'#3d5162'},svg,contact+' mm');
+  el('text',{x:endX+22,y:y-12,'font-size':10,'text-anchor':'middle',fill:'#3d5162'},svg,stroke+' mm');
+}
+/* 슬라이드 3 · 시운전 */
+const A=10,LOAD=3.5,STROKE=150,CONTACT=60; /* cm², kN, mm */
+const pIn=document.querySelector('#pIn'),qIn=document.querySelector('#qIn');
+pIn.oninput=()=>document.querySelector('#pOut').textContent=pIn.value;
+qIn.oninput=()=>document.querySelector('#qOut').textContent=qIn.value;
+function bench(run){
+  const p=+pIn.value,q=+qIn.value,svg=document.querySelector('#benchSvg');
+  const fmax=p*A*100/1000,v=q*1000/A/60; /* kN, cm/s */
+  if(!run){drawCyl(svg,STROKE,0,CONTACT,'부하 3.5 kN');return;}
+  document.querySelector('#mForce').textContent=fmax.toFixed(1)+' kN';
+  const fmt=t=>(Math.round(t*10)/10).toFixed(1)+' s';
+  if(fmax<LOAD){
+    drawCyl(svg,STROKE,CONTACT,CONTACT,'부하 3.5 kN');
+    document.querySelector('#mGauge').textContent=p.toFixed(1)+' MPa';
+    document.querySelector('#mTime').textContent=fmt(CONTACT/10/v)+' 뒤 멈춤';
+    document.querySelector('#benchMsg').textContent='부하 앞 '+CONTACT+' mm에서 멈춤';
+  }else{
+    drawCyl(svg,STROKE,STROKE,CONTACT,'부하 3.5 kN');
+    document.querySelector('#mGauge').textContent=(LOAD*1000/(A*100)).toFixed(1)+' MPa';
+    document.querySelector('#mTime').textContent=fmt(STROKE/10/v);
+    document.querySelector('#benchMsg').textContent='끝까지 전진';
+  }
+}
+document.querySelector('#benchRun').onclick=()=>bench(true);bench(false);
+/* 학습지 그림 */
+drawCyl(document.querySelector('#wsPress'),200,150,150,'베어링 10 kN');
+/* 슬라이드 넘김 · 인쇄 · 과제 */
+const slides=Array.from(document.querySelectorAll('#slides article'));
+const prev=document.querySelector('#prev'),next=document.querySelector('#next');
+let current=0;
+function showSlide(index){current=index;slides.forEach((s,i)=>s.hidden=i!==index);document.querySelector('#position').textContent=(index+1)+' / '+slides.length;prev.disabled=index===0;next.disabled=index===slides.length-1;}
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
+document.querySelector('#print').onclick=()=>window.print();
+const form=document.querySelector('#answer');
+form.addEventListener('input',e=>e.target.setCustomValidity(''));
+let previous='',id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const field of form.querySelectorAll('[required]')){
+    if(!field.value.trim()){field.setCustomValidity('내용을 입력하세요.');field.reportValidity();return;}
+  }
+  const read=k=>form.elements.namedItem(k).value.trim();
+  const answers=Array.from(form.querySelectorAll('textarea'),field=>field.labels[0].textContent+' · '+field.value.trim());
+  const content={type:'practice-answer-v1',tool:'pressflow',cls:read('cls'),num:read('num'),name:read('student'),task:'공유압 1~2차시 · 압력·유량 비교표',answers};
+  const signature=JSON.stringify(content);
+  if(signature!==previous){id=crypto.randomUUID();previous=signature;}
+  const url=URL.createObjectURL(new Blob([JSON.stringify({...content,id},null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;
+  a.download=([content.cls,content.num,content.name,'압력과 유량'].join('_')).replace(/[<>:"/\\|?*]/g,'_')+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent='답안 파일을 내려받았습니다. 제출할 곳에 전달하세요.';
+};
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
