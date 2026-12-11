@@ -8,21 +8,135 @@
 <section id="slides"><h2>설명 슬라이드</h2>
 <article class="slide"><small>12주 · 변위 단계 선도</small><h3>가로는 단계, 세로는 위치</h3><p>가로 칸이 <b>단계</b>, 세로가 <b>위치</b>입니다. 아래 선(0)이 후진 끝, 위 선(1)이 전진 끝이고, 올라가는 선이 전진(+), 내려가는 선이 후진(−)입니다. 아래 보기는 <b>B+ A+ B− A−</b>를 그린 것입니다. 마지막 칸은 처음과 같은 자리입니다.</p>
 <figure><svg id="exDiagram" viewBox="0 0 360 150" role="img" aria-label="B+ A+ B- A- 변위 단계 선도 보기"></svg></figure>
-<p class="prompt">이 선도에서 2단계와 3단계 사이에 움직이는 실린더는 무엇이고 어느 쪽으로 움직일까요?</p></article>
+<p class="prompt">이 선도에서 2단계와 3단계 사이에 움직이는 실린더는 무엇이고 어느 쪽으로 움직일까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="12주 활동">
+    <a href="handout/w12.html">12주 유인물 · 첫 동작 예상표</a>
+    <a href="handout/m3-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-12">12주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 12. 전기공압 회로 → 「동작을 그림으로 — 변위 단계 선도」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 12 · P2 밀어내기 실린더 C1과 이송 장치 A·B · + 전진, − 후진, 처음에는 모두 후진 끝</p><table><thead><tr><th>구분</th><th>조건과 출력</th></tr></thead><tbody><tr><th>C1</th><td>1→4가 머리 쪽에 공급, 2→3이 로드 쪽 배기</td></tr><tr><th>이송 ①</th><td>시작과 b0 → Y1 → A+</td></tr><tr><th>이송 ②</th><td>a1 → Y3 → B+</td></tr><tr><th>이송 ③</th><td>b1 → Y2 → A−</td></tr><tr><th>이송 ④</th><td>a0 → Y4 → B−</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 회로의 첫 변위를 읽어 봅시다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>B가 후진 끝에서 B+</th><td>0에서 1로 위치가 바뀜</td><td>B 선을 한 칸 올려 그림</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　교사 시범의 B+부터 시작한 선도와 이송 장치의 첫 동작은 어떻게 다른가요?</p>
+  <div class="practice-card" id="quick-12" data-answer="0" data-help="위치 1은 전진 끝, 0은 후진 끝입니다.">
+    <b>12주 확인 연습</b>
+    <p>변위 단계 선도에서 1에서 0으로 내려갑니다. 어떤 동작인가요?</p>
+    <button type="button">후진</button> <button type="button">정지</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-12">파일 과제 1번 변위 단계 선도 예측</a>. 유인물을 모아 두세요.</p>
+</aside></article>
 <article class="slide" hidden><small>13주 · 센서가 다음 동작을 부른다</small><h3>끝에 닿았다는 신호가 다음 솔레노이드를 켠다</h3><p>A의 후진 끝 센서는 <b>a0</b>, 전진 끝 센서는 <b>a1</b>입니다(B는 b0·b1). 양솔 밸브라 Y1(A+)·Y2(A−)·Y3(B+)·Y4(B−)에 잠깐 전기가 가면 밸브가 그 자리를 기억합니다. 보기 조건표: <b>Y3 ← 시작·a0</b>, <b>Y1 ← b1</b>, <b>Y4 ← a1</b>, <b>Y2 ← b0</b>. 「한 단계 진행」을 눌러 따라가 보세요.</p>
 <div class="controls"><button type="button" id="stepBtn">한 단계 진행</button><button type="button" id="stepReset">처음으로</button></div>
 <figure><svg id="stepDiagram" viewBox="0 0 360 150" role="img" aria-label="진행한 단계까지 그린 변위 단계 선도"></svg></figure>
 <p id="stepMsg" class="status" aria-live="polite"></p>
-<p class="prompt">2단계를 부르는 센서가 켜지려면 어느 실린더가 어디까지 가 있어야 할까요?</p></article>
-<article class="slide" hidden><small>14주 · 예상 기록표</small><h3>이동 시간을 더해 시각을 예측한다</h3><p>실린더마다 수동 조작으로 이동 시간을 재 두면, 조건표 순서대로 더해 <b>예상 기록표</b>를 만들 수 있습니다. 센서가 끝에서 켜진다고 보면 다음 동작은 앞 동작이 끝나는 시각에 출발합니다.</p><table><thead><tr><th>보기 이동 시간</th><th>B+ 0.5 s</th><th>A+ 1.0 s</th><th>B− 0.4 s</th><th>A− 0.8 s</th></tr></thead><tbody><tr><th>예상 출발 시각</th><td>0.0 s</td><td>0.5 s</td><td>1.5 s</td><td>1.9 s</td></tr><tr><th>예상 끝 시각</th><td>0.5 s</td><td>1.5 s</td><td>1.9 s</td><td>2.7 s</td></tr></tbody></table><p class="prompt">예상 기록표가 없으면 시운전 기록에서 「이상한 곳」을 어떻게 가려낼 수 있을까요?</p></article>
+<p class="prompt">2단계를 부르는 센서가 켜지려면 어느 실린더가 어디까지 가 있어야 할까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="13주 활동">
+    <a href="handout/w13.html">13주 유인물 · 단계별 관찰 일지</a>
+    <a href="handout/m3-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-13">13주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 12. 전기공압 회로 → 「편솔과 양솔 — 기억은 누가 하나」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 13 · 이송 장치 · 센서가 끝에서 한 번 켜지고 다음 동작은 바로 시작한다고 봅니다.</p><table><thead><tr><th>구간</th><th>시작 조건</th><th>이동 시간</th></tr></thead><tbody><tr><th>A+</th><td>시작과 b0</td><td>0.9 s</td></tr><tr><th>B+</th><td>a1</td><td>0.8 s</td></tr><tr><th>A−</th><td>b1</td><td>0.9 s</td></tr><tr><th>B−</th><td>a0</td><td>0.6 s</td></tr></tbody></table></div>
+  <h4>4번 시범 · 교사 시범의 다음 동작이 끝나는 시각을 계산해 봅시다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>앞 단계 끝 0.5 s, 다음 이동 1.0 s</th><td>앞 단계 끝에 이동 시간을 더함</td><td>1.5 s</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　앞 동작이 끝난 시각은 다음 줄의 어느 칸으로 옮기나요?</p>
+  <div class="practice-card" id="quick-13" data-answer="1" data-help="출발 1.4초에 이동 시간 0.5초를 더합니다.">
+    <b>13주 확인 연습</b>
+    <p>1.4초에 출발해 0.5초 움직였습니다. 도착 시각은?</p>
+    <button type="button">0.9초</button> <button type="button">1.9초</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-13">파일 과제 2번 예상 기록표</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>14주 · 예상 기록표</small><h3>이동 시간을 더해 시각을 예측한다</h3><p>실린더마다 수동 조작으로 이동 시간을 재 두면, 조건표 순서대로 더해 <b>예상 기록표</b>를 만들 수 있습니다. 센서가 끝에서 켜진다고 보면 다음 동작은 앞 동작이 끝나는 시각에 출발합니다.</p><table><thead><tr><th>보기 이동 시간</th><th>B+ 0.5 s</th><th>A+ 1.0 s</th><th>B− 0.4 s</th><th>A− 0.8 s</th></tr></thead><tbody><tr><th>예상 출발 시각</th><td>0.0 s</td><td>0.5 s</td><td>1.5 s</td><td>1.9 s</td></tr><tr><th>예상 끝 시각</th><td>0.5 s</td><td>1.5 s</td><td>1.9 s</td><td>2.7 s</td></tr></tbody></table><p class="prompt">예상 기록표가 없으면 시운전 기록에서 「이상한 곳」을 어떻게 가려낼 수 있을까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="14주 활동">
+    <a href="handout/w14.html">14주 유인물 · 왕복 동작 상태표</a>
+    <a href="handout/m3-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-14">14주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 3. 액추에이터 — 실린더 → 「실린더와 짝이 되는 밸브」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 14 · A의 왕복 상태와 신입 작업자 기록 · A 후진 끝 a0, 전진 끝 a1</p><table><thead><tr><th>구분</th><th>통로 또는 관찰</th></tr></thead><tbody><tr><th>Y1 작동</th><td>머리 쪽 공급, 로드 쪽 배기</td></tr><tr><th>Y2 작동</th><td>로드 쪽 공급, 머리 쪽 배기</td></tr><tr><th>기록 0.0 s</th><td>A 전진 출발</td></tr><tr><th>기록 0.5 s</th><td>A가 중간일 때 a1 켜짐과 B 전진 출발</td></tr><tr><th>기록 0.9 s</th><td>A 전진 끝 도착</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 시운전의 예측과 기록을 비교합니다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>예상 1.6 s, 기록 1.9 s</th><td>1.9 − 1.6 = 0.3 s</td><td>0.3 s 늦음</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　시각 차이를 먼저 계산했다면 무엇이 빨랐는지도 말할 수 있나요?</p>
+  <div class="practice-card" id="quick-14" data-answer="0" data-help="기록이 예상보다 0.3초 앞섭니다.">
+    <b>14주 확인 연습</b>
+    <p>도착 예상은 2.3초, 기록은 2.0초입니다. 차이를 어떻게 읽나요?</p>
+    <button type="button">0.3초 빠름</button> <button type="button">0.3초 늦음</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-14">파일 과제 3번 예상과 기록 대조</a>. 유인물을 모아 두세요.</p>
+</aside></article>
 <article class="slide" hidden><small>15주 · 달라진 시점 찾기</small><h3>예상 선(점선)과 기록 선(실선)을 겹쳐 본다</h3><p>보기 회로를 시간 축으로 그렸습니다. 「b1 리드 스위치를 끝에서 멀리 고정」을 켜고 「시운전」을 눌러, 기록 선이 예상 선에서 <b>처음 갈라지는 시각</b>을 찾아보세요.</p>
 <label class="inline"><input type="checkbox" id="faultB1">b1 리드 스위치를 끝에서 멀리 고정</label>
 <div class="controls"><button type="button" id="runBtn">시운전</button></div>
 <figure><svg id="timeChart" viewBox="0 0 360 170" role="img" aria-label="시간에 따른 A, B 위치. 점선은 예상, 실선은 기록"></svg><figcaption>가로: 시각(s) · 세로: 위치(0 후진 끝, 1 전진 끝) · 점선 예상 · 실선 기록</figcaption></figure>
 <ol id="runLog" class="log"></ol>
-<p class="prompt">기록 선이 처음 갈라진 시각에 어느 센서가 켜졌는지 조건표에서 찾아볼까요?</p></article>
-<article class="slide" hidden><small>16주 · 원인 좁히기</small><h3>달라진 단계 → 부른 센서 → 실물 자리</h3><p>처음 달라진 단계를 찾았으면 ① 조건표에서 그 단계를 <b>부른 센서</b>를 찾고 ② 기록에서 그 센서가 켜진 순간 실린더가 <b>어디에 있었는지</b> 보고 ③ 실물에서 센서 <b>표시등이 켜지는 자리</b>를 확인합니다. 리드 스위치는 홈에서 밀어 표시등이 켜지는 곳에 고정하므로, 끝에서 멀면 다 가기 전에 신호가 나갑니다.</p><p class="prompt">달라진 단계 뒤의 시각들이 모두 앞당겨졌다면, 고칠 곳이 여러 군데일까요 한 군데일까요?</p></article>
-<article class="slide" hidden><small>17주 · 짝 재시험</small><h3>고친 뒤 같은 기록표로 다시 잰다</h3><p>고친 사람이 아닌 <b>짝</b>이 시작 버튼을 누르고 같은 칸에 시각과 켜진 센서를 적습니다. 예상 기록표와 줄마다 대조해 모든 줄이 맞으면 끝, 다른 줄이 남으면 그 줄부터 다시 원인을 좁힙니다.</p><table><thead><tr><th>단계</th><th>예상 출발</th><th>짝이 잰 출발</th><th>켜진 센서</th><th>같은가</th></tr></thead><tbody><tr><td>보기 2</td><td></td><td></td><td></td><td></td></tr></tbody></table><p class="prompt">짝이 잰 값이 예상과 0.1 s 다르면 고장일까요? 무엇으로 판단할까요?</p></article>
+<p class="prompt">기록 선이 처음 갈라진 시각에 어느 센서가 켜졌는지 조건표에서 찾아볼까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="15주 활동">
+    <a href="handout/w15.html">15주 유인물 · 지연 관찰 메모</a>
+    <a href="handout/m3-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-15">15주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 11. 센서 → 「리드 스위치 — 실린더 몸통 위의 위치 센서」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 15 · 가상 시연 두 건 · P2는 3.0 s 이내 S2 도착, 이송 장치는 A 전진 끝에서 a1이 켜져야 함</p><table><thead><tr><th>출처</th><th>시각</th><th>기록</th></tr></thead><tbody><tr><th>P2</th><td>0.0 s</td><td>입구 S1 켜짐, 모터 Q 켜짐</td></tr><tr><th>P2</th><td>3.0 s / 3.6 s</td><td>S2 꺼짐 / S2 켜짐</td></tr><tr><th>이송 장치</th><td>0.5 s</td><td>A 중간에서 a1 켜짐, B 전진 출발</td></tr><tr><th>이송 장치</th><td>0.7 s</td><td>a1 꺼짐</td></tr><tr><th>이송 장치</th><td>0.9 s</td><td>A 전진 끝</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 라인의 지연을 적어 봅시다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>기준 4.0 s, 도착 4.2 s</th><td>기록과 해석을 구분</td><td>0.2 s 지연, 원인은 추가 확인</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　늦어진 도착 신호와 너무 일찍 켜진 신호는 각각 어느 장치에 있나요?</p>
+  <div class="practice-card" id="quick-15" data-answer="1" data-help="시각 차이는 계산할 수 있지만 부품 상태는 더 확인해야 합니다.">
+    <b>15주 확인 연습</b>
+    <p>입구 감지 후 도착까지 기준 4초, 관찰 4.5초입니다. 직접 확인한 사실은?</p>
+    <button type="button">센서 파손</button> <button type="button">기준보다 0.5초 지연</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-15">파일 과제 4번 원인 좁히기</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>16주 · 원인 좁히기</small><h3>달라진 단계 → 부른 센서 → 실물 자리</h3><p>처음 달라진 단계를 찾았으면 ① 조건표에서 그 단계를 <b>부른 센서</b>를 찾고 ② 기록에서 그 센서가 켜진 순간 실린더가 <b>어디에 있었는지</b> 보고 ③ 실물에서 센서 <b>표시등이 켜지는 자리</b>를 확인합니다. 리드 스위치는 홈에서 밀어 표시등이 켜지는 곳에 고정하므로, 끝에서 멀면 다 가기 전에 신호가 나갑니다.</p><p class="prompt">달라진 단계 뒤의 시각들이 모두 앞당겨졌다면, 고칠 곳이 여러 군데일까요 한 군데일까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="16주 활동">
+    <a href="handout/w16.html">16주 유인물 · 수정 동작 경로도</a>
+    <a href="handout/m3-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-16">16주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 12. 전기공압 회로 → 「신호가 겹치면 — A+ B+ B- A- 의 함정」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 16 · 이송 장치 · 교사가 a1 위치를 확인한 뒤 사용할 재시험 판정표</p><table><thead><tr><th>기준</th><th>조건 또는 예상</th></tr></thead><tbody><tr><th>회로</th><td>a1 → Y3로 B 전진, b1 → Y2로 A 후진</td></tr><tr><th>A 전진 끝</th><td>0.9 s, 이때 a1 켜짐</td></tr><tr><th>이후 이동 시간</th><td>B+ 0.8 s, A− 0.9 s, B− 0.6 s</td></tr><tr><th>짝의 설명</th><td>b1이 켜지면 B가 전진하고 1.7 s에 전진을 마친다.</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 회로의 문장을 고치는 순서입니다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>b0 → Y1, 설명에는 b1</th><td>출력 Y1 앞 신호를 확인</td><td>b1을 b0로 수정</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　b1은 B를 출발시키는 신호인가요, B가 끝에 도착했다는 신호인가요?</p>
+  <div class="practice-card" id="quick-16" data-answer="0" data-help="조건표의 Y4 앞에 연결된 입력 신호를 찾습니다.">
+    <b>16주 확인 연습</b>
+    <p>조건표에서 a0가 Y4를 켭니다. Y4의 작동 시점을 대조할 신호는?</p>
+    <button type="button">a0</button> <button type="button">a1</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-16">파일 과제 5번 고친 뒤 확인 기준</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>17주 · 짝 재시험</small><h3>고친 뒤 같은 기록표로 다시 잰다</h3><p>고친 사람이 아닌 <b>짝</b>이 시작 버튼을 누르고 같은 칸에 시각과 켜진 센서를 적습니다. 예상 기록표와 줄마다 대조해 모든 줄이 맞으면 끝, 다른 줄이 남으면 그 줄부터 다시 원인을 좁힙니다.</p><table><thead><tr><th>단계</th><th>예상 출발</th><th>짝이 잰 출발</th><th>켜진 센서</th><th>같은가</th></tr></thead><tbody><tr><td>보기 2</td><td></td><td></td><td></td><td></td></tr></tbody></table><p class="prompt">짝이 잰 값이 예상과 0.1 s 다르면 고장일까요? 무엇으로 판단할까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="17주 활동">
+    <a href="handout/w17.html">17주 유인물 · 동작 예측과 관찰 기록</a>
+    <a href="handout/m3-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-17">17주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 12. 전기공압 회로 → 「스텝 방식 — 한 단계에 릴레이 하나」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 17 · 이송 장치 재시험 · 같은 부하와 같은 출발점, 가상 기록. 시각 단위는 초입니다.</p><table><thead><tr><th>항목</th><th>수업 모형</th><th>짝의 재시험 기록</th></tr></thead><tbody><tr><th>시작 버튼과 A+</th><td>0.0</td><td>0.0</td></tr><tr><th>a1과 B+</th><td>0.9</td><td>0.9</td></tr><tr><th>b1과 A−</th><td>1.7</td><td>1.7</td></tr><tr><th>a0와 B−</th><td>2.6</td><td>2.6</td></tr><tr><th>b0와 완료</th><td>3.2</td><td>3.2</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 재시험에서 차이를 쓰는 방법입니다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>모형 2.0 s, 기록 2.1 s</th><td>기록 − 모형</td><td>0.1 s 늦음</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　모형과 실제 실습 기록을 비교하려면 어떤 조건부터 맞춰야 하나요?</p>
+  <div class="practice-card" id="quick-17" data-answer="1" data-help="앞 구간의 지연과 뒤 구간의 단축이 서로 상쇄될 수 있습니다.">
+    <b>17주 확인 연습</b>
+    <p>두 시험의 마지막 시각은 같습니다. 다음 확인은?</p>
+    <button type="button">모든 동작이 같다고 기록</button> <button type="button">중간 신호를 줄마다 비교</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-17">파일 과제 6번 짝 재시험 대조</a>. 기록을 모아 답안 파일을 제출하세요.</p>
+</aside></article>
 <div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
 
 <section id="worksheet"><h2>동작 예측과 관찰 기록 학습지</h2><p class="paper">공유압 6~8차시 · 12~17주　반 ______　번호 ______　이름 ____________</p>
@@ -32,21 +146,27 @@
 <figure><svg id="wsGrid" viewBox="0 0 330 112" role="img" aria-label="빈 변위 단계 선도. A, B 두 줄, 단계 1부터 5"></svg><figcaption>변위 단계 선도(직접 그리기)</figcaption></figure></div>
 <div><table><thead><tr><th colspan="2">시운전 기록(신입 작업자)</th></tr></thead><tbody><tr><td>0.0 s</td><td>시작 버튼 · A 전진 출발</td></tr><tr><td>0.5 s</td><td>a1 켜짐 · B 전진 출발 (A는 행정 중간)</td></tr><tr><td>0.7 s</td><td>a1 꺼짐</td></tr><tr><td>0.9 s</td><td>A 전진 끝</td></tr><tr><td>1.3 s</td><td>B 전진 끝 · b1 켜짐 · A 후진 출발 · 부품이 A 로드 끝에 걸려 비스듬함</td></tr><tr><td>2.0 s</td><td>A 후진 중 a1 잠깐 켜졌다 꺼짐</td></tr><tr><td>2.2 s</td><td>A 후진 끝 · a0 켜짐 · B 후진 출발</td></tr><tr><td>2.8 s</td><td>B 후진 끝 · b0 켜짐</td></tr></tbody></table></div></div></div>
 <div class="paper ledger"><h3>기록 대조 · 1/2</h3><p>예상 시각을 먼저 계산한 뒤 오른쪽 기록을 대조합니다. 단위는 초입니다.</p><table><thead><tr><th>동작</th><th>예상 출발</th><th>예상 끝</th><th>기록의 출발</th><th>기록의 끝</th></tr></thead><tbody><tr><th>A+</th><td></td><td></td><td></td><td></td></tr><tr><th>B+</th><td></td><td></td><td></td><td></td></tr><tr><th>A−</th><td></td><td></td><td></td><td></td></tr><tr><th>B−</th><td></td><td></td><td></td><td></td></tr></tbody></table></div><h3 class="paper record">동작 예측과 관찰 기록 · 답안 2/2　　반 ______　번호 ______　이름 __________</h3>
-<div class="task-row"><b>1. 변위 단계 선도 예측</b><p>조건표를 따라 단계마다 움직이는 실린더와 방향을 쓰고 선도에 그린 뒤, 각 단계를 부르는 센서를 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>2. 예상 기록표</b><p>이동 시간을 더해 동작마다 예상 출발 시각과 끝 시각을 적으세요(센서는 끝에서 켜진다고 봅니다).</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>3. 예상과 기록 대조</b><p>시운전 기록에서 예상과 처음 달라진 시각과 단계를 찾고, 무엇이 어떻게 달라졌는지 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>4. 원인 좁히기</b><p>달라진 단계를 부른 센서를 조건표에서 찾고, 기록의 어느 줄을 근거로 어떤 원인을 의심하는지, 실물에서 무엇을 확인할지 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>5. 고친 뒤 확인 기준</b><p>고칠 방법과, 고친 뒤 기록이 예상과 같아졌다고 판단할 줄과 시각을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>6. 짝 재시험 대조</b><p>짝이 다시 잰 기록과 예상 기록표를 줄마다 대조한 결과와, 그에 따라 고친 점을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w12.html">12주 유인물 7번</a>  </span><b>1. 변위 단계 선도 예측</b><p>조건표를 따라 단계마다 움직이는 실린더와 방향을 쓰고 선도에 그린 뒤, 각 단계를 부르는 센서를 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w13.html">13주 유인물 7번</a>  </span><b>2. 예상 기록표</b><p>이동 시간을 더해 동작마다 예상 출발 시각과 끝 시각을 적으세요(센서는 끝에서 켜진다고 봅니다).</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w14.html">14주 유인물 7번</a>  </span><b>3. 예상과 기록 대조</b><p>시운전 기록에서 예상과 처음 달라진 시각과 단계를 찾고, 무엇이 어떻게 달라졌는지 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w15.html">15주 유인물 7번</a>  </span><b>4. 원인 좁히기</b><p>달라진 단계를 부른 센서를 조건표에서 찾고, 기록의 어느 줄을 근거로 어떤 원인을 의심하는지, 실물에서 무엇을 확인할지 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w16.html">16주 유인물 7번</a>  </span><b>5. 고친 뒤 확인 기준</b><p>고칠 방법과, 고친 뒤 기록이 예상과 같아졌다고 판단할 줄과 시각을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w17.html">17주 유인물 7번</a>  </span><b>6. 짝 재시험 대조</b><p>짝이 다시 잰 기록과 예상 기록표를 줄마다 대조한 결과와, 그에 따라 고친 점을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <button id="print" type="button">자료와 답안 A4 2쪽 인쇄</button></section>
 
 <section id="assignment"><h2>개인 파일 과제 · 동작 예측과 관찰 기록</h2><p><a href="#worksheet">조건표와 시운전 기록 다시 보기</a></p>
 <form id="answer" data-tool="motioncheck"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<p class="screen answer-note"><a id="response-12" href="handout/w12.html">12주 유인물 7번</a>  → 과제 1번</p>
 <label>변위 단계 선도 예측<textarea name="diagram" placeholder="단계마다 움직이는 실린더와 방향, 각 단계를 부르는 센서를 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-13" href="handout/w13.html">13주 유인물 7번</a>  → 과제 2번</p>
 <label>예상 기록표<textarea name="expect" placeholder="동작마다 예상 출발 시각과 끝 시각을 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-14" href="handout/w14.html">14주 유인물 7번</a>  → 과제 3번</p>
 <label>예상과 기록 대조<textarea name="compare" placeholder="예상과 처음 달라진 시각과 단계, 무엇이 달라졌는지 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-15" href="handout/w15.html">15주 유인물 7번</a>  → 과제 4번</p>
 <label>원인 좁히기<textarea name="cause" placeholder="달라진 단계를 부른 센서, 근거가 된 기록 줄, 의심하는 원인과 실물에서 확인할 것을 적으세요." maxlength="700" required></textarea></label>
+<p class="screen answer-note"><a id="response-16" href="handout/w16.html">16주 유인물 7번</a>  → 과제 5번</p>
 <label>고친 뒤 확인 기준<textarea name="fix" placeholder="고칠 방법과, 고친 뒤 예상과 같아졌다고 판단할 줄과 시각을 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-17" href="handout/w17.html">17주 유인물 7번</a>  → 과제 6번</p>
 <label>짝 재시험 대조<textarea name="partner" placeholder="짝이 다시 잰 기록과 예상 기록표를 대조한 결과와 고친 점을 적으세요." maxlength="700" required></textarea></label>
 <button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status" class="status"></p><p>내려받은 답안 파일 한 개를 선생님이 안내한 곳에 제출하세요.</p></form>
 <p><a href="./">공유압 마스터에서 변위 단계 선도·리드 스위치 다시 보기</a></p></section></main>
@@ -116,7 +236,8 @@ const slides=Array.from(document.querySelectorAll('#slides article'));
 const prev=document.querySelector('#prev'),next=document.querySelector('#next');
 let current=0;
 function showSlide(index){current=index;slides.forEach((s,i)=>s.hidden=i!==index);document.querySelector('#position').textContent=(index+1)+' / '+slides.length;prev.disabled=index===0;next.disabled=index===slides.length-1;}
-prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);const requestedWeek = Number(new URLSearchParams(location.search).get('w'));
+showSlide(Number.isInteger(requestedWeek) && requestedWeek >= 12 && requestedWeek <= 17 ? requestedWeek - 12 : 0);
 document.querySelector('#print').onclick=()=>window.print();
 const form=document.querySelector('#answer');
 form.addEventListener('input',e=>e.target.setCustomValidity(''));
@@ -138,4 +259,6 @@ form.onsubmit=e=>{
   document.querySelector('#status').textContent='답안 파일을 내려받았습니다. 제출할 곳에 전달하세요.';
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<script src="fluid-week.js" defer></script>
 </body></html>

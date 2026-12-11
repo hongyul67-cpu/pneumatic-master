@@ -6,16 +6,111 @@
 <header><a class="back" href="./">공유압 마스터 홈</a><p>공유압 · 집중 수업 1~2차시 · 학기 편성 1~5주</p><h1>유체의 압력·유량이 동작과 맺는 관계 읽기</h1><p>실린더의 힘은 압력이, 빠르기는 유량이 정합니다. 손잡이를 하나씩만 바꿔 본 기록을 읽고, 달라진 것이 힘인지 속도인지 구분해 변수와 동작 비교표를 만드세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p class="links">함께 쓰는 기존 자료: <a href="./">공유압 마스터 배우기 2단원(파스칼의 원리 · 연속의 법칙)과 3단원(실린더가 내는 힘)</a></p></header>
 
 <section id="slides"><h2>설명 슬라이드</h2>
-<article class="slide"><small>1주 · 압력과 힘</small><h3>압력에 피스톤 면적을 곱하면 힘</h3><p>압력은 면적 1 mm²를 누르는 힘입니다. 1 MPa = 1 N/mm²이므로 <span class="eq">F = p × A</span>로 실린더가 낼 수 있는 힘을 구합니다(파스칼의 원리). 단위를 맞추는 것이 먼저입니다. 1 cm² = 100 mm²입니다.</p><p><b>보기</b> 피스톤 면적 10 cm² = 1000 mm², 압력 3 MPa → 3 × 1000 = <b>3000 N = 3 kN</b>.</p><p>유압 회로의 <b>릴리프 밸브</b>는 압력이 설정값을 넘지 않게 합니다. 압력계는 부하를 밀 만큼만 오르고, 설정 압력은 그 위의 <b>최대</b>입니다.</p><p class="prompt">면적은 그대로 두고 설정 압력만 두 배로 올리면 낼 수 있는 힘은 어떻게 될까요?</p></article>
-<article class="slide" hidden><small>2주 · 유량과 속도</small><h3>유량을 피스톤 면적으로 나누면 속도</h3><p>유량은 1분 동안 실린더로 들어가는 기름의 부피입니다. 그 부피만큼 피스톤이 밀려 나가므로 <span class="eq">v = Q ÷ A</span>입니다(연속의 법칙). 1 L = 1000 cm³입니다.</p><p><b>보기</b> 면적 10 cm², 유량 3 L/min = 3000 cm³/min → 3000 ÷ 10 = 300 cm/min = <b>5 cm/s</b>. 행정 150 mm(15 cm)는 15 ÷ 5 = <b>3 s</b>.</p><p>유량은 <b>유량 조절 밸브</b>로 바꿉니다. 이 밸브를 조여도 실린더가 낼 수 있는 최대 힘은 그대로입니다.</p><p class="prompt">유량을 절반으로 줄이면 같은 행정을 가는 시간은 어떻게 될까요?</p></article>
+<article class="slide"><small>1주 · 압력과 힘</small><h3>압력에 피스톤 면적을 곱하면 힘</h3><p>압력은 면적 1 mm²를 누르는 힘입니다. 1 MPa = 1 N/mm²이므로 <span class="eq">F = p × A</span>로 실린더가 낼 수 있는 힘을 구합니다(파스칼의 원리). 단위를 맞추는 것이 먼저입니다. 1 cm² = 100 mm²입니다.</p><p><b>보기</b> 피스톤 면적 10 cm² = 1000 mm², 압력 3 MPa → 3 × 1000 = <b>3000 N = 3 kN</b>.</p><p>유압 회로의 <b>릴리프 밸브</b>는 압력이 설정값을 넘지 않게 합니다. 압력계는 부하를 밀 만큼만 오르고, 설정 압력은 그 위의 <b>최대</b>입니다.</p><p class="prompt">면적은 그대로 두고 설정 압력만 두 배로 올리면 낼 수 있는 힘은 어떻게 될까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="1주 활동">
+    <a href="handout/w01.html">1주 유인물 · 동작 부분 표시도</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-1">1주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 3. 액추에이터 — 실린더 → 「복동 실린더 — 양쪽으로 힘을 낸다」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 1 · 포장 라인 P2 · C1 모형의 옆면을 왼쪽부터 읽습니다.</p><table><thead><tr><th>표시</th><th>관찰한 부분</th><th>움직이기 전 → 움직인 뒤</th></tr></thead><tbody><tr><th>㉠</th><td>실린더 왼쪽 덮개의 관 연결구</td><td>공기가 들어옴</td></tr><tr><th>㉡</th><td>원통 안에서 양쪽을 가르는 원판</td><td>눈금 0 → 80 mm</td></tr><tr><th>㉢</th><td>원판에 붙어 밖으로 나온 막대</td><td>상자를 따라 오른쪽으로 이동</td></tr><tr><th>㉣</th><td>바닥에 고정한 원통</td><td>같은 자리</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 모형의 이동 거리를 읽는 방법입니다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>시작 10 mm, 끝 60 mm</th><td>끝 눈금에서 시작 눈금을 뺌</td><td>60 − 10 = 50 mm</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　㉢이 움직였다는 기록에서 어느 두 눈금을 읽으면 될까요?</p>
+  <div class="practice-card" id="quick-1" data-answer="0" data-help="한 몸으로 움직이는 두 부품은 방향과 이동 거리가 같습니다.">
+    <b>1주 확인 연습</b>
+    <p>막대와 피스톤이 고정 연결됐습니다. 피스톤이 오른쪽으로 30 mm 움직이면 막대는?</p>
+    <button type="button">오른쪽 30 mm</button> <button type="button">왼쪽 30 mm</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-1">파일 과제 1번 변수와 단위</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>2주 · 유량과 속도</small><h3>유량을 피스톤 면적으로 나누면 속도</h3><p>유량은 1분 동안 실린더로 들어가는 기름의 부피입니다. 그 부피만큼 피스톤이 밀려 나가므로 <span class="eq">v = Q ÷ A</span>입니다(연속의 법칙). 1 L = 1000 cm³입니다.</p><p><b>보기</b> 면적 10 cm², 유량 3 L/min = 3000 cm³/min → 3000 ÷ 10 = 300 cm/min = <b>5 cm/s</b>. 행정 150 mm(15 cm)는 15 ÷ 5 = <b>3 s</b>.</p><p>유량은 <b>유량 조절 밸브</b>로 바꿉니다. 이 밸브를 조여도 실린더가 낼 수 있는 최대 힘은 그대로입니다.</p><p class="prompt">유량을 절반으로 줄이면 같은 행정을 가는 시간은 어떻게 될까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="2주 활동">
+    <a href="handout/w02.html">2주 유인물 · 계기와 변수 대응표</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-2">2주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 2. 공압과 유압의 차이 → 「파스칼의 원리 — 힘을 키우는 원리」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 2 · P2 정지 기록 A07과 HP-20 시험 1 · 두 설비의 계기 이름표</p><table><thead><tr><th>장치</th><th>표시</th><th>측정 대상</th></tr></thead><tbody><tr><th>P2 압력계</th><td>0.42 MPa</td><td>C1 공급 압력 · 기준 0.50 MPa 이상</td></tr><tr><th>HP-20 압력계</th><td>4.0 MPa</td><td>유압 실린더 압력</td></tr><tr><th>HP-20 유량계</th><td>6 L/min</td><td>1분 동안 흐른 기름의 부피</td></tr><tr><th>HP-20 도면</th><td>20 cm²</td><td>피스톤 면적</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 실린더의 압력 부족분을 구해 봅시다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>기준 0.60 MPa, 실제 0.55 MPa</th><td>기준에서 실제를 뺌</td><td>0.05 MPa 부족</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　0.42 MPa는 어느 장치에서 읽었나요? 유량과 구분한 단서는 무엇인가요?</p>
+  <div class="practice-card" id="quick-2" data-answer="1" data-help="MPa는 압력이고 L/min은 1분 동안 흐르는 부피를 나타냅니다.">
+    <b>2주 확인 연습</b>
+    <p>공급 압력의 표시로 알맞은 것은?</p>
+    <button type="button">4 L/min</button> <button type="button">0.48 MPa</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-2">파일 과제 1번 변수와 단위</a>. 유인물을 모아 두세요.</p>
+</aside></article>
 <article class="slide" hidden><small>3주 · 하나만 바꿔 보기</small><h3>손잡이 두 개, 달라지는 것 두 가지</h3><p>피스톤 면적 10 cm², 행정 150 mm인 실린더가 60 mm 지점부터 3.5 kN 부하를 밀어야 합니다. 손잡이를 하나만 움직이고 「시운전」을 누른 뒤, 힘과 시간 중 무엇이 달라졌는지 보세요.</p>
 <div class="knobs"><label>릴리프 밸브 설정 압력 <output id="pOut">3</output> MPa<input id="pIn" type="range" min="1" max="7" step="1" value="3"></label><label>유량 조절 밸브 유량 <output id="qOut">3</output> L/min<input id="qIn" type="range" min="1" max="6" step="1" value="3"></label></div>
 <div class="controls"><button type="button" id="benchRun">시운전</button><output id="benchMsg" class="status" aria-live="polite"></output></div>
 <figure><svg id="benchSvg" viewBox="0 0 360 120" role="img" aria-label="실린더와 부하. 시운전 결과로 로드가 멈춘 위치를 보여 준다"></svg></figure>
 <div class="meter"><div><small>낼 수 있는 최대 힘</small><b id="mForce">—</b></div><div><small>압력계</small><b id="mGauge">—</b></div><div><small>걸린 시간</small><b id="mTime">—</b></div></div>
-<p class="prompt">부하 앞에서 멈춘 실린더를 끝까지 보내려면 두 손잡이 중 어느 것을 돌려야 할까요?</p></article>
-<article class="slide" hidden><small>4주 · 같은 유량, 다른 면적</small><h3>후진은 빠르고 힘은 작다</h3><p>편로드 실린더의 후진 쪽은 로드가 자리를 차지해 면적이 작습니다. 같은 유량을 넣으면 <b>작은 면적을 빨리 채우므로 후진이 빠르고</b>, 같은 압력이면 <b>면적이 작아 후진 힘은 작습니다</b>.</p><p><b>보기</b> 피스톤 10 cm², 로드 쪽 6 cm², 유량 3 L/min, 3 MPa → 전진 5 cm/s·3 kN, 후진 3000 ÷ 6 = 500 cm/min ≈ 8.3 cm/s·1.8 kN.</p><p>공기압 실린더도 같은 방향으로 움직이지만 공기는 눌리므로(보일의 법칙) 속도가 고르지 않고, 계산은 어림값입니다.</p><p class="prompt">같은 유량에서 전진과 후진의 시간 비는 무엇의 비와 같을까요?</p></article>
-<article class="slide" hidden><small>5주 · 비교표로 근거 쓰기</small><h3>바꾼 변수 하나, 달라진 관찰 하나</h3><p>시험 두 번을 비교할 때는 <b>바꾼 손잡이가 하나뿐인지</b> 먼저 봅니다. 그다음 표의 칸을 <b>힘 관찰</b>(압입 여부·로드셀·압력계)과 <b>속도 관찰</b>(걸린 시간)으로 나눠 적고, 계산값과 기록을 나란히 둡니다.</p><table><thead><tr><th>비교한 시험</th><th>바꾼 변수</th><th>힘 관찰</th><th>속도 관찰</th><th>계산과 일치?</th></tr></thead><tbody><tr><td>가 → 나</td><td></td><td></td><td></td><td></td></tr></tbody></table><p>짝은 내 표의 계산을 다른 단위(cm/s ↔ cm/min)로 다시 해서 대조합니다.</p><p class="prompt">두 손잡이를 한꺼번에 돌린 기록으로는 왜 결론을 내리기 어려울까요?</p></article>
+<p class="prompt">부하 앞에서 멈춘 실린더를 끝까지 보내려면 두 손잡이 중 어느 것을 돌려야 할까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="3주 활동">
+    <a href="handout/w03.html">3주 유인물 · 유량과 속도 관찰표</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-3">3주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 2. 공압과 유압의 차이 → 「연속의 법칙 — 좁아지면 빨라진다」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 3 · HP-20 · 같은 부하, 전진 면적 20 cm², 후진 유효 면적 12 cm²</p><table><thead><tr><th>시험</th><th>유량</th><th>전진 150 mm까지</th><th>전진 200 mm까지</th></tr></thead><tbody><tr><th>1</th><td>6 L/min</td><td>3.0 s</td><td>150 mm에서 멈춤</td></tr><tr><th>2</th><td>12 L/min</td><td>1.5 s</td><td>150 mm에서 멈춤</td></tr><tr><th>3</th><td>6 L/min</td><td>3.0 s</td><td>4.0 s</td></tr><tr><th>4</th><td>3 L/min</td><td>6.0 s</td><td>8.0 s</td></tr></tbody></table></div>
+  <h4>4번 시범 · 손실을 무시한 유압 모형의 속도는 유량 ÷ 면적입니다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>유량 6 L/min, 면적 10 cm²</th><td>6000 ÷ 10 ÷ 60</td><td>10 cm/s</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　15 cm와 20 cm가 섞인 두 시간으로 속도를 비교하면 무엇이 달라질까요?</p>
+  <div class="practice-card" id="quick-3" data-answer="1" data-help="거리 12 cm를 2초로 나누면 6 cm/s입니다.">
+    <b>3주 확인 연습</b>
+    <p>같은 조건에서 12 cm를 2초에 갔습니다. 평균 속도는?</p>
+    <button type="button">24 cm/s</button> <button type="button">6 cm/s</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-3">파일 과제 3번 속도와 시간 계산</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>4주 · 같은 유량, 다른 면적</small><h3>후진은 빠르고 힘은 작다</h3><p>편로드 실린더의 후진 쪽은 로드가 자리를 차지해 면적이 작습니다. 같은 유량을 넣으면 <b>작은 면적을 빨리 채우므로 후진이 빠르고</b>, 같은 압력이면 <b>면적이 작아 후진 힘은 작습니다</b>.</p><p><b>보기</b> 피스톤 10 cm², 로드 쪽 6 cm², 유량 3 L/min, 3 MPa → 전진 5 cm/s·3 kN, 후진 3000 ÷ 6 = 500 cm/min ≈ 8.3 cm/s·1.8 kN.</p><p>공기압 실린더도 같은 방향으로 움직이지만 공기는 눌리므로(보일의 법칙) 속도가 고르지 않고, 계산은 어림값입니다.</p><p class="prompt">같은 유량에서 전진과 후진의 시간 비는 무엇의 비와 같을까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="4주 활동">
+    <a href="handout/w04.html">4주 유인물 · 압력과 힘 비교 메모</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-4">4주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 3. 액추에이터 — 실린더 → 「실린더가 내는 힘 F = p × A」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 4 · HP-20 압입 시험 · 1 MPa = 1 N/mm², 1 cm² = 100 mm²</p><table><thead><tr><th>시험</th><th>릴리프 설정</th><th>압력계 최대</th><th>로드셀 최대</th></tr></thead><tbody><tr><th>1·2</th><td>4 MPa</td><td>4.0 MPa</td><td>8.0 kN</td></tr><tr><th>3·4</th><td>6 MPa</td><td>5.0 MPa</td><td>10.0 kN</td></tr><tr><th>전진 면적</th><td>20 cm²</td><td>필요한 힘</td><td>10 kN</td></tr><tr><th>판정 기준</th><td>최대 힘 = 설정 압력 × 면적</td><td>단위 환산</td><td>1 kN = 1000 N</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 실린더가 낼 수 있는 최대 힘을 봅시다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>설정 2 MPa, 면적 15 cm²</th><td>2 × 1500 = 3000 N</td><td>최대 3 kN</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　압력계가 가리킨 값과 릴리프 설정을 비교할 때 어느 값으로 실제 힘을 계산할까요?</p>
+  <div class="practice-card" id="quick-4" data-answer="0" data-help="3 N/mm²에 500 mm²를 곱하면 1500 N입니다.">
+    <b>4주 확인 연습</b>
+    <p>면적 500 mm²에 3 MPa가 작용할 때 이론 힘은?</p>
+    <button type="button">1.5 kN</button> <button type="button">15 kN</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-4">파일 과제 2번 힘 계산과 압력계 읽기</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>5주 · 비교표로 근거 쓰기</small><h3>바꾼 변수 하나, 달라진 관찰 하나</h3><p>시험 두 번을 비교할 때는 <b>바꾼 손잡이가 하나뿐인지</b> 먼저 봅니다. 그다음 표의 칸을 <b>힘 관찰</b>(압입 여부·로드셀·압력계)과 <b>속도 관찰</b>(걸린 시간)으로 나눠 적고, 계산값과 기록을 나란히 둡니다.</p><table><thead><tr><th>비교한 시험</th><th>바꾼 변수</th><th>힘 관찰</th><th>속도 관찰</th><th>계산과 일치?</th></tr></thead><tbody><tr><td>가 → 나</td><td></td><td></td><td></td><td></td></tr></tbody></table><p>짝은 내 표의 계산을 다른 단위(cm/s ↔ cm/min)로 다시 해서 대조합니다.</p><p class="prompt">두 손잡이를 한꺼번에 돌린 기록으로는 왜 결론을 내리기 어려울까요?</p>
+<aside class="weekly-guide">
+  <nav aria-label="5주 활동">
+    <a href="handout/w05.html">5주 유인물 · 변수와 동작 비교표</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-5">5주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">공유압 강의</a> · 수업 슬라이드 → 6. 압력 제어와 논리 밸브 → 「릴리프와 감압 — 점선을 보라」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 5 · HP-20 · 150 mm부터 부하 10 kN, 행정 200 mm, 면적 20 cm²</p><table><thead><tr><th>시험</th><th>릴리프 설정</th><th>유량</th><th>150 mm까지</th><th>압입 결과</th></tr></thead><tbody><tr><th>1</th><td>4 MPa</td><td>6 L/min</td><td>3.0 s</td><td>8 kN에서 멈춤</td></tr><tr><th>2</th><td>4 MPa</td><td>12 L/min</td><td>1.5 s</td><td>8 kN에서 멈춤</td></tr><tr><th>3</th><td>6 MPa</td><td>6 L/min</td><td>3.0 s</td><td>10 kN, 4.0 s에 완료</td></tr><tr><th>4</th><td>6 MPa</td><td>3 L/min</td><td>6.0 s</td><td>10 kN, 8.0 s에 완료</td></tr></tbody></table></div>
+  <h4>4번 시범 · 다른 실린더의 조건 비교입니다.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>5 MPa 유지, 2 → 4 L/min</th><td>유량만 두 배, 같은 면적·거리</td><td>이동 시간은 절반</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　2번과 3번을 한꺼번에 비교하면 어느 변수가 영향을 줬는지 가릴 수 있나요?</p>
+  <div class="practice-card" id="quick-5" data-answer="1" data-help="같은 부하·면적·거리에서 유량만 다르게 해야 비교할 수 있습니다.">
+    <b>5주 확인 연습</b>
+    <p>유량에 따른 속도 차이를 보려면 무엇을 유지하나요?</p>
+    <button type="button">유량</button> <button type="button">면적과 이동 거리</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 5~7번 → <a href="#response-5">파일 과제 4번 변수와 동작 비교표 · 5번 작업자 메모 고치기 · 6번 짝 대조와 설정 제안</a>. 기록을 모아 답안 파일을 제출하세요.</p>
+</aside></article>
 <div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
 
 <section id="worksheet"><h2>압력·유량 비교 학습지</h2><p class="paper">공유압 1~2차시 · 1~5주　반 ______　번호 ______　이름 ____________</p>
@@ -24,21 +119,27 @@
 <table><thead><tr><th>시험</th><th>릴리프 설정</th><th>유량</th><th>150 mm까지</th><th>200 mm까지</th><th>압입</th><th>압력계 최대</th><th>로드셀 최대</th></tr></thead><tbody><tr><td>1</td><td>4 MPa</td><td>6 L/min</td><td>3.0 s</td><td>— (멈춤)</td><td>안 됨</td><td>4.0 MPa</td><td>8.0 kN</td></tr><tr><td>2</td><td>4 MPa</td><td>12 L/min</td><td>1.5 s</td><td>— (멈춤)</td><td>안 됨</td><td>4.0 MPa</td><td>8.0 kN</td></tr><tr><td>3</td><td>6 MPa</td><td>6 L/min</td><td>3.0 s</td><td>4.0 s</td><td>됨</td><td>5.0 MPa</td><td>10.0 kN</td></tr><tr><td>4</td><td>6 MPa</td><td>3 L/min</td><td>6.0 s</td><td>8.0 s</td><td>됨</td><td>5.0 MPa</td><td>10.0 kN</td></tr></tbody></table>
 <p><b>작업자 메모</b> 「시험 2에서 유량을 두 배로 올렸더니 빨라졌다. 빨라졌으니 미는 힘도 커졌을 텐데 왜 압입이 안 되는지 모르겠다. 다음에는 유량을 24 L/min으로 올려 보겠다.」</p></div>
 <div class="paper ledger"><h3>기록 대조 · 1/2</h3><p>기록을 읽으며 시험 번호를 짝지으세요. 계산은 손실을 무시하고 합니다.</p><table><thead><tr><th>비교한 시험</th><th>고정한 조건</th><th>바꾼 조건</th><th>확인할 값</th></tr></thead><tbody><tr><th>1과 2</th><td></td><td></td><td></td></tr><tr><th>1과 3</th><td></td><td></td><td></td></tr><tr><th>3과 4</th><td></td><td></td><td></td></tr><tr><th>다음 시험</th><td></td><td></td><td></td></tr></tbody></table></div><h3 class="paper record">압력·유량 비교 · 답안 2/2　　반 ______　번호 ______　이름 __________</h3>
-<div class="task-row"><b>1. 변수와 단위</b><p>이 프레스에서 압력·유량·피스톤 면적의 단위를 적고, 각각이 실린더의 힘과 속도 중 무엇을 정하는지 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>2. 힘 계산과 압력계 읽기</b><p>릴리프 설정 압력 두 가지에서 낼 수 있는 최대 힘을 계산해 압입에 필요한 힘과 비교하고, 시험 3·4의 압력계가 설정값보다 낮은 까닭을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>3. 속도와 시간 계산</b><p>기록에 나온 세 가지 유량에서 전진 속도와 걸린 시간을 계산해 기록과 대조하고, 시험 1의 유량에서 후진에 걸리는 시간도 구하세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>4. 변수와 동작 비교표</b><p>시험 1→2, 1→3, 3→4를 각각 비교해 바꾼 변수 하나와 달라진 관찰을 힘 관찰과 속도 관찰로 나누어 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>5. 작업자 메모 고치기</b><p>메모에서 힘과 속도를 섞어 판단한 곳을 찾고, 다음 시험에서 무엇을 하나만 바꿔야 하는지 근거와 함께 고쳐 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>6. 짝 대조와 설정 제안</b><p>압입을 끝내면서 전진(200 mm)을 3 s 안에 마칠 릴리프 설정 압력과 유량을 정하고, 짝의 계산과 대조해 고친 점을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w01.html">1주 유인물 7번</a> <a href="handout/w02.html">2주 유인물 7번</a>  </span><b>1. 변수와 단위</b><p>이 프레스에서 압력·유량·피스톤 면적의 단위를 적고, 각각이 실린더의 힘과 속도 중 무엇을 정하는지 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w04.html">4주 유인물 7번</a>  </span><b>2. 힘 계산과 압력계 읽기</b><p>릴리프 설정 압력 두 가지에서 낼 수 있는 최대 힘을 계산해 압입에 필요한 힘과 비교하고, 시험 3·4의 압력계가 설정값보다 낮은 까닭을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w03.html">3주 유인물 7번</a>  </span><b>3. 속도와 시간 계산</b><p>기록에 나온 세 가지 유량에서 전진 속도와 걸린 시간을 계산해 기록과 대조하고, 시험 1의 유량에서 후진에 걸리는 시간도 구하세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a href="handout/w05.html">5주 유인물 5번</a>  </span><b>4. 변수와 동작 비교표</b><p>시험 1→2, 1→3, 3→4를 각각 비교해 바꾼 변수 하나와 달라진 관찰을 힘 관찰과 속도 관찰로 나누어 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a  href="handout/w05.html">5주 유인물 6번</a>  </span><b>5. 작업자 메모 고치기</b><p>메모에서 힘과 속도를 섞어 판단한 곳을 찾고, 다음 시험에서 무엇을 하나만 바꿔야 하는지 근거와 함께 고쳐 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><span class="screen"><a  href="handout/w05.html">5주 유인물 7번</a>  </span><b>6. 짝 대조와 설정 제안</b><p>압입을 끝내면서 전진(200 mm)을 3 s 안에 마칠 릴리프 설정 압력과 유량을 정하고, 짝의 계산과 대조해 고친 점을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <button id="print" type="button">자료와 답안 A4 2쪽 인쇄</button></section>
 
 <section id="assignment"><h2>개인 파일 과제 · 압력·유량 비교표</h2><p><a href="#worksheet">HP-20 시운전 기록 다시 보기</a></p>
 <form id="answer" data-tool="pressflow"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<p class="screen answer-note"><a id="response-1" href="handout/w01.html">1주 유인물 7번</a> <a id="response-2" href="handout/w02.html">2주 유인물 7번</a>  → 과제 1번</p>
 <label>변수와 단위<textarea name="units" placeholder="압력·유량·피스톤 면적의 단위와 각각이 힘과 속도 중 무엇을 정하는지 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-4" href="handout/w04.html">4주 유인물 7번</a>  → 과제 2번</p>
 <label>힘 계산과 압력계 읽기<textarea name="force" placeholder="릴리프 설정 압력 두 가지의 최대 힘을 계산해 필요한 힘과 비교하고, 압력계가 설정값보다 낮은 까닭을 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-3" href="handout/w03.html">3주 유인물 7번</a>  → 과제 3번</p>
 <label>속도와 시간 계산<textarea name="speed" placeholder="세 가지 유량의 전진 속도와 시간을 계산해 기록과 대조하고, 시험 1 유량의 후진 시간도 구하세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-5" href="handout/w05.html">5주 유인물 5번</a>  → 과제 4번</p>
 <label>변수와 동작 비교표<textarea name="table" placeholder="시험 1→2, 1→3, 3→4마다 바꾼 변수 하나와 힘 관찰·속도 관찰을 나누어 적으세요." maxlength="700" required></textarea></label>
+<p class="screen answer-note"><a  href="handout/w05.html">5주 유인물 6번</a>  → 과제 5번</p>
 <label>작업자 메모 고치기<textarea name="memo" placeholder="힘과 속도를 섞은 곳과, 다음 시험에서 하나만 바꿀 변수를 근거와 함께 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a  href="handout/w05.html">5주 유인물 7번</a>  → 과제 6번</p>
 <label>짝 대조와 설정 제안<textarea name="partner" placeholder="압입을 끝내며 3 s 안에 전진할 설정과, 짝의 계산과 대조해 고친 점을 적으세요." maxlength="700" required></textarea></label>
 <button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status" class="status"></p><p>내려받은 답안 파일 한 개를 선생님이 안내한 곳에 제출하세요.</p></form>
 <p><a href="./">공유압 마스터에서 파스칼의 원리·연속의 법칙 다시 보기</a></p></section></main>
@@ -95,7 +196,8 @@ const slides=Array.from(document.querySelectorAll('#slides article'));
 const prev=document.querySelector('#prev'),next=document.querySelector('#next');
 let current=0;
 function showSlide(index){current=index;slides.forEach((s,i)=>s.hidden=i!==index);document.querySelector('#position').textContent=(index+1)+' / '+slides.length;prev.disabled=index===0;next.disabled=index===slides.length-1;}
-prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);const requestedWeek = Number(new URLSearchParams(location.search).get('w'));
+showSlide(Number.isInteger(requestedWeek) && requestedWeek >= 1 && requestedWeek <= 5 ? requestedWeek - 1 : 0);
 document.querySelector('#print').onclick=()=>window.print();
 const form=document.querySelector('#answer');
 form.addEventListener('input',e=>e.target.setCustomValidity(''));
@@ -117,4 +219,6 @@ form.onsubmit=e=>{
   document.querySelector('#status').textContent='답안 파일을 내려받았습니다. 제출할 곳에 전달하세요.';
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<script src="fluid-week.js" defer></script>
 </body></html>
