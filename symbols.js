@@ -331,6 +331,12 @@
         act('sol', 'l', 20) + act('spring', 'r', 48), '0 0 116 60'));
   }());
 
+  /* 5/2 way 밸브의 포트 번호 — 세 선이 7 간격으로 붙어 있어 선 위에 겹치지 않게 선 옆에 하나씩 둔다 */
+  var portNums52 = [['4', 50.5, 13.6], ['2', 73.5, 13.6], ['5', 50.5, 53.5], ['1', 65.6, 53.5], ['3', 73.8, 53.5]].map(function (q) {
+    return '<text x="' + q[1] + '" y="' + q[2] + '" font-size="9" text-anchor="middle" stroke="none" fill="currentColor" ' +
+      'font-weight="700">' + q[0] + '</text>';
+  }).join('');
+
   (function () {
     var a = ap(20), b = ap(48);
     add('v52', '방향제어밸브', '5/2 way 밸브', '5포트 2위치 · 편솔레노이드 · 스프링복귀',
@@ -342,10 +348,7 @@
         stub(55, BY + BH, 'down', '') + stub(62, BY + BH, 'down', '') +
         stub(69, BY + BH, 'down', '') +
         stub(55, BY, 'up', '') + stub(69, BY, 'up', '') +
-        '<text x="62" y="59" font-size="9" text-anchor="middle" stroke="none" fill="currentColor" ' +
-        'font-weight="700">5 · 1 · 3</text>' +
-        '<text x="62" y="11" font-size="9" text-anchor="middle" stroke="none" fill="currentColor" ' +
-        'font-weight="700">4 · 2</text>' +
+        portNums52 +
         act('sol', 'l', 20) + act('spring', 'r', 48), '0 0 116 64'));
   }());
 
@@ -377,10 +380,7 @@
         stub(55, BY + BH, 'down', '') + stub(62, BY + BH, 'down', '') +
         stub(69, BY + BH, 'down', '') +
         stub(55, BY, 'up', '') + stub(69, BY, 'up', '') +
-        '<text x="62" y="59" font-size="9" text-anchor="middle" stroke="none" fill="currentColor" ' +
-        'font-weight="700">5 · 1 · 3</text>' +
-        '<text x="62" y="11" font-size="9" text-anchor="middle" stroke="none" fill="currentColor" ' +
-        'font-weight="700">4 · 2</text>' +
+        portNums52 +
         act('pilot', 'l', 20) + act('pilot', 'r', 48), '0 0 134 64'));
   }());
 
