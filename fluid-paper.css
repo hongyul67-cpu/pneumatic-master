@@ -54,3 +54,19 @@
   .answer-note a, .practice-card { scroll-margin-top: 92px; }
   .task-row .screen { margin-right: .65rem; }
 }
+
+/* 장별 활동지에는 설명 장과 같은 사례만 남긴다. 별도 주차 자료는 관련 자료에서 연다. */
+#slide-activity-record .weekly-guide, #slide-activity-record .wk-swipe {display:none!important}
+@media print {
+  #slide-activity-record h1 {font-size:16pt;margin:0 0 3mm}
+  #slide-activity-record :is(p,figure,ol,section) {margin:2mm 0;line-height:1.35}
+  #slide-activity-record section[aria-label] {padding:2mm 3mm}
+  #slide-activity-record :is(.record,.controls,.syms,.knobs) {padding:1.6mm;margin:2mm 0}
+  #slide-activity-record :is(.wk-wide,.syms) {overflow:visible;min-width:0}
+  #slide-activity-record .syms {display:flex;flex-wrap:wrap;gap:2mm}
+  #slide-activity-record .syms .cell {width:17%;min-width:0;padding:1mm}
+  #slide-activity-record .syms select {display:none}
+  #slide-activity-record svg {max-width:100%;max-height:47mm}
+  #slide-activity-record .syms svg {max-height:22mm}
+  #slide-activity-record .record label {font-size:11pt}
+}

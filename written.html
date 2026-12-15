@@ -654,9 +654,9 @@ function openBoard() {
   menu.push({ icon: '⬜', wide: true, title: '빈 칠판', desc: '슬라이드 없이 판서만.', run: { kind: 'blank' } });
   BoardPro.open({
     title: '📽️ 공유압기능사 필기 · 수업 슬라이드',
-    sub: '요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+    sub: '그림 관찰 → 요점 설명 → 같이 복습하자 → 이 장의 활동지 순으로 엽니다. 형성평가는 단원 끝에서 진행합니다. 화면 어디든 바로 판서됩니다.<br>요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
     menu: menu,
-    fig: function (s) { return GV.fig(s.fig ? (window.FIG && FIG.has(s.fig) ? FIG.svgOf(s.fig, s.nolabel ? { labels: false } : {}) : '') : '', s); }
+    fig: function (s) { return GV.fig(window.fluidDrawing(s) || (s.fig ? (window.FIG && FIG.has(s.fig) ? FIG.svgOf(s.fig, s.nolabel ? { labels: false } : {}) : '') : ''), s); }
   });
 }
 
@@ -706,5 +706,6 @@ $('#hdSub').textContent = '배우기 ' + WL.length + '장 · 연습 ' + WQ.lengt
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+<script src="slide-materials.js"></script>
 </body>
 </html>
