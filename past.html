@@ -485,7 +485,7 @@ function qHtml(q,opts){
   if(q.box) h+=`<div class="qbx">${esc(q.box)}</div>`;
   if(q.tbl) h+=`<table class="qtbl">${q.tbl.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')}</table>`;
   if(q.img) h+=`<div class="qfig"><img data-enc="${esc(q.img)}" alt="문제 그림"></div>`;
-  if(q.note) h+=`<div class="qnote">📝 ${esc(q.note)}</div>`;
+    // 검토용 메모는 응시 화면과 문제지에 표시하지 않는다.
   return h;
 }
 

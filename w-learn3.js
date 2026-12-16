@@ -406,7 +406,7 @@
     '<tr><td>NAND</td><td>AND 의 부정</td><td>X = (A·B)̅ = A̅ + B̅</td><td>둘 다 1 일 때만 0</td></tr>' +
     '<tr><td>NOR</td><td>OR 의 부정</td><td>X = (A + B)̅ = A̅·B̅</td><td>둘 다 0 일 때만 1</td></tr></table>' +
     '<p>NAND · NOR 를 바꿔 쓰는 규칙이 <b>드모르간 정리</b>다 — 「묶음 위의 부정을 풀면 · 와 + 가 바뀐다」.</p>' +
-    site('프레스 양수 조작(두 손 버튼을 함께 눌러야 내려옴)은 AND, 비상 정지 버튼 여러 개 중 아무거나는 OR.') +
+    site('표시등을 두 신호가 모두 있을 때 켜면 AND, 둘 중 하나 이상이면 켜지게 하면 OR이다.') +
     deeper(DIG, '진리표 · 드모르간'), 'w3-logic', 'index.html?view=learn&u=10');
 
   C(U4, '센서 — 출제기준의 「센서의 종류와 특성」',
