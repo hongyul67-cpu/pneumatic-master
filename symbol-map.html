@@ -2,14 +2,59 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기호를 회로 부품과 대응시키기 · 공유압</title>
 <style>:root{--accent:#245b8f;--tint:#ecf3fa;--hi:#d2462f}*{box-sizing:border-box}html{scroll-padding:12px}body{margin:0;background:#f0f3f6;color:#1b2b38;font:16px/1.65 system-ui,"맑은 고딕",sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 70px}header,section{margin:16px 0;padding:clamp(18px,4vw,34px);background:white;border:1px solid #c5d2de;border-radius:10px}header{border-top:5px solid var(--accent)}h1,h2,h3{line-height:1.35;margin:.35em 0 .65em}header p{margin:0}a{color:var(--accent);font-weight:700}nav,.controls,.identity{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin-top:16px}nav a,button{padding:8px 13px;border:1px solid #9fb2c4;border-radius:6px;font:inherit;font-weight:650;background:#fff;color:var(--accent);cursor:pointer;text-decoration:none}button:disabled{opacity:.45;cursor:default}.primary{background:var(--accent);color:white}.slide{padding:18px;background:var(--tint);border-left:4px solid var(--accent);margin:14px 0}.slide p{margin:.45em 0}.prompt{font-weight:650}.case{padding:12px 17px;background:var(--tint)}.case p{margin:5px 0;line-height:1.5}.write{border-bottom:1px solid #a5b4c2;min-height:30px}.identity label{flex:1 1 90px}label{display:block;margin:12px 0;font-weight:650}input,textarea,select{display:block;width:100%;font:inherit;background:white;color:#142330;padding:7px;border:1px solid #8396a7;border-radius:4px}textarea{min-height:68px}.paper{display:none}.task-row p{margin:6px 0}.task-row{margin:15px 0}.status{color:var(--accent);font-weight:600}.back{display:inline-block;margin-bottom:12px}.links{font-size:.92em}[hidden]{display:none!important}svg{display:block;width:100%;height:auto;background:white}figure{margin:8px 0}figcaption{font-size:.84em;color:#3d5162}.wk-swipe{display:none}@media screen and (max-width:590px){.slide .wk-swipe{display:block;margin:.2rem 0;font-size:.85rem;color:#4a5f68}.wk-wide{overflow-x:auto;padding-bottom:.3rem}.wk-wide>svg{width:480px}}table{border-collapse:collapse;width:100%;font-size:.92em}td,th{border:1px solid #9fb0bf;padding:3px 7px;text-align:left;vertical-align:top}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media (max-width:600px){.pair{grid-template-columns:1fr}}.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0}.syms .cell{background:white;border:1px solid #c9d6e2;border-radius:6px;padding:6px}.syms svg.sym,.syms .pic svg{height:64px;color:#1b2b38}@media screen{.syms svg.sym,.syms .pic svg{height:80px}}@media screen and (max-width:800px){.pair{grid-template-columns:1fr}}@media screen and (min-width:801px){#worksheet .pair{grid-template-columns:1.35fr 1fr}}.syms label{margin:4px 0 0;font-weight:600;font-size:.9em}.syms .mark{font-size:.86em;min-height:1.3em;display:block}.ok{color:#23794a}.no{color:var(--hi)}.diagram{border:1px solid #d3dce4;color:#1b2b38}.pipe{fill:none;stroke:#7d8d9c;stroke-width:2.5}.pipe.on{stroke:#245b8f;stroke-width:4}.pipe.ex{stroke:#c9862b;stroke-dasharray:5 4;stroke-width:3}.box{fill:white;stroke:#b5c3cf;stroke-width:1}.num{font-size:13px;font-weight:700;fill:#245b8f}.lbl{font-size:11px;fill:#3d5162}
 @page{size:A4 portrait;margin:10mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:15pt;margin:0 0 1mm}.paper{display:block;margin:0 0 1.2mm}.case{background:white;border:1px solid #555;padding:1.6mm 3mm}.case p{font-size:8.6pt;line-height:1.25;margin:.6mm 0}.pair{grid-template-columns:44% 1fr;gap:3mm}figure{margin:0}figcaption{font-size:7.5pt}table{font-size:7.8pt}td,th{padding:.3mm 1.3mm}.task-row{break-inside:avoid;margin:1.4mm 0}.task-row p{font-size:8.8pt;margin:.3mm 0;line-height:1.2}.task-row b{font-size:9.6pt}.write{height:5.6mm;min-height:0}svg.diagram{border:0;max-height:66mm;width:auto;max-width:100%}}</style><link rel="stylesheet" href="fluid-paper.css">
-</head><body><main>
+<style>
+#slides .slide .lesson-recap{display:block;margin:12px 0;line-height:1.55;white-space:normal;overflow-wrap:anywhere;text-align:left}
+#slides .lesson-recap summary{display:list-item;cursor:pointer;padding:.65em .9em;min-height:44px;font-weight:700;border-radius:8px;color:#163e64;background:#e6f2fb}
+#slides .lesson-recap details details summary{background:#e2f4e9;color:#155338}
+#slides .lesson-recap p{font:inherit;color:inherit;padding:.4em;margin:.35em 0}
+body.slide-activity-page #slide-activity-record .lesson-recap{display:none!important}
+body.slide-activity-page #slide-activity-record .weekly-guide>:not(.lesson-source){display:none!important}
+body.slide-activity-page #slide-activity-record .lesson-source{display:block!important;width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#slide-activity-record .lesson-source table{border-collapse:collapse;width:100%;max-width:100%;white-space:normal}
+#slide-activity-record .lesson-source figure{margin:0 auto;width:100%;max-width:100%}
+#slide-activity-record .lesson-source svg{display:block;max-width:100%;height:auto;margin:auto;min-width:0}
+@media print{
+ body.slide-activity-page #slide-activity-record .weekly-guide{display:block!important;width:auto;margin:0;padding:0;background:white;border:0}
+ #slide-activity-record .lesson-source{overflow:visible;font-size:10pt}
+ #slide-activity-record .lesson-source svg{max-height:60mm}
+ #slide-activity-record .lesson-source table{font-size:9.5pt;line-height:1.3}
+ #slide-activity-record .lesson-source :is(th,td){padding:2px 4px}
+ #slide-activity-record .lesson-source p{margin:1mm}
+ #slide-activity-record .lesson-source figure{break-inside:avoid}
+ #slide-activity-record .lesson-source :is(th,td){white-space:normal}
+}
+</style><style>
+body.slide-activity-page #slide-activity-record .weekly-guide,
+body.slide-activity-page #slide-activity-record section[aria-label="설명 장의 자료"] > :is(p:not(.status),.controls,label.inline),
+body.slide-activity-page #slide-activity-record #drill :is(select,.mark),
+body.slide-activity-page #slide-activity-record .knobs input{display:none!important}
+.sim-reference{font-size:.94rem;border-collapse:collapse;width:100%;table-layout:fixed;white-space:normal}
+.sim-reference :is(th,td){padding:.3rem;border:1px solid #93a9bb;overflow-wrap:anywhere}
+.sim-reference caption{font-weight:700;text-align:left}
+#slides .sim-tip{font-size:.9rem;margin:.4rem 0;color:#355572}
+#slides details.lesson-recap{overflow-wrap:anywhere}
+@media print{.sim-reference{font-size:9.5pt}.sim-reference :is(th,td){padding:.6mm 1mm}}
+</style><style>
+/* 기호 번호와 이름이 확대하지 않아도 읽히도록 밸브 칸을 확보한다. */
+#slides .syms .cell b,#slide-activity-record .syms .cell b{display:block;text-align:center;word-break:keep-all;line-height:1.45}
+#slides .syms:not(#drill) .pic svg,#slide-activity-record .syms:not(#drill) .pic svg{display:block;width:100%;margin:auto;height:auto;max-height:128px}
+@media print{
+ body.slide-activity-page #slide-activity-record .syms:not(#drill) .cell{width:31%;min-width:0}
+ body.slide-activity-page #slide-activity-record .syms:not(#drill) .cell:only-child,
+ body.slide-activity-page #slide-activity-record .syms:not(#drill) .cell:first-child:nth-last-child(2),
+ body.slide-activity-page #slide-activity-record .syms:not(#drill) .cell:first-child:nth-last-child(2)~.cell{width:45%}
+ body.slide-activity-page #slide-activity-record .syms:not(#drill) .pic svg{width:100%;height:auto;max-height:55mm}
+ body.slide-activity-page #slide-activity-record .syms .cell b{font-size:11pt}
+ body.slide-activity-page #slide-activity-record #miniSvg{width:100%;height:auto;max-height:88mm}
+}
+</style></head><body><main>
 <header><a class="back" href="./">공유압 마스터 홈</a><p>공유압 · 집중 수업 3~5차시 · 학기 편성 6~11주</p><h1>기호를 회로 부품과 대응시키기</h1><p>회로도의 기호마다 실습대의 어느 부품인지 짚고, 공기가 어느 포트로 들어가 어디로 빠지는지 유로를 따라가 회로 기호 해석도를 만드세요. 배관 기록과 실제 동작이 다르면 유로로 까닭을 찾습니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p class="links">함께 쓰는 기존 자료: <a href="index.html?view=atlas">공유압 마스터 🔣 기호 도감(KS 기호 108개)</a> · <a href="index.html?view=symgame">🎯 기호 맞히기</a> · <a href="index.html?view=circuit">🔧 회로 실습</a></p></header>
 
 <section id="slides"><h2>설명 슬라이드</h2>
 <article class="slide"><small>6주 · 기호는 기능을 그린다</small><h3>모양이 아니라 하는 일을 그린 그림</h3><p>공유압 기호는 부품의 겉모양이 아니라 <b>하는 일</b>을 그립니다. 동그라미 속 삼각형은 에너지원이고, <b>속이 빈 삼각형은 공기(공기압)</b>, <b>채운 삼각형은 기름(유압)</b>입니다. 아래 기호의 이름을 골라 「맞춰 보기」를 누르세요.</p>
 <div class="syms" id="drill"></div>
 <div class="controls"><button type="button" id="drillCheck">맞춰 보기</button><output id="drillMsg" class="status" aria-live="polite"></output></div>
-<p class="prompt">공기압원과 유압원 기호에서 먼저 보아야 할 곳은 어디일까요?</p>
+<nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>공기압원과 유압원 기호에서 먼저 보아야 할 곳은 어디일까요?</p><details><summary>근거 보기</summary><p>먼저 원 안의 삼각형이 비었는지 봅니다. 이 그림에서는 빈 삼각형이 공기압원, 채운 삼각형이 유압원을 나타냅니다. 삼각형의 방향도 함께 봐서 에너지원인지 확인합니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="6주 활동">
     <a href="handout/w06.html">6주 유인물 · 기호·사진 짝표</a>
@@ -30,7 +75,7 @@
   <p>유인물 7번 → <a href="#response-6">파일 과제 1번 기호와 부품 대응</a>. 유인물을 모아 두세요.</p>
 </aside></article>
 <article class="slide" hidden><small>7주 · 방향제어밸브</small><h3>네모 칸은 위치, 한 칸의 선은 포트</h3><p>네모 칸 하나가 밸브가 설 수 있는 <b>위치</b> 하나입니다. 포트 수는 <b>한 칸에서만</b> 셉니다. 포트 번호는 <b>1 공급</b>, <b>2·4 작업(실린더로)</b>, <b>3·5 배기</b>입니다. 포트가 붙어 그려진 칸이 아무것도 누르지 않은 <b>평소 칸</b>이고, 칸 안의 화살표가 그 위치에서 통하는 길, T자는 막힌 포트입니다.</p><div class="syms"><div class="cell"><div class="pic" data-sym="v32nc"></div><b>3/2 way 밸브</b></div><div class="cell"><div class="pic" data-sym="v52"></div><b>5/2 way 밸브</b></div></div>
-<p class="prompt">5/2 way 밸브의 평소 칸에서 1번 포트는 어느 작업 포트와 이어질까요?</p>
+<nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>5/2 way 밸브의 평소 칸에서 1번 포트는 어느 작업 포트와 이어질까요?</p><details><summary>근거 보기</summary><p>이 5/2 그림의 스프링 쪽 칸에서는 공급 1번이 작업 2번에 이어집니다. 다른 선은 작업 4번에서 배기 5번으로 갑니다. 반대 칸의 1→4와 구별합니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="7주 활동">
     <a href="handout/w07.html">7주 유인물 · 밸브 위치별 통로도</a>
@@ -51,7 +96,7 @@
   <p>유인물 7번 → <a href="#response-7">파일 과제 2번 방향제어밸브 읽기</a>. 유인물을 모아 두세요.</p>
 </aside></article>
 <article class="slide" hidden><small>8주 · 조작 방식과 복귀</small><h3>칸 바깥에 붙은 것이 그 칸으로 민다</h3><p>밸브 기호 양 끝에 붙은 그림이 <b>조작 방식</b>입니다. 누름버튼이나 솔레노이드가 붙은 쪽 칸이 <b>조작했을 때의 칸</b>, 스프링이 붙은 쪽이 손을 떼면 돌아오는 <b>평소 칸</b>입니다.</p><div class="syms"><div class="cell"><div class="pic" data-sym="op-push"></div><b>누름버튼 조작</b></div><div class="cell"><div class="pic" data-sym="op-sol"></div><b>솔레노이드 조작</b></div><div class="cell"><div class="pic" data-sym="op-spring"></div><b>스프링 복귀</b></div></div>
-<p class="prompt">솔레노이드에 전기가 끊기면 밸브는 어느 칸으로 돌아갈까요?</p>
+<div class="syms"><div class="cell"><div class="pic" data-sym="v52"></div><b>조합 예 · 5/2 밸브</b></div></div><nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>그림처럼 한쪽에 솔레노이드, 반대쪽에 스프링이 있다면 전기 신호가 사라질 때 어느 칸으로 돌아갈까요?</p><details><summary>근거 보기</summary><p>그림처럼 한쪽 솔레노이드와 복귀 스프링이 있는 밸브는 스프링 쪽 칸으로 돌아갑니다. 양쪽에 솔레노이드가 있는 기억형 밸브와는 동작이 다릅니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="8주 활동">
     <a href="handout/w08.html">8주 유인물 · 유동 방향 카드</a>
@@ -74,7 +119,7 @@
 <article class="slide" hidden><small>9주 · 유로 따라가기</small><h3>버튼을 누를 때와 놓을 때 공기의 길</h3><p>3/2 way 밸브(상시 닫힘)와 단동 실린더 회로입니다. 「버튼 누르기」로 밸브를 바꾸고, 파란 관(공기가 들어감)과 주황 점선(배기)을 따라가 보세요.</p>
 <figure><p class="wk-swipe">↔ 그림을 옆으로 밀어 끝까지 보세요.</p><div class="wk-wide"><svg id="miniSvg" class="diagram" viewBox="0 0 360 250" role="img" aria-label="공기압원, 공기압 조정 유닛, 3/2 way 밸브, 단동 실린더로 된 회로. 버튼 상태에 따라 공기가 흐르는 관이 표시된다"></svg></div></figure>
 <div class="controls"><button type="button" id="miniBtn" aria-pressed="false">버튼 누르기</button><output id="miniMsg" class="status" aria-live="polite"></output></div>
-<p class="prompt">버튼을 놓으면 실린더 안의 공기는 몇 번 포트로 빠져나갈까요?</p>
+<nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>버튼을 놓으면 실린더 안의 공기는 몇 번 포트로 빠져나갈까요?</p><details><summary>근거 보기</summary><p>이 3/2 상시 닫힘 모형에서는 3번 포트로 빠집니다. 버튼을 놓은 칸에서 공급 1번이 막히고 실린더와 연결된 작업 2번이 배기 3번과 이어집니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="9주 활동">
     <a href="handout/w09.html">9주 유인물 · 두 회로의 끝단 비교도</a>
@@ -95,7 +140,7 @@
   <p>유인물 7번 → <a href="#response-9">파일 과제 3번 전진할 때의 유로</a>. 유인물을 모아 두세요.</p>
 </aside></article>
 <article class="slide" hidden><small>10주 · 한쪽만 통하는 밸브</small><h3>체크 밸브와 일방향 유량 조절 밸브</h3><p><b>체크 밸브</b>는 한 방향으로만 흐르게 합니다. <b>일방향 유량 조절 밸브</b>는 교축과 체크 밸브를 나란히 묶어, 한 방향은 교축으로 조여 천천히, 반대 방향은 체크 밸브로 그대로 흐르게 합니다. 실린더에서 <b>나오는</b> 공기를 조이도록 다는 방식을 <b>미터 아웃</b>이라 하며, 공기압 복동 실린더의 속도 조절에 많이 씁니다.</p><div class="syms"><div class="cell"><div class="pic" data-sym="chk"></div><b>체크 밸브</b></div><div class="cell"><div class="pic" data-sym="flowctl-one"></div><b>일방향 유량 조절 밸브</b></div></div>
-<p class="prompt">미터 아웃으로 달았을 때 실린더가 전진하는 동안 조여지는 공기는 실린더의 어느 쪽에서 나올까요?</p>
+<nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>미터 아웃으로 달았을 때 실린더가 전진하는 동안 조여지는 공기는 실린더의 어느 쪽에서 나올까요?</p><details><summary>근거 보기</summary><p>전진할 때 로드가 나오는 쪽의 공간이 줄어듭니다. 그쪽에서 빠져나오는 공기가 교축을 지나므로 로드 쪽 배기입니다. 반대쪽으로 들어가는 공기와 구분합니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="10주 활동">
     <a href="handout/w10.html">10주 유인물 · 장치와 기호 대응표</a>
@@ -115,8 +160,8 @@
   </div>
   <p>유인물 7번 → <a href="#response-10">파일 과제 5번 배관 기록과 관찰 대조</a>. 유인물을 모아 두세요.</p>
 </aside></article>
-<article class="slide" hidden><small>11주 · 실물과 대조</small><h3>회로도 번호, 부품 각인, 손으로 따라간 배관</h3><p>회로도의 기호에 번호를 붙이고 실습대 부품의 <b>모양·포트 각인</b>으로 하나씩 대응시킵니다. 그다음 짝이 실제 배관을 손으로 따라가며 「몇 번 포트 → 어느 부품 → 실린더 어느 쪽」을 읽어 주면, 나는 해석도와 같은지 표시합니다.</p><table><thead><tr><th>회로도 번호</th><th>기호 이름</th><th>실습대 부품</th><th>이어진 포트·쪽</th><th>짝 확인</th></tr></thead><tbody><tr><td>보기 ③</td><td></td><td></td><td></td><td></td></tr></tbody></table>
-<p class="prompt">회로도와 배관이 다르면 무엇부터 고치고, 고친 뒤 무엇으로 확인할까요?</p>
+<article class="slide" hidden><small>11주 · 실물과 대조</small><h3>회로도 번호, 부품 각인, 손으로 따라간 배관</h3><p>화면의 가상 배관 기록과 번호가 있는 기호를 비교하세요. 짝은 「몇 번 포트 → 어느 부품 → 어느 쪽」인지 그림으로만 확인합니다. 실제 설비를 조작하지 않습니다.</p><table><thead><tr><th>회로도 번호</th><th>기호 이름</th><th>실습대 부품</th><th>이어진 포트·쪽</th><th>짝 확인</th></tr></thead><tbody><tr><td>보기 ③</td><td>5/2</td><td>가상 기록</td><td>1 → 4</td><td>대조하기</td></tr></tbody></table>
+<div class="syms"><div class="cell"><div class="pic" data-sym="v52"></div><b>보기 ③ · 스프링 쪽 칸</b></div></div><nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>보기 ③에서 가상 배관 기록과 평상시 기호의 연결이 다르면 기록에서 무엇을 대조하고 어떻게 확인할까요?</p><details><summary>근거 보기</summary><p>기록의 1→4는 조작한 칸입니다. 그림의 스프링 쪽 칸은 1→2, 4→5입니다. 가상 기록에 선택한 칸과 연결을 고쳐 쓰고 짝이 포트 번호부터 선의 끝까지 다시 확인합니다. 실물과 다르면 교사에게 알립니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="11주 활동">
     <a href="handout/w11.html">11주 유인물 · 회로 기호 해석도</a>
@@ -188,7 +233,20 @@ const NAMES=['공기압원','유압원','공기압 조정 유닛','복동 실린
     c.innerHTML='<div class="pic">'+symSvg(id)+'</div><label>기호 '+(i+1)+' 이름<select data-i="'+i+'"><option value="">고르기</option>'+NAMES.map(n=>'<option>'+n+'</option>').join('')+'</select></label><span class="mark" aria-live="polite"></span>';
     box.append(c);
   });
-  document.querySelector('#drillCheck').onclick=()=>{
+  const grade=document.querySelector('#drillCheck'), out=document.querySelector('#drillMsg');
+  const again=document.createElement('button');
+  again.type='button';again.textContent='다시 풀기';again.hidden=true;
+  again.onclick=()=>{
+    for(const field of box.querySelectorAll('select')){field.value='';field.disabled=false;}
+    for(const mark of box.querySelectorAll('.mark')){mark.className='mark';mark.textContent='';}
+    grade.disabled=false;again.hidden=true;out.textContent='';
+  };
+  out.after(again);
+  grade.onclick=()=>{
+    const fields=[...box.querySelectorAll('select')];
+    if(fields.some(s=>!s.value)){out.textContent='기호 다섯 개를 모두 고른 뒤 확인하세요.';return;}
+    grade.disabled=true;again.hidden=false;
+    fields.forEach(s=>s.disabled=true);
     let right=0;
     box.querySelectorAll('select').forEach(s=>{
       const want=DRILL[+s.dataset.i][1],mark=s.closest('.cell').querySelector('.mark');
@@ -213,12 +271,22 @@ function drawMini(){
     '<rect class="box" x="244" y="196" width="60" height="48" rx="6"/>'+embed('src-pne',248,198,52,44)+
     (pressed?'':'<path class="pipe ex" d="M206 162V184H300"/><text class="lbl" x="304" y="188">배기</text>')+
     '<text class="lbl" x="268" y="40">'+(pressed?'전진':'후진(스프링)')+'</text>'+
-    '<text class="lbl" x="12" y="136">'+(pressed?'1 → 2 통함':'2 → 3 통함, 1 막힘')+'</text>';
+    '<text class="lbl" x="12" y="136">'+(pressed?'버튼 누름':'버튼 놓음')+'</text>';
   document.querySelector('#miniMsg').textContent=pressed?'버튼을 누름 · 1→2로 공기가 실린더에 들어가 전진':'버튼을 놓음 · 실린더 공기가 2→3으로 빠지고 스프링으로 후진';
   document.querySelector('#miniBtn').textContent=pressed?'버튼 놓기':'버튼 누르기';
   document.querySelector('#miniBtn').setAttribute('aria-pressed',String(pressed));
 }
+pressed=new URLSearchParams(location.search).get('buttonState')==='on';
 document.querySelector('#miniBtn').onclick=()=>{pressed=!pressed;drawMini();};drawMini();
+// 표시 중인 가상 밸브 위치만 같은 장의 PC·인쇄·복귀 링크에 보존한다.
+function keepValve(event){
+ const a=event.target.closest('a[href]');if(!a)return;
+ const u=new URL(a.href);
+ if(u.pathname!==location.pathname || !u.searchParams.has('source-slide'))return;
+ u.searchParams.set('buttonState',pressed?'on':'off');a.href=u.href;
+}
+document.addEventListener('click',keepValve,true);
+document.addEventListener('auxclick',keepValve,true);
 /* 학습지 · 푸셔 회로도 */
 (function(){
   const svg=document.querySelector('#wsSvg');
@@ -270,5 +338,14 @@ form.onsubmit=e=>{
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
 <script src="fluid-week.js" defer></script>
 
-<!-- 원래 설명 장 활동 연결 --><script id="original-slide-materials" type="application/json">[{"id":"fluid-power-symbol-map-61bb60bd7a","title":"모양이 아니라 하는 일을 그린 그림","prompt":"공기압원과 유압원 기호에서 먼저 보아야 할 곳은 어디일까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":6,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w06.html#practice","local":"handout/class-w06.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w06.html","local":"handout/w06.html"}]},{"id":"fluid-power-symbol-map-652fd38c7e","title":"네모 칸은 위치, 한 칸의 선은 포트","prompt":"5/2 way 밸브의 평소 칸에서 1번 포트는 어느 작업 포트와 이어질까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":7,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w07.html#practice","local":"handout/class-w07.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w07.html","local":"handout/w07.html"}]},{"id":"fluid-power-symbol-map-3090c662ea","title":"칸 바깥에 붙은 것이 그 칸으로 민다","prompt":"솔레노이드에 전기가 끊기면 밸브는 어느 칸으로 돌아갈까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":8,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w08.html#practice","local":"handout/class-w08.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w08.html","local":"handout/w08.html"}]},{"id":"fluid-power-symbol-map-ff66ff0f00","title":"버튼을 누를 때와 놓을 때 공기의 길","prompt":"버튼을 놓으면 실린더 안의 공기는 몇 번 포트로 빠져나갈까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":9,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w09.html#practice","local":"handout/class-w09.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w09.html","local":"handout/w09.html"}]},{"id":"fluid-power-symbol-map-fc3b200c21","title":"체크 밸브와 일방향 유량 조절 밸브","prompt":"미터 아웃으로 달았을 때 실린더가 전진하는 동안 조여지는 공기는 실린더의 어느 쪽에서 나올까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":10,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w10.html#practice","local":"handout/class-w10.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w10.html","local":"handout/w10.html"}]},{"id":"fluid-power-symbol-map-5f08b34868","title":"회로도 번호, 부품 각인, 손으로 따라간 배관","prompt":"회로도와 배관이 다르면 무엇부터 고치고, 고친 뒤 무엇으로 확인할까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":11,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w11.html#practice","local":"handout/class-w11.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w11.html","local":"handout/w11.html"}]}]</script><script>(function(){var s=document.createElement("script");s.src=location.protocol==="file:"?"../links/slide-static.js":"https://hongyul67-cpu.github.io/links/slide-static.js";document.head.append(s);})();</script><!-- /원래 설명 장 활동 연결 --><script src="https://hongyul67-cpu.github.io/links/module-slide-order.js" defer></script>
-</body></html>
+<!-- 원래 설명 장 활동 연결 --><script id="original-slide-materials" type="application/json">[{"id":"fluid-power-symbol-map-61bb60bd7a","title":"모양이 아니라 하는 일을 그린 그림","prompt":"공기압원과 유압원 기호에서 먼저 보아야 할 곳은 어디일까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":6,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w06.html#practice","local":"handout/class-w06.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w06.html","local":"handout/w06.html"}]},{"id":"fluid-power-symbol-map-652fd38c7e","title":"네모 칸은 위치, 한 칸의 선은 포트","prompt":"5/2 way 밸브의 평소 칸에서 1번 포트는 어느 작업 포트와 이어질까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":7,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w07.html#practice","local":"handout/class-w07.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w07.html","local":"handout/w07.html"}]},{"id":"fluid-power-symbol-map-3090c662ea","title":"칸 바깥에 붙은 것이 그 칸으로 민다","prompt":"그림처럼 한쪽에 솔레노이드, 반대쪽에 스프링이 있다면 전기 신호가 사라질 때 어느 칸으로 돌아갈까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":8,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w08.html#practice","local":"handout/class-w08.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w08.html","local":"handout/w08.html"}]},{"id":"fluid-power-symbol-map-ff66ff0f00","title":"버튼을 누를 때와 놓을 때 공기의 길","prompt":"버튼을 놓으면 실린더 안의 공기는 몇 번 포트로 빠져나갈까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":9,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w09.html#practice","local":"handout/class-w09.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w09.html","local":"handout/w09.html"}]},{"id":"fluid-power-symbol-map-fc3b200c21","title":"체크 밸브와 일방향 유량 조절 밸브","prompt":"미터 아웃으로 달았을 때 실린더가 전진하는 동안 조여지는 공기는 실린더의 어느 쪽에서 나올까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":10,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w10.html#practice","local":"handout/class-w10.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w10.html","local":"handout/w10.html"}]},{"id":"fluid-power-symbol-map-5f08b34868","title":"회로도 번호, 부품 각인, 손으로 따라간 배관","prompt":"보기 ③에서 가상 배관 기록과 평상시 기호의 연결이 다르면 기록에서 무엇을 대조하고 어떻게 확인할까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":11,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w11.html#practice","local":"handout/class-w11.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w11.html","local":"handout/w11.html"}]}]</script><script>(function(){var s=document.createElement("script");s.src=location.protocol==="file:"?"../links/slide-static.js":"https://hongyul67-cpu.github.io/links/slide-static.js";document.head.append(s);})();</script><!-- /원래 설명 장 활동 연결 --><script src="https://hongyul67-cpu.github.io/links/module-slide-order.js" defer></script>
+<script>
+(() => {
+  const panels = document.querySelectorAll('#slides > article.slide');
+  const reset = new MutationObserver(changes => {
+    for(const {target} of changes) if (target.hidden || target.style.display === 'none')
+      target.querySelectorAll('.lesson-recap details[open]').forEach(node=>node.open=false);
+  });
+  for(const el of panels)reset.observe(el,{attributes:true,attributeFilter:['hidden','style']});
+})();
+</script></body></html>

@@ -2,13 +2,45 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실린더 동작을 예측하고 회로와 대조하기 · 공유압</title>
 <style>:root{--accent:#245b8f;--tint:#ecf3fa;--hi:#d2462f}*{box-sizing:border-box}html{scroll-padding:12px}body{margin:0;background:#f0f3f6;color:#1b2b38;font:16px/1.65 system-ui,"맑은 고딕",sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 70px}header,section{margin:16px 0;padding:clamp(18px,4vw,34px);background:white;border:1px solid #c5d2de;border-radius:10px}header{border-top:5px solid var(--accent)}h1,h2,h3{line-height:1.35;margin:.35em 0 .65em}header p{margin:0}a{color:var(--accent);font-weight:700}nav,.controls,.identity{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin-top:16px}nav a,button{padding:8px 13px;border:1px solid #9fb2c4;border-radius:6px;font:inherit;font-weight:650;background:#fff;color:var(--accent);cursor:pointer;text-decoration:none}button:disabled{opacity:.45;cursor:default}.primary{background:var(--accent);color:white}.slide{padding:18px;background:var(--tint);border-left:4px solid var(--accent);margin:14px 0}.slide p{margin:.45em 0}.prompt{font-weight:650}.case{padding:12px 17px;background:var(--tint)}.case p{margin:5px 0;line-height:1.5}.write{border-bottom:1px solid #a5b4c2;min-height:30px}.identity label{flex:1 1 90px}label{display:block;margin:12px 0;font-weight:650}label.inline{display:flex;gap:8px;align-items:center;margin:4px 0}label.inline input{width:auto;display:inline}input,textarea{display:block;width:100%;font:inherit;background:white;color:#142330;padding:7px;border:1px solid #8396a7;border-radius:4px}textarea{min-height:68px}.paper{display:none}.task-row p{margin:6px 0}.task-row{margin:15px 0}.status{color:var(--accent);font-weight:600}.back{display:inline-block;margin-bottom:12px}.links{font-size:.92em}[hidden]{display:none!important}svg{display:block;width:100%;height:auto;background:white;border:1px solid #d3dce4}figure{margin:8px 0}figcaption{font-size:.84em;color:#3d5162}.wk-swipe{display:none}@media screen and (max-width:590px){.slide .wk-swipe{display:block;margin:.2rem 0;font-size:.85rem;color:#4a5f68}.wk-wide{overflow-x:auto;padding-bottom:.3rem}.wk-wide>svg{width:480px}}table{border-collapse:collapse;width:100%;font-size:.92em}td,th{border:1px solid #9fb0bf;padding:3px 7px;text-align:left;vertical-align:top}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media (max-width:600px){.pair{grid-template-columns:1fr}}.log li.late{color:var(--hi);font-weight:650}
 @page{size:A4 portrait;margin:10mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:15pt;margin:0 0 1mm}.paper{display:block;margin:0 0 1.2mm}.case{background:white;border:1px solid #555;padding:1.6mm 3mm}.case p{font-size:8.6pt;line-height:1.25;margin:.6mm 0}.pair{gap:3mm}figure{margin:0}figcaption{font-size:7.5pt}table{font-size:7.8pt}td,th{padding:.25mm 1.3mm}.task-row{break-inside:avoid;margin:1.3mm 0}.task-row p{font-size:8.8pt;margin:.3mm 0;line-height:1.2}.task-row b{font-size:9.6pt}.write{height:5.4mm;min-height:0}svg{border:0;max-height:30mm;width:auto;max-width:100%}}</style><link rel="stylesheet" href="fluid-paper.css">
-</head><body><main>
+<style>
+#slides .slide .lesson-recap{display:block;margin:12px 0;line-height:1.55;white-space:normal;overflow-wrap:anywhere;text-align:left}
+#slides .lesson-recap summary{display:list-item;cursor:pointer;padding:.65em .9em;min-height:44px;font-weight:700;border-radius:8px;color:#163e64;background:#e6f2fb}
+#slides .lesson-recap details details summary{background:#e2f4e9;color:#155338}
+#slides .lesson-recap p{font:inherit;color:inherit;padding:.4em;margin:.35em 0}
+body.slide-activity-page #slide-activity-record .lesson-recap{display:none!important}
+body.slide-activity-page #slide-activity-record .weekly-guide>:not(.lesson-source){display:none!important}
+body.slide-activity-page #slide-activity-record .lesson-source{display:block!important;width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#slide-activity-record .lesson-source table{border-collapse:collapse;width:100%;max-width:100%;white-space:normal}
+#slide-activity-record .lesson-source figure{margin:0 auto;width:100%;max-width:100%}
+#slide-activity-record .lesson-source svg{display:block;max-width:100%;height:auto;margin:auto;min-width:0}
+@media print{
+ body.slide-activity-page #slide-activity-record .weekly-guide{display:block!important;width:auto;margin:0;padding:0;background:white;border:0}
+ #slide-activity-record .lesson-source{overflow:visible;font-size:10pt}
+ #slide-activity-record .lesson-source svg{max-height:60mm}
+ #slide-activity-record .lesson-source table{font-size:9.5pt;line-height:1.3}
+ #slide-activity-record .lesson-source :is(th,td){padding:2px 4px}
+ #slide-activity-record .lesson-source p{margin:1mm}
+ #slide-activity-record .lesson-source figure{break-inside:avoid}
+ #slide-activity-record .lesson-source :is(th,td){white-space:normal}
+}
+</style><style>
+body.slide-activity-page #slide-activity-record .weekly-guide,
+body.slide-activity-page #slide-activity-record section[aria-label="설명 장의 자료"] > :is(p:not(.status),.controls,label.inline),
+body.slide-activity-page #slide-activity-record #drill :is(select,.mark),
+body.slide-activity-page #slide-activity-record .knobs input{display:none!important}
+.sim-reference{font-size:.94rem;border-collapse:collapse;width:100%;table-layout:fixed;white-space:normal}
+.sim-reference :is(th,td){padding:.3rem;border:1px solid #93a9bb;overflow-wrap:anywhere}
+.sim-reference caption{font-weight:700;text-align:left}
+#slides .sim-tip{font-size:.9rem;margin:.4rem 0;color:#355572}
+#slides details.lesson-recap{overflow-wrap:anywhere}
+@media print{.sim-reference{font-size:9.5pt}.sim-reference :is(th,td){padding:.6mm 1mm}}
+</style></head><body><main>
 <header><a class="back" href="./">공유압 마스터 홈</a><p>공유압 · 집중 수업 6~8차시 · 학기 편성 12~17주</p><h1>실린더 동작을 예측하고 회로와 대조하기</h1><p>제어 조건표로 두 실린더의 변위 단계 선도와 예상 시각을 먼저 써 두고, 시운전 기록과 나란히 놓아 어느 시점에서 예상이 달라졌는지 찾으세요. 달라진 단계를 부른 센서에서 원인을 좁힙니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p class="links">함께 쓰는 기존 자료: <a href="./">공유압 마스터 배우기 11단원(리드 스위치 — 이름 붙이기·자리 맞추기)과 12단원(변위 단계 선도 · 편솔과 양솔)</a> · <a href="index.html?view=circuit">🔧 회로 실습</a></p></header>
 
 <section id="slides"><h2>설명 슬라이드</h2>
 <article class="slide"><small>12주 · 변위 단계 선도</small><h3>가로는 단계, 세로는 위치</h3><p>가로 칸이 <b>단계</b>, 세로가 <b>위치</b>입니다. 아래 선(0)이 후진 끝, 위 선(1)이 전진 끝이고, 올라가는 선이 전진(+), 내려가는 선이 후진(−)입니다. 아래 보기는 <b>B+ A+ B− A−</b>를 그린 것입니다. 마지막 칸은 처음과 같은 자리입니다.</p>
 <figure><p class="wk-swipe">↔ 그림을 옆으로 밀어 끝까지 보세요.</p><div class="wk-wide"><svg id="exDiagram" viewBox="0 0 360 150" role="img" aria-label="B+ A+ B- A- 변위 단계 선도 보기"></svg></div></figure>
-<p class="prompt">이 선도에서 2단계와 3단계 사이에 움직이는 실린더는 무엇이고 어느 쪽으로 움직일까요?</p>
+<nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>이 선도에서 2단계와 3단계 사이에 움직이는 실린더는 무엇이고 어느 쪽으로 움직일까요?</p><details><summary>근거 보기</summary><p>실린더 A가 전진합니다(A+). 2에서 3으로 갈 때 A는 후진 끝 0에서 전진 끝 1로 올라가고, B는 전진 끝 1에서 수평으로 유지됩니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="12주 활동">
     <a href="handout/w12.html">12주 유인물 · 첫 동작 예상표</a>
@@ -32,7 +64,7 @@
 <div class="controls"><button type="button" id="stepBtn">한 단계 진행</button><button type="button" id="stepReset">처음으로</button></div>
 <figure><p class="wk-swipe">↔ 그림을 옆으로 밀어 끝까지 보세요.</p><div class="wk-wide"><svg id="stepDiagram" viewBox="0 0 360 150" role="img" aria-label="진행한 단계까지 그린 변위 단계 선도"></svg></div></figure>
 <p id="stepMsg" class="status" aria-live="polite"></p>
-<p class="prompt">2단계를 부르는 센서가 켜지려면 어느 실린더가 어디까지 가 있어야 할까요?</p>
+<table class="sim-reference"><caption>보기 · 가상 순서표</caption><thead><tr><th>조건</th><th>신호</th><th>동작</th></tr></thead><tbody><tr><td>시작·a0</td><td>Y3</td><td>B+</td></tr><tr><td>b1</td><td>Y1</td><td>A+</td></tr><tr><td>a1</td><td>Y4</td><td>B−</td></tr><tr><td>b0</td><td>Y2</td><td>A−</td></tr></tbody></table><nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>이 보기의 두 번째 동작 A+를 부르는 센서가 켜지려면 어느 실린더가 어디까지 가야 할까요?</p><details><summary>근거 보기</summary><p>B가 전진 끝까지 가면 b1이 켜집니다. 이 모형의 순서표에서 b1은 Y1을 부르고 A의 전진이 시작됩니다. 선도에서는 2→3 구간입니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="13주 활동">
     <a href="handout/w13.html">13주 유인물 · 단계별 관찰 일지</a>
@@ -52,7 +84,7 @@
   </div>
   <p>유인물 7번 → <a href="#response-13">파일 과제 2번 예상 기록표</a>. 유인물을 모아 두세요.</p>
 </aside></article>
-<article class="slide" hidden><small>14주 · 예상 기록표</small><h3>이동 시간을 더해 시각을 예측한다</h3><p>실린더마다 수동 조작으로 이동 시간을 재 두면, 조건표 순서대로 더해 <b>예상 기록표</b>를 만들 수 있습니다. 센서가 끝에서 켜진다고 보면 다음 동작은 앞 동작이 끝나는 시각에 출발합니다.</p><table><thead><tr><th>보기 이동 시간</th><th>B+ 0.5 s</th><th>A+ 1.0 s</th><th>B− 0.4 s</th><th>A− 0.8 s</th></tr></thead><tbody><tr><th>예상 출발 시각</th><td>0.0 s</td><td>0.5 s</td><td>1.5 s</td><td>1.9 s</td></tr><tr><th>예상 끝 시각</th><td>0.5 s</td><td>1.5 s</td><td>1.9 s</td><td>2.7 s</td></tr></tbody></table><p class="prompt">예상 기록표가 없으면 시운전 기록에서 「이상한 곳」을 어떻게 가려낼 수 있을까요?</p>
+<article class="slide" hidden><small>14주 · 예상 기록표</small><h3>이동 시간을 더해 시각을 예측한다</h3><p>보기에서 실린더별 이동 시간을 읽으면, 조건표 순서대로 더해 <b>예상 기록표</b>를 만들 수 있습니다. 센서가 끝에서 켜진다고 보면 다음 동작은 앞 동작이 끝나는 시각에 출발합니다.</p><table><thead><tr><th>보기 이동 시간</th><th>B+ 0.5 s</th><th>A+ 1.0 s</th><th>B− 0.4 s</th><th>A− 0.8 s</th></tr></thead><tbody><tr><th>예상 출발 시각</th><td>0.0 s</td><td>0.5 s</td><td>1.5 s</td><td>1.9 s</td></tr><tr><th>예상 끝 시각</th><td>0.5 s</td><td>1.5 s</td><td>1.9 s</td><td>2.7 s</td></tr></tbody></table><nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>예상 기록표가 없으면 시운전 기록에서 「이상한 곳」을 어떻게 가려낼 수 있을까요?</p><details><summary>근거 보기</summary><p>이상 여부를 단정하기 어렵습니다. 먼저 보기의 이동 시간을 더해 예상 도착 시각 0.5, 1.5, 1.9, 2.7초를 구합니다. 같은 기준으로 잰 기록과 단계별로 대조합니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="14주 활동">
     <a href="handout/w14.html">14주 유인물 · 왕복 동작 상태표</a>
@@ -72,12 +104,12 @@
   </div>
   <p>유인물 7번 → <a href="#response-14">파일 과제 3번 예상과 기록 대조</a>. 유인물을 모아 두세요.</p>
 </aside></article>
-<article class="slide" hidden><small>15주 · 달라진 시점 찾기</small><h3>예상 선(점선)과 기록 선(실선)을 겹쳐 본다</h3><p>보기 회로를 시간 축으로 그렸습니다. 「b1 리드 스위치를 끝에서 멀리 고정」을 켜고 「시운전」을 눌러, 기록 선이 예상 선에서 <b>처음 갈라지는 시각</b>을 찾아보세요.</p>
-<label class="inline"><input type="checkbox" id="faultB1">b1 리드 스위치를 끝에서 멀리 고정</label>
+<article class="slide" hidden><small>15주 · 달라진 시점 찾기</small><h3>예상 선(점선)과 기록 선(실선)을 겹쳐 본다</h3><p>보기 회로를 시간 축으로 그렸습니다. 「모의 사례 · b1 신호가 이르게 발생」을 켜고 「시운전」을 눌러, 기록 선이 예상 선에서 <b>처음 갈라지는 시각</b>을 찾아보세요.</p>
+<label class="inline"><input type="checkbox" id="faultB1">모의 사례 · b1 신호가 이르게 발생</label>
 <div class="controls"><button type="button" id="runBtn">시운전</button></div>
 <figure><p class="wk-swipe">↔ 그림을 옆으로 밀어 끝까지 보세요.</p><div class="wk-wide"><svg id="timeChart" viewBox="0 0 360 170" role="img" aria-label="시간에 따른 A, B 위치. 점선은 예상, 실선은 기록"></svg></div><figcaption>가로: 시각(s) · 세로: 위치(0 후진 끝, 1 전진 끝) · 점선 예상 · 실선 기록</figcaption></figure>
 <ol id="runLog" class="log"></ol>
-<p class="prompt">기록 선이 처음 갈라진 시각에 어느 센서가 켜졌는지 조건표에서 찾아볼까요?</p>
+<table class="sim-reference"><caption>보기 · 가상 순서표</caption><thead><tr><th>조건</th><th>신호</th><th>동작</th></tr></thead><tbody><tr><td>시작·a0</td><td>Y3</td><td>B+</td></tr><tr><td>b1</td><td>Y1</td><td>A+</td></tr><tr><td>a1</td><td>Y4</td><td>B−</td></tr><tr><td>b0</td><td>Y2</td><td>A−</td></tr></tbody></table><nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>기록 선이 예상과 같나요? b1 신호가 빠른 모의 사례라면 어느 센서가 몇 초에 켜져 처음 갈라질까요?</p><details><summary>근거 보기</summary><p>화면에서 b1이 일찍 켜지는 사례를 고르면 b1은 0.50초 대신 0.25초에 켜집니다. B가 아직 중간에 있는데 Y1이 불려 A의 실선이 먼저 올라갑니다. 정상 사례에서는 두 선이 겹칩니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="15주 활동">
     <a href="handout/w15.html">15주 유인물 · 지연 관찰 메모</a>
@@ -97,7 +129,7 @@
   </div>
   <p>유인물 7번 → <a href="#response-15">파일 과제 4번 원인 좁히기</a>. 유인물을 모아 두세요.</p>
 </aside></article>
-<article class="slide" hidden><small>16주 · 원인 좁히기</small><h3>달라진 단계 → 부른 센서 → 실물 자리</h3><figure data-fluid-sketch style="margin:8px 0"><svg viewBox="0 0 600 114" style="display:block;width:100%;max-width:610px;margin:auto;background:#fff" role="img" aria-label="피스톤 이동, 신호 발생 위치, 행정 끝"><g font-size="17" fill="#123953" font-weight="bold" text-anchor="middle"><text x="97" y="24">피스톤 이동</text><text x="303" y="24">신호 발생 위치</text><text x="510" y="24">행정 끝</text></g><rect x="132" y="48" width="338" height="50" fill="#fff" stroke="#163f50" stroke-width="3"/><rect x="134" y="50" width="166" height="46" fill="#c8eef3"/><path d="M300 48v50M304 73h247" stroke="#416476" stroke-width="15"/><path d="M29 74h192m-14-10 14 10-14 10" stroke="#006c80" stroke-width="4" fill="none"/><path d="M320 39v58M470 39v58" stroke="#ab451c" stroke-width="3" stroke-dasharray="5 4"/><rect x="301" y="39" width="38" height="13" rx="3" fill="#ab451c"/></svg></figure><p>처음 달라진 단계를 찾았으면 ① 조건표에서 그 단계를 <b>부른 센서</b>를 찾고 ② 기록에서 그 센서가 켜진 순간 실린더가 <b>어디에 있었는지</b> 보고 ③ 실물에서 센서 <b>표시등이 켜지는 자리</b>를 확인합니다. 리드 스위치는 홈에서 밀어 표시등이 켜지는 곳에 고정하므로, 끝에서 멀면 다 가기 전에 신호가 나갑니다.</p><p class="prompt">달라진 단계 뒤의 시각들이 모두 앞당겨졌다면, 고칠 곳이 여러 군데일까요 한 군데일까요?</p>
+<article class="slide" hidden><small>16주 · 원인 좁히기</small><h3>달라진 단계 → 부른 센서 → 실물 자리</h3><figure data-fluid-sketch style="margin:8px 0"><svg viewBox="0 0 600 114" style="display:block;width:100%;max-width:610px;margin:auto;background:#fff" role="img" aria-label="피스톤 이동, 신호 발생 위치, 행정 끝"><g font-size="17" fill="#123953" font-weight="bold" text-anchor="middle"><text x="97" y="24">피스톤 이동</text><text x="303" y="24">신호 발생 위치</text><text x="510" y="24">행정 끝</text></g><rect x="132" y="48" width="338" height="50" fill="#fff" stroke="#163f50" stroke-width="3"/><rect x="134" y="50" width="166" height="46" fill="#c8eef3"/><path d="M300 48v50M304 73h247" stroke="#416476" stroke-width="15"/><path d="M29 74h192m-14-10 14 10-14 10" stroke="#006c80" stroke-width="4" fill="none"/><path d="M320 39v58M470 39v58" stroke="#ab451c" stroke-width="3" stroke-dasharray="5 4"/><rect x="301" y="39" width="38" height="13" rx="3" fill="#ab451c"/></svg></figure><p>가상 기록에서 처음 달라진 단계와 해당 센서를 찾아 신호가 켜진 시각의 피스톤 위치를 그림과 대조합니다. 실제 설비를 조작하거나 센서를 옮기는 과제가 아닙니다.</p><nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>뒤의 출발 시각이 모두 같은 만큼 앞당겨졌다면 어느 구간부터 비교할까요?</p><details><summary>근거 보기</summary><p>먼저 처음 달라진 한 곳을 비교합니다. 예를 들어 b1이 0.25초 빨라지고 뒤의 구간별 이동 시간이 그대로면 뒤 시각도 모두 0.25초 당겨집니다. 각 구간의 차이가 또 바뀌는 경우에는 추가 원인도 살핍니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="16주 활동">
     <a href="handout/w16.html">16주 유인물 · 수정 동작 경로도</a>
@@ -117,7 +149,7 @@
   </div>
   <p>유인물 7번 → <a href="#response-16">파일 과제 5번 고친 뒤 확인 기준</a>. 유인물을 모아 두세요.</p>
 </aside></article>
-<article class="slide" hidden><small>17주 · 짝 재시험</small><h3>고친 뒤 같은 기록표로 다시 잰다</h3><p>고친 사람이 아닌 <b>짝</b>이 시작 버튼을 누르고 같은 칸에 시각과 켜진 센서를 적습니다. 예상 기록표와 줄마다 대조해 모든 줄이 맞으면 끝, 다른 줄이 남으면 그 줄부터 다시 원인을 좁힙니다.</p><table><thead><tr><th>단계</th><th>예상 출발</th><th>짝이 잰 출발</th><th>켜진 센서</th><th>같은가</th></tr></thead><tbody><tr><td>보기 2</td><td></td><td></td><td></td><td></td></tr></tbody></table><p class="prompt">짝이 잰 값이 예상과 0.1 s 다르면 고장일까요? 무엇으로 판단할까요?</p>
+<article class="slide" hidden><small>17주 · 짝 재시험</small><h3>고친 뒤 같은 기록표로 다시 잰다</h3><p>짝이 화면의 모의 시험 기록과 예상 기록을 줄마다 대조합니다. 시간 차이가 있으면 같은 기준으로 기록했는지 살피고 허용 오차가 주어졌는지 확인합니다.</p><table><thead><tr><th>단계</th><th>예상 출발</th><th>짝이 잰 출발</th><th>켜진 센서</th><th>같은가</th></tr></thead><tbody><tr><td>보기 2</td><td>0.5 s</td><td>0.6 s</td><td>b1</td><td>판단하기</td></tr></tbody></table><nav class="lesson-recap" aria-label="설명 장 복습"><details><summary>같이 복습하자</summary><p>짝이 잰 값이 예상과 0.1 s 다릅니다. 이 차이만으로 고장이라고 할 수 있을까요?</p><details><summary>근거 보기</summary><p>0.1초 차이만으로 고장을 단정할 수 없습니다. 같은 기준으로 잰 기록인지, 측정 간격과 허용 오차는 얼마인지 확인합니다. 예를 들어 ±0.1초까지 포함하는 수업 기준이면 경계 안에 듭니다.</p></details></details></nav>
 <aside class="weekly-guide">
   <nav aria-label="17주 활동">
     <a href="handout/w17.html">17주 유인물 · 동작 예측과 관찰 기록</a>
@@ -185,6 +217,10 @@ function stepDiagram(svg,pos,upto,steps){
     el('text',{x:24,y:y0+3,'font-size':9,fill:'#6b7d8d'},svg,'0');el('text',{x:24,y:y1+3,'font-size':9,fill:'#6b7d8d'},svg,'1');
     el('path',{d:`M${L} ${y0}H${R}M${L} ${y1}H${R}`,stroke:'#e6ecf1'},svg);
     if(!pos||upto<1)return;
+    if(svg.id==='stepDiagram' && upto<steps){
+      const guide=pos[r].map((p,i)=>(i?'L':'M')+X(i+1)+' '+(p?y1:y0)).join('');
+      el('path',{d:guide,stroke:'#899aab','stroke-width':1.5,'stroke-dasharray':'4 4',fill:'none'},svg);
+    }
     const d=pos[r].slice(0,upto).map((p,i)=>(i?'L':'M')+X(i+1)+' '+(p?y1:y0)).join('');
     el('path',{d,stroke:'#245b8f','stroke-width':3,fill:'none'},svg);
   });
@@ -196,7 +232,7 @@ const EXSTEP=[['시작 버튼 · a0 → Y3','B 전진(B+)'],['b1 → Y1','A 전�
 let upto=1;
 function drawStep(){
   stepDiagram(document.querySelector('#stepDiagram'),EX,upto,5);
-  document.querySelector('#stepMsg').textContent=upto===1?'1단계 · 두 실린더 모두 후진 끝(a0·b0 켜짐)':(upto-1)+'단계 → '+upto+'단계 · '+EXSTEP[upto-2][0]+' · '+EXSTEP[upto-2][1]+(upto===5?' · 한 사이클 끝':'');
+  document.querySelector('#stepMsg').textContent=upto===1?'점선은 예정 경로입니다. 1단계 · 두 실린더 모두 후진 끝(a0·b0 켜짐)':(upto-1)+'단계 → '+upto+'단계 · '+EXSTEP[upto-2][0]+' · '+EXSTEP[upto-2][1]+(upto===5?' · 한 사이클 끝':'');
   document.querySelector('#stepBtn').disabled=upto===5;
 }
 document.querySelector('#stepBtn').onclick=()=>{upto++;drawStep();};
@@ -263,5 +299,14 @@ form.onsubmit=e=>{
 <script src="fluid-week.js" defer></script>
 <script src="fluid-state.js"></script>
 
-<!-- 원래 설명 장 활동 연결 --><script id="original-slide-materials" type="application/json">[{"id":"fluid-power-motion-check-fbb81bae47","title":"가로는 단계, 세로는 위치","prompt":"이 선도에서 2단계와 3단계 사이에 움직이는 실린더는 무엇이고 어느 쪽으로 움직일까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":12,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w12.html#practice","local":"handout/class-w12.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w12.html","local":"handout/w12.html"}]},{"id":"fluid-power-motion-check-c69c42f55c","title":"끝에 닿았다는 신호가 다음 솔레노이드를 켠다","prompt":"2단계를 부르는 센서가 켜지려면 어느 실린더가 어디까지 가 있어야 할까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":13,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w13.html#practice","local":"handout/class-w13.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w13.html","local":"handout/w13.html"}]},{"id":"fluid-power-motion-check-2b32461767","title":"이동 시간을 더해 시각을 예측한다","prompt":"예상 기록표가 없으면 시운전 기록에서 「이상한 곳」을 어떻게 가려낼 수 있을까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":14,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w14.html#practice","local":"handout/class-w14.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w14.html","local":"handout/w14.html"}]},{"id":"fluid-power-motion-check-b86bc44260","title":"예상 선(점선)과 기록 선(실선)을 겹쳐 본다","prompt":"기록 선이 처음 갈라진 시각에 어느 센서가 켜졌는지 조건표에서 찾아볼까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":15,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w15.html#practice","local":"handout/class-w15.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w15.html","local":"handout/w15.html"}]},{"id":"fluid-power-motion-check-399937e088","title":"달라진 단계 → 부른 센서 → 실물 자리","prompt":"달라진 단계 뒤의 시각들이 모두 앞당겨졌다면, 고칠 곳이 여러 군데일까요 한 군데일까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":16,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w16.html#practice","local":"handout/class-w16.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w16.html","local":"handout/w16.html"}]},{"id":"fluid-power-motion-check-78320cff0f","title":"고친 뒤 같은 기록표로 다시 잰다","prompt":"짝이 잰 값이 예상과 0.1 s 다르면 고장일까요? 무엇으로 판단할까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":17,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w17.html#practice","local":"handout/class-w17.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w17.html","local":"handout/w17.html"}]}]</script><script>(function(){var s=document.createElement("script");s.src=location.protocol==="file:"?"../links/slide-static.js":"https://hongyul67-cpu.github.io/links/slide-static.js";document.head.append(s);})();</script><!-- /원래 설명 장 활동 연결 --><script src="https://hongyul67-cpu.github.io/links/module-slide-order.js" defer></script>
-</body></html>
+<!-- 원래 설명 장 활동 연결 --><script id="original-slide-materials" type="application/json">[{"id":"fluid-power-motion-check-fbb81bae47","title":"가로는 단계, 세로는 위치","prompt":"이 선도에서 2단계와 3단계 사이에 움직이는 실린더는 무엇이고 어느 쪽으로 움직일까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":12,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w12.html#practice","local":"handout/class-w12.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w12.html","local":"handout/w12.html"}]},{"id":"fluid-power-motion-check-c69c42f55c","title":"끝에 닿았다는 신호가 다음 솔레노이드를 켠다","prompt":"이 보기의 두 번째 동작 A+를 부르는 센서가 켜지려면 어느 실린더가 어디까지 가야 할까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":13,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w13.html#practice","local":"handout/class-w13.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w13.html","local":"handout/w13.html"}]},{"id":"fluid-power-motion-check-2b32461767","title":"이동 시간을 더해 시각을 예측한다","prompt":"예상 기록표가 없으면 시운전 기록에서 「이상한 곳」을 어떻게 가려낼 수 있을까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":14,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w14.html#practice","local":"handout/class-w14.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w14.html","local":"handout/w14.html"}]},{"id":"fluid-power-motion-check-b86bc44260","title":"예상 선(점선)과 기록 선(실선)을 겹쳐 본다","prompt":"기록 선이 예상과 같나요? b1 신호가 빠른 모의 사례라면 어느 센서가 몇 초에 켜져 처음 갈라질까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":15,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w15.html#practice","local":"handout/class-w15.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w15.html","local":"handout/w15.html"}]},{"id":"fluid-power-motion-check-399937e088","title":"달라진 단계 → 부른 센서 → 실물 자리","prompt":"뒤의 출발 시각이 모두 같은 만큼 앞당겨졌다면 어느 구간부터 비교할까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":16,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w16.html#practice","local":"handout/class-w16.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w16.html","local":"handout/w16.html"}]},{"id":"fluid-power-motion-check-78320cff0f","title":"고친 뒤 같은 기록표로 다시 잰다","prompt":"짝이 잰 값이 예상과 0.1 s 다릅니다. 이 차이만으로 고장이라고 할 수 있을까요?","evidence":"짝이 같은 자료에서 찾을 수 있게 판단의 근거가 된 위치와 내용을 적으세요.","week":17,"items":[{"label":"다른 사례에 적용 · PC 짝 실습","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/class-w17.html#practice","local":"handout/class-w17.html#practice"},{"label":"기존 적용 유인물","url":"https://hongyul67-cpu.github.io/pneumatic-master/handout/w17.html","local":"handout/w17.html"}]}]</script><script>(function(){var s=document.createElement("script");s.src=location.protocol==="file:"?"../links/slide-static.js":"https://hongyul67-cpu.github.io/links/slide-static.js";document.head.append(s);})();</script><!-- /원래 설명 장 활동 연결 --><script src="https://hongyul67-cpu.github.io/links/module-slide-order.js" defer></script>
+<script>
+(() => {
+  const panels = document.querySelectorAll('#slides > article.slide');
+  const reset = new MutationObserver(changes => {
+    for(const {target} of changes) if (target.hidden || target.style.display === 'none')
+      target.querySelectorAll('.lesson-recap details[open]').forEach(node=>node.open=false);
+  });
+  for(const el of panels)reset.observe(el,{attributes:true,attributeFilter:['hidden','style']});
+})();
+</script></body></html>
