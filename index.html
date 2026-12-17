@@ -482,7 +482,7 @@ function renderCircuit(v) {
   var m = C.MISSIONS[cs.mi];
 
   v.appendChild(el('<div class="card"><h3>🔧 회로 실습 — 조립하고 돌려 본다</h3>' +
-    '<div class="body">부품을 고른 다음 도면의 <b>점선 자리</b>를 눌러 넣는다. ' +
+    '<div class="body">도면의 <b>점선 자리</b>를 누르면 해당 부품 상자로 이동한다. 상자에서 부품을 고르면 도면에 바로 들어간다. ' +
     '[▶ 운전] 을 누르면 <b>넣은 부품 그대로</b> 움직인다. 틀린 부품을 넣어도 그대로 움직이니 ' +
     '무엇이 잘못됐는지 눈으로 보라.</div></div>'));
 
@@ -504,7 +504,7 @@ function renderCircuit(v) {
     '<div id="verdict"></div></div>');
   v.appendChild(host);
 
-  var pal = el('<div class="card"><h3>부품 상자</h3><div class="muted">부품을 누른 뒤, 도면의 점선 자리를 누르세요.</div></div>');
+  var pal = el('<div class="card"><h3>부품 상자</h3><div class="muted">원하는 부품을 누르면 바로 장착됩니다. 다른 부품을 누르면 교체됩니다.</div></div>');
   m.slots.forEach(function (slot) {
     pal.appendChild(el('<div style="margin-top:10px;font-weight:800;font-size:13.5px">' + esc(slot.label) + '</div>'));
     var g = el('<div class="palette"></div>');
