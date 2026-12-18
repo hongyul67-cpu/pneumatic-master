@@ -562,7 +562,8 @@ function cbtSet(){
     items:P.list.map((q,i)=>({q:qHtml(q), o:(q.c||[]).map(esc), a:q.a-1,
       e:esc(q.e||'').replace(/\n/g,'<br>'), no:i+1})),
     practice:prac, minutes:prac?0:(P.minutes||0), pass:prac?undefined:{score:60}, calc:true, paint:node=>fillEnc(node),
-    css:'.qtext{white-space:pre-line}.qbx{white-space:pre-line;border:1px solid #9aa6b5;border-radius:6px;padding:6px 9px;margin:6px 0}'+
+    css:'.qtext{white-space:pre-line}.qbx{white-space:pre-line;border:1px solid #9aa6b5;border-radius:6px;padding:6px 9px;margin:6px 0;background:#f6f8fb;color:#1c2430}'+
+      '.qtbl tr td:first-child{background:#eef2f7;color:#1c2430}'+
       '.qtbl{border-collapse:collapse;margin:6px 0;font-size:.95em}.qtbl td{border:1px solid #9aa6b5;padding:3px 7px;text-align:center}'+
       '.qnote{font-size:.9em;margin:4px 0;color:#5a6878}.qfig{margin:8px 0}.qfig img{max-width:100%;border:1px solid #d9dee6;border-radius:6px;background:#fff}',
     onChange:prac?st=>{
